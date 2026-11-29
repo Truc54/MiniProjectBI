@@ -563,45 +563,59 @@ def ask_question(
                 "retried": False,
             }
 
-        # Layer 2: Execute against SQL Server (read-only engine preferred) with 1 syntax retry.
+        # Layer 2: Execute against SQL Server (read-only engine preferred) with 1 retry.
         engine = engine or create_db_engine()
         retried = False
         try:
             df = _execute_readonly_sql(engine, cleaned_sql, max_rows=max_rows)
         except Exception as first_err:
             retried = True
-            fixed_raw = _generate_sql_from_question(
-                q,
-                previous_sql=cleaned_sql,
-                sql_error=str(first_err),
-                api_key=api_key,
-                model_name=model_name,
+            err_lower = str(first_err).lower()
+            is_transient_timeout = (
+                "query timeout expired" in err_lower
+                or "hyt00" in err_lower
+                or "lock request time out" in err_lower
             )
-            if fixed_raw.upper().startswith("OUT_OF_SCOPE:"):
-                out_reason = fixed_raw.split(":", 1)[1].strip()
-                return {
-                    "status": "out_of_scope",
-                    "answer": f"ℹ️ **Ngoài phạm vi dữ liệu:** {out_reason}",
-                    "sql": cleaned_sql,
-                    "dataframe": pd.DataFrame(),
-                    "row_count": 0,
-                    "execution_ms": int((time.perf_counter() - t0) * 1000),
-                    "blocked_reason": None,
-                    "retried": True,
-                }
-            ok2, cleaned_sql, reason2 = validate_readonly_sql(fixed_raw)
-            if not ok2:
-                return {
-                    "status": "blocked",
-                    "answer": f"⛔ **Câu lệnh SQL sau khi tự sửa đã bị bộ lọc bảo mật chặn:** {reason2}",
-                    "sql": cleaned_sql,
-                    "dataframe": pd.DataFrame(),
-                    "row_count": 0,
-                    "execution_ms": int((time.perf_counter() - t0) * 1000),
-                    "blocked_reason": reason2,
-                    "retried": True,
-                }
-            df = _execute_readonly_sql(engine, cleaned_sql, max_rows=max_rows)
+            if is_transient_timeout:
+                # Valid SQL hit a transient DB lock/CPU spike (e.g. concurrent dbt/Power BI):
+                # retry the exact same SQL once on a fresh connection instead of rewriting it.
+                if own_engine:
+                    engine.dispose()
+                    engine = create_db_engine(timeout_sec=45)
+                df = _execute_readonly_sql(engine, cleaned_sql, max_rows=max_rows)
+            else:
+                fixed_raw = _generate_sql_from_question(
+                    q,
+                    previous_sql=cleaned_sql,
+                    sql_error=str(first_err),
+                    api_key=api_key,
+                    model_name=model_name,
+                )
+                if fixed_raw.upper().startswith("OUT_OF_SCOPE:"):
+                    out_reason = fixed_raw.split(":", 1)[1].strip()
+                    return {
+                        "status": "out_of_scope",
+                        "answer": f"ℹ️ **Ngoài phạm vi dữ liệu:** {out_reason}",
+                        "sql": cleaned_sql,
+                        "dataframe": pd.DataFrame(),
+                        "row_count": 0,
+                        "execution_ms": int((time.perf_counter() - t0) * 1000),
+                        "blocked_reason": None,
+                        "retried": True,
+                    }
+                ok2, cleaned_sql, reason2 = validate_readonly_sql(fixed_raw)
+                if not ok2:
+                    return {
+                        "status": "blocked",
+                        "answer": f"⛔ **Câu lệnh SQL sau khi tự sửa đã bị bộ lọc bảo mật chặn:** {reason2}",
+                        "sql": cleaned_sql,
+                        "dataframe": pd.DataFrame(),
+                        "row_count": 0,
+                        "execution_ms": int((time.perf_counter() - t0) * 1000),
+                        "blocked_reason": reason2,
+                        "retried": True,
+                    }
+                df = _execute_readonly_sql(engine, cleaned_sql, max_rows=max_rows)
 
         answer = _explain_query_result(q, cleaned_sql, df, api_key=api_key, model_name=model_name)
         return {

@@ -92,7 +92,7 @@ def get_connection_info() -> dict[str, Any]:
     }
 
 
-def create_db_engine(timeout_sec: int = 10) -> Engine:
+def create_db_engine(timeout_sec: int = 30) -> Engine:
     """Create a SQLAlchemy engine to SQL Server `F1_BI` preferring `f1_ai_reader`."""
     ai_user = (os.environ.get("MSSQL_AI_USERNAME") or "").strip()
     ai_pass = (os.environ.get("MSSQL_AI_PASSWORD") or "").strip()
@@ -148,9 +148,9 @@ def create_db_engine(timeout_sec: int = 10) -> Engine:
                 pass
         cursor = dbapi_connection.cursor()
         try:
-            # Never hang on writer locks during concurrent Mage/dbt ETL runs.
+            # Never hang indefinitely on writer locks during concurrent Mage/dbt ETL runs.
             cursor.execute("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED")
-            cursor.execute("SET LOCK_TIMEOUT 3000")
+            cursor.execute("SET LOCK_TIMEOUT 10000")
             try:
                 dbapi_connection.commit()
             except Exception:

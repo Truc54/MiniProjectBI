@@ -234,19 +234,20 @@ st.markdown(
         box-shadow: 0 4px 20px rgba(1, 93, 71, 0.05) !important;
       }}
 
-      /* ===== CHAT WORKSPACE (Soft luminous glass panel inspired by reference) ===== */
+      /* ===== CHAT WORKSPACE (Viewport-fitted — zero double scrollbar, zero jank) ===== */
       .st-key-chat_frame {{
-        background:
-          radial-gradient(circle at 18% 22%, rgba(253, 85, 10, 0.09) 0%, transparent 45%),
-          radial-gradient(circle at 82% 20%, rgba(1, 93, 71, 0.09) 0%, transparent 46%),
-          radial-gradient(circle at 52% 78%, rgba(224, 243, 84, 0.16) 0%, transparent 50%),
-          radial-gradient(rgba(1, 93, 71, 0.06) 1px, transparent 1px),
-          #FFFFFF !important;
-        background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px, 100% 100% !important;
+        background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%) !important;
         border: 1px solid rgba(1, 93, 71, 0.13) !important;
         border-radius: 12px !important;
-        box-shadow: 0 10px 34px rgba(1, 93, 71, 0.07) !important;
-        padding: 1.15rem 1.35rem !important;
+        box-shadow: 0 8px 26px rgba(1, 93, 71, 0.06) !important;
+        padding: 1.05rem 1.3rem !important;
+        height: clamp(320px, calc(100vh - 235px), 680px) !important;
+        max-height: clamp(320px, calc(100vh - 235px), 680px) !important;
+        overflow-anchor: none !important;
+        overscroll-behavior: contain !important;
+      }}
+      .st-key-chat_frame > div {{
+        overflow-anchor: none !important;
       }}
 
       /* Empty state with 3D glass orb centerpiece */
@@ -256,8 +257,8 @@ st.markdown(
         align-items: center;
         justify-content: center;
         text-align: center;
-        min-height: 335px;
-        padding: 0.75rem;
+        min-height: 270px;
+        padding: 0.5rem;
       }}
       .chat-hero-title {{
         font-size: 1.48rem;
@@ -1002,7 +1003,8 @@ def _render_chat_bubble(msg: dict[str, Any]) -> None:
                 with st.expander(f"Xem SQL & Bảng dữ liệu ({msg.get('row_count', 0)} dòng)"):
                     st.code(msg["sql"], language="sql")
                     if has_df:
-                        st.dataframe(df, use_container_width=True)
+                        table_h = min(35 * (len(df) + 1) + 6, 360)
+                        st.dataframe(df, use_container_width=True, height=table_h)
 
 
 def _render_tab_chatbot(api_key: str | None, model_name: str, db_connected: bool) -> None:
@@ -1011,8 +1013,8 @@ def _render_tab_chatbot(api_key: str | None, model_name: str, db_connected: bool
 
     has_messages = bool(st.session_state["chat_history"])
 
-    # Soft luminous framed chat window with native autoscroll upward
-    chat_frame = st.container(height=410, border=True, key="chat_frame", autoscroll=True)
+    # Viewport-fitted chat window (autoscroll=False avoids scroll snap-back; CSS clamp prevents outer page scrollbar)
+    chat_frame = st.container(height=420, border=True, key="chat_frame", autoscroll=False)
 
     with chat_frame:
         if not has_messages:
@@ -1020,8 +1022,7 @@ def _render_tab_chatbot(api_key: str | None, model_name: str, db_connected: bool
                 """
                 <div class="chat-hero">
                   <div class="chat-hero-title">
-                    Trợ lý F1 BI<br/>
-                    Tra cứu dữ liệu tức thì
+                    Trợ lý F1 BI
                   </div>
                   <div class="hero-orb-wrap">
                     <div class="hero-orb"></div>
@@ -1071,7 +1072,7 @@ def _render_tab_chatbot(api_key: str | None, model_name: str, db_connected: bool
 
 def main() -> None:
     api_key, model_name, db_connected = _render_header()
-    tab_summary, tab_chat = st.tabs(["Tóm tắt AI & Biểu đồ", "Chatbot Hỏi–Đáp"])
+    tab_summary, tab_chat = st.tabs(["Phân tích & Chẩn đoán", "Chatbot"])
     with tab_summary:
         _render_tab_summary(api_key, model_name, db_connected)
     with tab_chat:
