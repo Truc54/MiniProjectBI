@@ -9,9 +9,15 @@ if 'test' not in globals():
     from mage_ai.data_preparation.decorators import test
 
 
+def _is_truthy(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value or '').strip().lower() in ('1', 'true', 'yes', 'y')
+
+
 @custom
 def transform_custom(data, *args, **kwargs):
-    """Run dbt run --select +fact_race_result via subprocess."""
+    """Run dbt build --select +fact_race_result (with optional --full-refresh via trigger variable)."""
     # Locate dbt project directory
     candidate_dirs = [
         Path('/home/src/project/dbt'),
@@ -38,21 +44,29 @@ def transform_custom(data, *args, **kwargs):
         raise RuntimeError(f'dbt deps failed (exit {deps.returncode})')
 
     # 2. dbt build --select +fact_race_result (vừa nạp bảng vừa chạy kiểm thử tự động)
-    run = subprocess.run(
-        [dbt_bin, 'build', '--select', '+fact_race_result',
-         '--project-dir', str(dbt_dir), '--profiles-dir', str(dbt_dir)],
-        capture_output=True, text=True,
-    )
+    full_refresh = _is_truthy(kwargs.get('dbt_full_refresh'))
+    cmd = [dbt_bin, 'build', '--select', '+fact_race_result']
+    if full_refresh:
+        cmd.append('--full-refresh')
+    cmd.extend(['--project-dir', str(dbt_dir), '--profiles-dir', str(dbt_dir)])
+
+    print(f"[dbt_transformation] Mode: {'FULL-REFRESH' if full_refresh else 'INCREMENTAL'}")
+    print(f"[dbt_transformation] Command: {' '.join(cmd)}")
+
+    run = subprocess.run(cmd, capture_output=True, text=True)
     print(run.stdout)
     if run.returncode != 0:
         print(run.stderr)
         raise RuntimeError(f'dbt run failed (exit {run.returncode})')
 
-    return {'dbt_status': 'success', 'stdout': run.stdout}
+    return {
+        'dbt_status': 'success',
+        'full_refresh': full_refresh,
+        'stdout': run.stdout,
+    }
 
 
 @test
 def test_output(output, *args) -> None:
     assert output is not None, 'dbt returned no output'
     assert output.get('dbt_status') == 'success', 'dbt did not succeed'
-

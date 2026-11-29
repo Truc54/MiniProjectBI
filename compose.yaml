@@ -8,6 +8,7 @@ services:
       USER_CODE_PATH: /home/src/project
       PYTHONPATH: /home/src/project
       F1_DATA_DIR: /home/src/dataset
+      F1_DEMO_DATA_DIR: /home/src/demo_test_data
       DBT_PROFILES_DIR: /home/src/project/dbt
       REQUIRE_USER_AUTHENTICATION: "0"
       # Set MSSQL_HOST to Dung's reachable host/IP for a remote instance.
@@ -20,6 +21,7 @@ services:
       - ./docs/evidence:/home/src/evidence
       - mage_data:/home/src/mage_data
       - ./dataset:/home/src/dataset:ro
+      - ./demo_week12/test_data:/home/src/demo_test_data:ro
       - ./dbt:/home/src/project/dbt
     extra_hosts:
       - "host.docker.internal:host-gateway"
