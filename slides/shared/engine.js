@@ -34,7 +34,7 @@
     const bar = el('div', 'topbar');
     const brand = el('div', 'brand');
     const logo = el('span', 'logo'); logo.innerHTML = ICON_F1;
-    brand.append(logo, el('b', null, 'Formula 1 BI'), el('span', 'sep', '/'), el('span', 'grp', 'Nhóm 7 · HCMUS'));
+    brand.append(logo, el('b', null, 'Formula 1 BI'), el('span', 'sep', '/'), el('span', 'grp', 'Nhóm 7, HCMUS'));
 
     const right = el('div', 'topbar-right');
     const pKey = (s.dataset.presenter || '').toLowerCase();
@@ -144,8 +144,8 @@
 
   function showHint() {
     const f = info[cur];
-    hint.innerHTML = `<b>Slide ${f.id}</b> (${cur + 1}/${slides.length}) · bước ${step}/${f.max}`
-      + (f.presenter ? ` · <b>${f.presenter}</b>` : '')
+    hint.innerHTML = `<b>Slide ${f.id}</b> (${cur + 1}/${slides.length}), bước ${step}/${f.max}`
+      + (f.presenter ? `, <b>${f.presenter}</b>` : '')
       + '<span class="k">→ / Space</span>bước sau<span class="k">←</span>bước trước<span class="k">↓ ↑</span>đổi slide'
       + '<span class="k">R</span>chạy lại<span class="k">N</span>lời thoại<span class="k">F</span>toàn màn hình<span class="k">H</span>ẩn';
     hint.classList.add('show');
@@ -159,7 +159,7 @@
     main{padding:18px 28px 40vh}
     p{margin:0 0 14px;padding:14px 18px;border-radius:14px;background:#fff;color:#7A869A;border:1px solid #D8E2EF}
     p.now{background:#E6F0FB;color:#0B2A5B;border:2px solid #1F6FEB;font-weight:500;box-shadow:0 4px 14px rgba(31,111,235,.15)}
-    p.now::before{content:'ĐANG NÓI · ';font-weight:800;color:#E10600;font-size:16px}
+    p.now::before{content:'ĐANG NÓI: ';font-weight:800;color:#E10600;font-size:16px}
     p.sau{color:#4A5568}
     .nav{font-size:14px;color:#CBD6E8;white-space:nowrap}`;
   let notesWin = null;
@@ -168,7 +168,7 @@
     if (notesWin && !notesWin.closed) { notesWin.focus(); renderNotes(); return; }
     notesWin = open('', 'f1_bi_nhom7_notes', 'width=800,height=660');
     if (!notesWin) return;
-    notesWin.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Lời thoại — F1 BI Nhóm 7</title><style>${NOTES_CSS}</style></head><body><header><div id="t"></div><span class="nav" id="p"></span></header><main id="m"></main></body></html>`);
+    notesWin.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Lời thoại: F1 BI Nhóm 7</title><style>${NOTES_CSS}</style></head><body><header><div id="t"></div><span class="nav" id="p"></span></header><main id="m"></main></body></html>`);
     notesWin.document.close();
     notesWin.addEventListener('keydown', onKey);
     renderNotes();
@@ -185,10 +185,10 @@
       t.append(w);
     }
     const bTitle = d.createElement('b');
-    bTitle.textContent = `Slide ${f.id} — ${f.title}`;
+    bTitle.textContent = `Slide ${f.id}: ${f.title}`;
     t.append(bTitle);
 
-    d.getElementById('p').textContent = `Bước ${step}/${f.max} · bấm → để chuyển`;
+    d.getElementById('p').textContent = `Bước ${step}/${f.max}, bấm → để chuyển`;
     const m = d.getElementById('m');
     m.innerHTML = '';
     let activeEl = null;

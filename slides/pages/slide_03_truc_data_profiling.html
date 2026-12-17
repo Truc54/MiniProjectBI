@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 03 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 03 (Trần Lê Trung Trực), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="3" data-nhan="Data Profiling" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+<section class="slide" data-id="3" data-nhan="Data Profiling" data-pill="Phần 1: Dữ liệu & Nghiệp vụ" data-presenter="truc">
   <header class="hd"><span class="chip blue">Data Profiling</span><h2>4 đặc thù ngữ nghĩa F1 phát hiện khi khảo sát và hướng xử lý</h2></header>
   <div class="body">
     <div class="col full" style="gap:18px">
@@ -20,13 +20,13 @@
             <span class="tag blue">Đặc thù 1</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">\N → NULL</span>
           </div>
           <div class="t-lg" style="font-size:20px">Chuỗi rỗng &amp; ký tự <span class="m">\N</span></div>
-          <p class="t-sm sub"><b>results.position</b> khuyết <b>11.074</b> dòng (40,2%); <b>fastestLapSpeed</b> khuyết <b>19.316</b> dòng (70,1%, chỉ đo từ 2004–2024); 14 tay đua trống quốc tịch.</p>
+          <p class="t-sm sub"><b>results.position</b> khuyết <b>11.074</b> dòng (40,2%); <b>fastestLapSpeed</b> khuyết <b>19.316</b> dòng (70,1%, chỉ đo từ 2004-2024); 14 tay đua trống quốc tịch.</p>
           <p class="t-sm" style="color:var(--navy);font-weight:600">→ Chuẩn hóa về <span class="m">SQL NULL</span> ở tầng <span class="m">stg_clean</span>, tuyệt đối không điền 0.</p>
         </div>
 
         <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="1" data-h="1">
           <div class="row" style="justify-content:space-between;align-items:center">
-            <span class="tag teal">Đặc thù 2</span><span class="m" style="font-size:15px;color:var(--teal);font-weight:700">grid = 0 · alt = 0</span>
+            <span class="tag teal">Đặc thù 2</span><span class="m" style="font-size:15px;color:var(--teal);font-weight:700">grid = 0, alt = 0</span>
           </div>
           <div class="t-lg" style="font-size:20px">Bảo toàn giá trị số <span class="m">0</span> hợp lệ</div>
           <p class="t-sm sub"><b>1.638</b> dòng có <b>grid = 0</b> (xuất phát từ pit lane / không xếp lưới) và <b>3</b> trường đua có độ cao <b>alt = 0m</b> (mực nước biển).</p>
@@ -47,7 +47,7 @@
             <span class="tag red">Đặc thù 4</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">10 → 25 điểm</span>
           </div>
           <div class="t-lg" style="font-size:20px">8 kỷ nguyên đổi thang điểm</div>
-          <p class="t-sm sub">Từ 1950 (thắng 8đ, Top 5) qua 2003 (10đ, Top 8) đến bước nhảy <b>2010</b> (<b>25đ, Top 10</b>) và 2019–2024 (+1đ Fastest Lap).</p>
+          <p class="t-sm sub">Từ 1950 (thắng 8đ, Top 5) qua 2003 (10đ, Top 8) đến bước nhảy <b>2010</b> (<b>25đ, Top 10</b>) và 2019-2024 (+1đ Fastest Lap).</p>
           <p class="t-sm" style="color:var(--navy);font-weight:600">→ Nhúng cảnh báo ngữ cảnh trực tiếp trên Power BI, ưu tiên so tỷ lệ %.</p>
         </div>
       </div>
@@ -57,8 +57,8 @@
         <div class="col" style="flex:1.45;gap:8px">
           <div class="row" style="justify-content:space-between;align-items:center">
             <div>
-              <span class="cap" style="margin:0">Minh chứng dữ liệu thật qua 8 thập niên (1950s – 2020s · tính trực tiếp từ dataset/results.csv)</span>
-              <div class="t-sm sub">Cột xanh: Tổng điểm ghi nhận theo thập niên (nhảy vọt từ 2010s) · Đường đỏ: Tỷ lệ được phân loại (%)</div>
+              <span class="cap" style="margin:0">Minh chứng dữ liệu thật qua 8 thập niên (1950s-2020s, tính trực tiếp từ dataset/results.csv)</span>
+              <div class="t-sm sub">Cột xanh: Tổng điểm ghi nhận theo thập niên (nhảy vọt từ 2010s), Đường đỏ: Tỷ lệ được phân loại (%)</div>
             </div>
             <div class="row" style="gap:14px;font-size:14px;font-weight:700">
               <span style="color:var(--blue)">■ Tổng điểm thập niên</span>
@@ -145,7 +145,7 @@
             <g font-family="Segoe UI" font-size="14" font-weight="700" fill="#141923" text-anchor="middle">
               <text x="125" y="276">1950s</text><text x="248" y="276">1960s</text><text x="371" y="276">1970s</text>
               <text x="494" y="276">1980s</text><text x="617" y="276">1990s</text><text x="740" y="276">2000s</text>
-              <text x="863" y="276">2010s</text><text x="986" y="276">2020–26*</text>
+              <text x="863" y="276">2010s</text><text x="986" y="276">2020-26*</text>
             </g>
           </svg>
         </div>
@@ -155,7 +155,7 @@
             <div class="cap">Tác động đến thiết kế BI</div>
             <ul class="ds" style="gap:7px">
               <li style="font-size:16px">Thập niên <b>1980s</b> có tỷ lệ hoàn thành chạm đáy <b>41,5%</b> (kỷ nguyên turbo dễ hỏng động cơ).</li>
-              <li style="font-size:16px">Giai đoạn <b>2020–2026</b> đạt <b>86,7%</b> — độ tin cậy xe tăng gấp đôi.</li>
+              <li style="font-size:16px">Giai đoạn <b>2020-2026</b> đạt <b>86,7%</b>, độ tin cậy xe tăng gấp đôi.</li>
               <li style="font-size:16px">Tổng điểm <b>2010s (20.118đ)</b> tăng gấp <b>3,3 lần</b> 2000s chủ yếu do đổi luật điểm 2010.</li>
             </ul>
           </div>
@@ -167,10 +167,10 @@
     </div>
   </div>
   <aside class="thoai">
-    <p data-b="0">Khi profiling dữ liệu thật, nhóm phát hiện 4 đặc thù ngữ nghĩa quan trọng. Thứ nhất, tệp nguồn dùng ký tự \N cho dữ liệu khuyết — như 11.074 dòng không có vị trí về đích, chiếm 40,2%. Nhóm chuyển toàn bộ về SQL NULL ở tầng stg_clean và tuyệt đối không ép về số 0.</p>
-    <p data-b="1">Thứ hai, ngược lại, số 0 trong grid bằng 0 — gồm 1.638 lượt xuất phát pit lane — và độ cao 0 mét của 3 trường đua là giá trị có thật, nên phải giữ nguyên và gắn cờ is_valid_grid_start để lọc đúng khi tính chỉ số tiến lùi bậc.</p>
+    <p data-b="0">Khi profiling dữ liệu thật, nhóm phát hiện 4 đặc thù ngữ nghĩa quan trọng. Thứ nhất, tệp nguồn dùng ký tự \N cho dữ liệu khuyết, như 11.074 dòng không có vị trí về đích, chiếm 40,2%. Nhóm chuyển toàn bộ về SQL NULL ở tầng stg_clean và tuyệt đối không ép về số 0.</p>
+    <p data-b="1">Thứ hai, ngược lại, số 0 trong grid bằng 0, gồm 1.638 lượt xuất phát pit lane, và độ cao 0 mét của 3 trường đua là giá trị có thật, nên phải giữ nguyên và gắn cờ is_valid_grid_start để lọc đúng khi tính chỉ số tiến lùi bậc.</p>
     <p data-b="2">Thứ ba, 141 mã trạng thái kết thúc được ánh xạ có kiểm soát thành 5 nhóm OutcomeGroup, tách rạch ròi DNS và DSQ ra khỏi nhóm bỏ cuộc RETIREMENT_DNF thay vì gộp chung.</p>
-    <p data-b="3">Thứ tư, biểu đồ dữ liệu thật theo 8 thập niên bên dưới cho thấy hai xu hướng rõ nét: tỷ lệ hoàn thành tăng từ đáy 41,5% thập niên 80 lên 86,7% giai đoạn 2020–2026; còn tổng điểm tăng vọt hơn 3 lần từ thập niên 2010 do luật nâng điểm thắng từ 10 lên 25. Nhờ phát hiện này, dashboard luôn đặt cảnh báo so sánh ngữ cảnh.</p>
+    <p data-b="3">Thứ tư, biểu đồ dữ liệu thật theo 8 thập niên bên dưới cho thấy hai xu hướng rõ nét: tỷ lệ hoàn thành tăng từ đáy 41,5% thập niên 80 lên 86,7% giai đoạn 2020-2026; còn tổng điểm tăng vọt hơn 3 lần từ thập niên 2010 do luật nâng điểm thắng từ 10 lên 25. Nhờ phát hiện này, dashboard luôn đặt cảnh báo so sánh ngữ cảnh.</p>
   </aside>
 </section>
 

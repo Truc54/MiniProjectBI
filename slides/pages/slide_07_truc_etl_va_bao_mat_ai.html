@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 07 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 07 (Trần Lê Trung Trực), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="7" data-nhan="ETL & Bảo mật AI" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+<section class="slide" data-id="7" data-nhan="ETL & Bảo mật AI" data-pill="Phần 1: Thiết kế Hệ thống" data-presenter="truc">
   <header class="hd"><span class="chip">Kỹ thuật cốt lõi</span><h2>Cơ chế ETL An toàn (Failure Recovery) &amp; Phòng thủ AI 2 lớp</h2></header>
   <div class="body">
     <div class="row full" style="gap:24px">
       <!-- LEFT: ETL PIPELINE & FAILURE RECOVERY -->
       <div class="card grow col" style="padding:20px 24px;gap:14px" data-s="0">
         <div class="row" style="justify-content:space-between;align-items:center">
-          <span class="cap" style="margin:0">Pipeline <span class="m">f1_source_to_stage</span> · 3 Giao dịch độc lập</span>
+          <span class="cap" style="margin:0">Pipeline <span class="m">f1_source_to_stage</span>: 3 Giao dịch độc lập</span>
           <span class="tag blue">Atomic &amp; Idempotent</span>
         </div>
 
@@ -37,11 +37,11 @@
 
           <rect x="174" y="16" width="144" height="68" rx="12" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
           <text x="246" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0B2A5B">2. validate_table</text>
-          <text x="246" y="64" text-anchor="middle" font-size="12" fill="#4A5568">Schema · PK · null</text>
+          <text x="246" y="64" text-anchor="middle" font-size="12" fill="#4A5568">Schema, PK, null</text>
           <line x1="318" y1="50" x2="344" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
 
           <rect x="350" y="10" width="152" height="80" rx="12" fill="#E6F0FB" stroke="#1F6FEB" stroke-width="2.5"/>
-          <text x="426" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1F6FEB">TX 1 · sp_getapplock</text>
+          <text x="426" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1F6FEB">TX 1: sp_getapplock</text>
           <text x="426" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B2A5B">3. load_sqlserver</text>
           <text x="426" y="75" text-anchor="middle" font-size="12" fill="#123B7D">DELETE + INSERT stg</text>
           <line x1="502" y1="50" x2="528" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
@@ -70,7 +70,7 @@
           <!-- TX 3 Audit box -->
           <path d="M 421 234 L 421 266" stroke="#0B2A5B" stroke-width="2.2" marker-end="url(#arr-etl)"/>
           <rect x="44" y="272" width="754" height="66" rx="12" fill="#F4F7FC" stroke="#0B2A5B" stroke-width="2"/>
-          <text x="64" y="299" font-size="14" font-weight="800" fill="#0B2A5B">TX 3 ĐỘC LẬP · GHI NHẬT KÝ KIỂM TOÁN (ctl.etl_run_log)</text>
+          <text x="64" y="299" font-size="14" font-weight="800" fill="#0B2A5B">TX 3 ĐỘC LẬP: GHI NHẬT KÝ KIỂM TOÁN (ctl.etl_run_log)</text>
           <text x="64" y="322" font-size="13.5" fill="#4A5568">Luôn ghi nhận cả thành công lẫn thất bại (kèm error_message, rows_rejected) → hiển thị ngay trên Power BI Trang 4.</text>
         </svg>
 
@@ -79,7 +79,7 @@
           <ul class="ds" style="gap:10px">
             <li style="font-size:17.5px"><b>3 Schedule Triggers</b> cấu hình trong <span class="m">triggers.yaml</span>: nạp Full định kỳ <span class="m">@daily</span> (đối soát &amp; đồng bộ cả bản ghi bị xóa nguồn) và Incremental <span class="m">@hourly</span> theo <span class="m">batch_key = season_year</span>.</li>
             <li style="font-size:17.5px">Cơ chế khóa <span class="m">sp_getapplock</span> ngăn 2 lượt chạy đồng thời ghi đè lên cùng một bảng đích.</li>
-            <li style="font-size:17.5px">Chạy lại nhiều lần cho cùng <span class="m">batch_key</span> hoàn toàn <b>Idempotent</b> (xóa–chèn sạch, không nhân bản dòng).</li>
+            <li style="font-size:17.5px">Chạy lại nhiều lần cho cùng <span class="m">batch_key</span> hoàn toàn <b>Idempotent</b> (xóa-chèn sạch, không nhân bản dòng).</li>
           </ul>
         </div>
       </div>
@@ -94,7 +94,7 @@
         <svg viewBox="0 0 820 350" style="width:100%;height:auto">
           <!-- User prompt -->
           <rect x="20" y="14" width="780" height="54" rx="12" fill="#FFF1EA" stroke="#EB6834" stroke-width="2"/>
-          <text x="40" y="38" font-size="14" font-weight="800" fill="#B84214">NGƯỜI DÙNG (STREAMLIT — 2 TAB: TÓM TẮT AI &amp; CHATBOT HỎI–ĐÁP)</text>
+          <text x="40" y="38" font-size="14" font-weight="800" fill="#B84214">NGƯỜI DÙNG (STREAMLIT, 2 TAB: TÓM TẮT AI &amp; CHATBOT HỎI-ĐÁP)</text>
           <text x="40" y="57" font-size="13.5" fill="#4A5568">Đặt câu hỏi tiếng Việt về F1 hoặc chẩn đoán ETL → Gemini sinh truy vấn T-SQL đọc dữ liệu thật</text>
 
           <line x1="410" y1="68" x2="410" y2="96" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
@@ -104,8 +104,8 @@
           <rect x="34" y="114" width="110" height="24" rx="12" fill="#E10600"/>
           <text x="89" y="130" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">LỚP BẢO VỆ 1</text>
           <text x="158" y="131" font-size="15.5" font-weight="800" fill="#B80500">Application SQL Guardrail (sql_guard.py)</text>
-          <text x="36" y="156" font-size="14" fill="#141923">• Chỉ chấp nhận <tspan font-family="Consolas" font-weight="700">SELECT / WITH</tspan> · Chặn tuyệt đối <tspan font-family="Consolas">DROP, DELETE, UPDATE, INSERT, EXEC, ;, --, /* */</tspan></text>
-          <text x="36" y="175" font-size="14" fill="#141923">• Whitelist duy nhất schema <tspan font-family="Consolas" font-weight="700">dw.*</tspan> &amp; <tspan font-family="Consolas" font-weight="700">ctl.*</tspan> · Tự ép giới hạn <tspan font-family="Consolas">TOP N</tspan> &amp; timeout</text>
+          <text x="36" y="156" font-size="14" fill="#141923">• Chỉ chấp nhận <tspan font-family="Consolas" font-weight="700">SELECT / WITH</tspan>, Chặn tuyệt đối <tspan font-family="Consolas">DROP, DELETE, UPDATE, INSERT, EXEC, ;, --, /* */</tspan></text>
+          <text x="36" y="175" font-size="14" fill="#141923">• Whitelist duy nhất schema <tspan font-family="Consolas" font-weight="700">dw.*</tspan> &amp; <tspan font-family="Consolas" font-weight="700">ctl.*</tspan>, Tự ép giới hạn <tspan font-family="Consolas">TOP N</tspan> &amp; timeout</text>
 
           <line x1="410" y1="184" x2="410" y2="210" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
 
@@ -114,7 +114,7 @@
           <rect x="34" y="228" width="110" height="24" rx="12" fill="#1F6FEB"/>
           <text x="89" y="244" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">LỚP BẢO VỆ 2</text>
           <text x="158" y="245" font-size="15.5" font-weight="800" fill="#FFFFFF">Database Least-Privilege Login (f1_ai_reader)</text>
-          <text x="36" y="269" font-size="14" fill="#CBD6E8">• Tài khoản SQL Server chỉ cấp <tspan font-family="Consolas" fill="#8CC4FF">SELECT</tspan> trên <tspan font-family="Consolas" fill="#8CC4FF">dw.*, ctl.*</tspan> · <tspan font-family="Consolas" fill="#FCA5A5">DENY</tspan> toàn bộ <tspan font-family="Consolas" fill="#FCA5A5">stg.*, sys.*</tspan> và mọi thao tác ghi.</text>
+          <text x="36" y="269" font-size="14" fill="#CBD6E8">• Tài khoản SQL Server chỉ cấp <tspan font-family="Consolas" fill="#8CC4FF">SELECT</tspan> trên <tspan font-family="Consolas" fill="#8CC4FF">dw.*, ctl.*</tspan>, <tspan font-family="Consolas" fill="#FCA5A5">DENY</tspan> toàn bộ <tspan font-family="Consolas" fill="#FCA5A5">stg.*, sys.*</tspan> và mọi thao tác ghi.</text>
 
           <line x1="410" y1="282" x2="410" y2="306" stroke="#2F8F7E" stroke-width="2.4" marker-end="url(#arr-etl)"/>
 
@@ -138,7 +138,7 @@
     <p data-b="0">Ở phần kỹ thuật vận hành, điểm nổi bật đầu tiên là cơ chế an toàn và phục hồi sau sự cố của pipeline ETL. Nhóm thiết kế 3 giao dịch tách biệt: Giao dịch 1 nạp bảng staging có khóa ứng dụng sp_getapplock và tự rollback nguyên tử nếu dữ liệu lỗi; bước dbt run và dbt test bắt buộc chạy thành công trước Giao dịch 2 commit watermark; còn Giao dịch 3 ghi log kiểm toán độc lập nên mọi lỗi đều được lưu vết đầy đủ.</p>
     <p data-b="1">Ngoài ra, 3 lịch chạy định kỳ giúp hệ thống nạp Incremental hằng giờ theo mùa giải và chạy Full Reload hằng ngày để đồng bộ cả những bản ghi bị xóa ở nguồn.</p>
     <p data-b="2">Điểm nổi bật thứ hai là Trợ lý AI F1 xây dựng bằng Streamlit và Gemini 3 Flash, áp dụng mô hình phòng thủ 2 lớp: Lớp 1 sql_guard.py kiểm tra cú pháp chỉ cho phép SELECT hoặc WITH và whitelist đúng hai schema dw và ctl; Lớp 2 là tài khoản SQL Server f1_ai_reader có quyền tối thiểu, bị từ chối truy cập vào staging và mọi thao tác ghi.</p>
-    <p data-b="3">Nhờ kiến trúc này, AI không bao giờ bịa số liệu mà trả về bảng thật cùng biểu đồ Altair đối khớp với Power BI — phần này sẽ được kiểm chứng trực tiếp bằng kịch bản tấn công SQL Injection trong video demo.</p>
+    <p data-b="3">Nhờ kiến trúc này, AI không bao giờ bịa số liệu mà trả về bảng thật cùng biểu đồ Altair đối khớp với Power BI, phần này sẽ được kiểm chứng trực tiếp bằng kịch bản tấn công SQL Injection trong video demo.</p>
   </aside>
 </section>
 

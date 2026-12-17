@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 02 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 02 (Trần Lê Trung Trực), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="2" data-nhan="Nguồn dữ liệu" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+<section class="slide" data-id="2" data-nhan="Nguồn dữ liệu" data-pill="Phần 1: Dữ liệu & Nghiệp vụ" data-presenter="truc">
   <header class="hd"><span class="chip">Khảo sát nguồn</span><h2>Từ 17 tệp CSV (754.398 dòng) đến 7 bảng lõi phục vụ phân tích</h2></header>
   <div class="body">
     <div class="row full">
@@ -18,7 +18,7 @@
         <div class="card" style="padding:16px 20px" data-s="0">
           <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
             <span class="cap" style="margin:0">7 bảng lõi được nạp vào Staging (30.121 dòng)</span>
-            <span class="tag teal">Cùng phạm vi 1950–26/09/2026</span>
+            <span class="tag teal">Cùng phạm vi 1950-26/09/2026</span>
           </div>
           <table class="bang" style="font-size:16px">
             <tr><th>Tệp nguồn</th><th>Vai trò ngữ nghĩa</th><th class="r">Số dòng</th><th>Khóa chính</th></tr>
@@ -38,9 +38,9 @@
             <span class="tag orange">Bảo vệ Grain &amp; tránh trùng lặp</span>
           </div>
           <ul class="ds" style="gap:6px">
-            <li style="font-size:16px"><b>Khác mức hạt (Lap / Pit / Qualifying):</b> <span class="m">lap_times</span> (632.937), <span class="m">pit_stops</span> (12.783), <span class="m">qualifying</span> (11.298) — không cùng grain 1 lượt thi đấu chặng chính.</li>
+            <li style="font-size:16px"><b>Khác mức hạt (Lap / Pit / Qualifying):</b> <span class="m">lap_times</span> (632.937), <span class="m">pit_stops</span> (12.783), <span class="m">qualifying</span> (11.298), không cùng grain 1 lượt thi đấu chặng chính.</li>
             <li style="font-size:16px"><b>Bảng tổng hợp tích lũy (gây double-count):</b> <span class="m">driver_standings</span> (35.695), <span class="m">constructor_standings</span> (13.796), <span class="m">constructor_results</span> (13.030).</li>
-            <li style="font-size:16px"><b>Khác thể thức / chỉ có 2025–2026:</b> <span class="m">sprint_results</span> (590), <span class="m">tire_stints</span> (2.208), <span class="m">practice_results</span> (1.901), <span class="m">weather</span> (39).</li>
+            <li style="font-size:16px"><b>Khác thể thức / chỉ có 2025-2026:</b> <span class="m">sprint_results</span> (590), <span class="m">tire_stints</span> (2.208), <span class="m">practice_results</span> (1.901), <span class="m">weather</span> (39).</li>
           </ul>
         </div>
       </div>
@@ -49,8 +49,8 @@
       <div class="col" style="flex:0.95;gap:14px">
         <div class="card grow col" style="padding:18px 20px;justify-content:space-between" data-s="2">
           <div class="row" style="justify-content:space-between;align-items:center">
-            <span class="cap" style="margin:0">Lược đồ quan hệ dữ liệu nguồn (Source ERD — 7 bảng lõi)</span>
-            <span class="tag blue">Kaggle · Ergast + 2025/2026</span>
+            <span class="cap" style="margin:0">Lược đồ quan hệ dữ liệu nguồn (Source ERD, 7 bảng lõi)</span>
+            <span class="tag blue">Kaggle, Ergast + 2025/2026</span>
           </div>
           <svg viewBox="0 0 820 560" style="width:100%;height:auto;flex:1 1 auto">
             <defs>
@@ -92,7 +92,7 @@
               <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">seasons (77)</text>
               <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK year</text>
               <text x="12" y="76" fill="#4A5568" font-family="Consolas" font-size="13">   url</text>
-              <text x="12" y="96" fill="#7A869A" font-size="12">Tham chiếu 1950–2026</text>
+              <text x="12" y="96" fill="#7A869A" font-size="12">Tham chiếu 1950-2026</text>
             </g>
 
             <!-- RACES -->
@@ -159,7 +159,7 @@
             <g transform="translate(240,472)">
               <rect width="340" height="80" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
               <text x="16" y="26" fill="#195E52" font-size="14.5" font-weight="700">status (141 mã trạng thái)</text>
-              <text x="16" y="48" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK statusId · status</text>
+              <text x="16" y="48" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK statusId, status</text>
               <text x="16" y="68" fill="#195E52" font-size="12.5" font-weight="600">→ Ánh xạ thành 5 OutcomeGroup trong DimStatus</text>
             </g>
           </svg>
@@ -167,15 +167,15 @@
 
         <div class="chot" data-s="2">
           <span class="badge-red">Chốt phạm vi</span>
-          <span>Dữ liệu cập nhật đến <b>Chặng 15 — Azerbaijan GP (26/09/2026)</b> · Toàn bộ 7 bảng lõi giữ nguyên 100% quan hệ khóa ngoại khi vào DW.</span>
+          <span>Dữ liệu cập nhật đến <b>Chặng 15: Azerbaijan GP (26/09/2026)</b>, Toàn bộ 7 bảng lõi giữ nguyên 100% quan hệ khóa ngoại khi vào DW.</span>
         </div>
       </div>
     </div>
   </div>
   <aside class="thoai">
     <p data-b="0">Bộ dữ liệu Kaggle gốc có 17 tệp CSV với hơn 754 nghìn dòng. Qua khảo sát, nhóm tuyển chọn đúng 7 bảng lõi với 30.121 bản ghi, xoay quanh bảng kết quả chặng chính results có 27.568 dòng và 6 bảng danh mục liên quan từ mùa 1950 đến Chặng 15 Azerbaijan GP năm 2026.</p>
-    <p data-b="1">10 tệp còn lại được loại trừ có chủ đích: các bảng vòng đua lap_times, pit_stops, qualifying có mức hạt chi tiết hơn chặng đua; các bảng standings là dữ liệu cộng dồn dễ gây tính trùng; còn weather hay tire_stints chỉ có dữ liệu 2 năm 2025–2026.</p>
-    <p data-b="2">Bên phải là lược đồ ERD nguồn của 7 bảng lõi. Bảng results đóng vai trò trung tâm liên kết với races, drivers, constructors và status, còn races nối sang circuits và seasons — tạo nền tảng tự nhiên để thiết kế Star Schema ở tầng kho dữ liệu.</p>
+    <p data-b="1">10 tệp còn lại được loại trừ có chủ đích: các bảng vòng đua lap_times, pit_stops, qualifying có mức hạt chi tiết hơn chặng đua; các bảng standings là dữ liệu cộng dồn dễ gây tính trùng; còn weather hay tire_stints chỉ có dữ liệu 2 năm 2025-2026.</p>
+    <p data-b="2">Bên phải là lược đồ ERD nguồn của 7 bảng lõi. Bảng results đóng vai trò trung tâm liên kết với races, drivers, constructors và status, còn races nối sang circuits và seasons, tạo nền tảng tự nhiên để thiết kế Star Schema ở tầng kho dữ liệu.</p>
   </aside>
 </section>
 

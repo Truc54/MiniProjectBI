@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 05 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 05 (Trần Lê Trung Trực), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="5" data-nhan="Kiến trúc & Star" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+<section class="slide" data-id="5" data-nhan="Kiến trúc & Star" data-pill="Phần 1: Thiết kế Hệ thống" data-presenter="truc">
   <header class="hd"><span class="chip">Kiến trúc &amp; DW</span><h2>Kiến trúc BI 4 tầng &amp; Mô hình Star Schema (Transaction Fact)</h2></header>
   <div class="body">
     <div class="col full" style="gap:16px">
@@ -24,23 +24,23 @@
           </defs>
           <!-- Box 1: Source -->
           <rect x="4" y="8" width="290" height="96" rx="14" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
-          <text x="20" y="34" font-size="14" font-weight="700" fill="#1F6FEB">TẦNG 1 · NGUỒN DỮ LIỆU</text>
+          <text x="20" y="34" font-size="14" font-weight="700" fill="#1F6FEB">TẦNG 1: NGUỒN DỮ LIỆU</text>
           <text x="20" y="60" font-size="19" font-weight="700" fill="#0B2A5B">7 tệp CSV (Read-Only)</text>
-          <text x="20" y="85" font-size="14.5" fill="#4A5568">30.121 dòng · 1950–26/09/2026</text>
+          <text x="20" y="85" font-size="14.5" fill="#4A5568">30.121 dòng, 1950-26/09/2026</text>
 
           <line x1="298" y1="56" x2="346" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
 
           <!-- Box 2: Mage.ai -->
           <rect x="354" y="8" width="380" height="96" rx="14" fill="#E6F0FB" stroke="#1F6FEB" stroke-width="2"/>
-          <text x="370" y="34" font-size="14" font-weight="700" fill="#0B2A5B">TẦNG 2 · ĐIỀU PHỐI ETL (MAGE.AI 0.9.79)</text>
-          <text x="370" y="60" font-size="18.5" font-weight="700" fill="#0B2A5B">1 Pipeline tham số hóa · 5 Blocks</text>
-          <text x="370" y="85" font-size="14.5" fill="#123B7D">Full / Incremental · 3 Schedule Triggers</text>
+          <text x="370" y="34" font-size="14" font-weight="700" fill="#0B2A5B">TẦNG 2: ĐIỀU PHỐI ETL (MAGE.AI 0.9.79)</text>
+          <text x="370" y="60" font-size="18.5" font-weight="700" fill="#0B2A5B">1 Pipeline tham số hóa, 5 Blocks</text>
+          <text x="370" y="85" font-size="14.5" fill="#123B7D">Full / Incremental, 3 Schedule Triggers</text>
 
           <line x1="738" y1="56" x2="786" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
 
           <!-- Box 3: SQL Server + dbt -->
           <rect x="794" y="8" width="466" height="96" rx="14" fill="#0B2A5B"/>
-          <text x="812" y="34" font-size="14" font-weight="700" fill="#8CC4FF">TẦNG 3 · SQL SERVER 2022 (F1_BI) + DBT</text>
+          <text x="812" y="34" font-size="14" font-weight="700" fill="#8CC4FF">TẦNG 3: SQL SERVER 2022 (F1_BI) + DBT</text>
           <text x="812" y="60" font-size="18" font-weight="700" fill="#FFFFFF">stg (7) → stg_clean (7 view) → dw (Star + CCI)</text>
           <text x="812" y="85" font-size="14.5" fill="#CBD6E8">+ Schema ctl (etl_run_log, etl_batch_state, vw_monitoring)</text>
 
@@ -48,9 +48,9 @@
 
           <!-- Box 4: Consumers -->
           <rect x="1320" y="8" width="396" height="96" rx="14" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
-          <text x="1338" y="34" font-size="14" font-weight="700" fill="#195E52">TẦNG 4 · TIÊU THỤ READ-ONLY (SSOT)</text>
-          <text x="1338" y="60" font-size="18" font-weight="700" fill="#0B2A5B">Power BI (5 trang) · Streamlit AI</text>
-          <text x="1338" y="85" font-size="14.5" fill="#195E52">19 DAX Measures · f1_ai_reader + Gemini 3 Flash</text>
+          <text x="1338" y="34" font-size="14" font-weight="700" fill="#195E52">TẦNG 4: TIÊU THỤ READ-ONLY (SSOT)</text>
+          <text x="1338" y="60" font-size="18" font-weight="700" fill="#0B2A5B">Power BI (5 trang), Streamlit AI</text>
+          <text x="1338" y="85" font-size="14.5" fill="#195E52">19 DAX Measures, f1_ai_reader + Gemini 3 Flash</text>
         </svg>
       </div>
 
@@ -88,7 +88,7 @@
               <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">   full_date, calendar_year</text>
               <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   quarter_num, month_num</text>
               <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   day_of_week, month_name</text>
-              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1950–2026 + SK = -1</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1950-2026 + SK = -1</text>
             </g>
 
             <!-- DimRace -->
@@ -121,7 +121,7 @@
               <rect width="308" height="44" rx="16" fill="#0B2A5B"/><rect y="26" width="308" height="18" fill="#0B2A5B"/>
               <text x="16" y="28" fill="#fff" font-size="16" font-weight="800">dw.FactRaceResult (27.568)</text>
               <rect x="16" y="54" width="276" height="24" rx="6" fill="#FDECEB"/>
-              <text x="24" y="70" fill="#B80500" font-size="12.5" font-weight="700">Transaction Fact · Clustered Columnstore</text>
+              <text x="24" y="70" fill="#B80500" font-size="12.5" font-weight="700">Transaction Fact, Clustered Columnstore</text>
 
               <text x="16" y="102" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK  source_result_id (Degenerate NK)</text>
               <text x="16" y="124" fill="#0B2A5B" font-family="Consolas" font-size="13">FK  date_sk, race_sk, circuit_sk</text>
@@ -130,15 +130,15 @@
               <line x1="16" y1="158" x2="292" y2="158" stroke="#CBD8EA" stroke-width="1.2"/>
               <text x="16" y="178" fill="#123B7D" font-size="12.5" font-weight="700">CHỈ SỐ NGHIỆP VỤ (MEASURES)</text>
               <text x="16" y="200" fill="#141923" font-family="Consolas" font-size="13">    points (DECIMAL 10,2)</text>
-              <text x="16" y="220" fill="#141923" font-family="Consolas" font-size="13">    grid_position (INT · giữ 0)</text>
-              <text x="16" y="240" fill="#141923" font-family="Consolas" font-size="13">    finish_position (INT · NULLable)</text>
+              <text x="16" y="220" fill="#141923" font-family="Consolas" font-size="13">    grid_position (INT, giữ 0)</text>
+              <text x="16" y="240" fill="#141923" font-family="Consolas" font-size="13">    finish_position (INT, NULLable)</text>
               <text x="16" y="260" fill="#141923" font-family="Consolas" font-size="13">    position_order, position_text</text>
               <text x="16" y="280" fill="#E10600" font-family="Consolas" font-size="13" font-weight="700">    places_gained (grid - finish)</text>
 
               <line x1="16" y1="294" x2="292" y2="294" stroke="#CBD8EA" stroke-width="1.2"/>
               <text x="16" y="314" fill="#195E52" font-size="12.5" font-weight="700">5 CỜ BIT CHUẨN HÓA (SSOT)</text>
-              <text x="16" y="336" fill="#195E52" font-family="Consolas" font-size="13">    is_win · is_podium</text>
-              <text x="16" y="356" fill="#195E52" font-family="Consolas" font-size="13">    is_classified · is_points_finish</text>
+              <text x="16" y="336" fill="#195E52" font-family="Consolas" font-size="13">    is_win, is_podium</text>
+              <text x="16" y="356" fill="#195E52" font-family="Consolas" font-size="13">    is_classified, is_points_finish</text>
               <text x="16" y="376" fill="#195E52" font-family="Consolas" font-size="13">    is_valid_grid_start (grid &gt; 0)</text>
               <text x="16" y="406" fill="#4A5568" font-size="12">Không loại trừ nhau: cùng dùng cho Power BI &amp; AI</text>
             </g>
@@ -185,19 +185,19 @@
         <!-- RIGHT RATIONALE -->
         <div class="col" style="flex:0.65;gap:14px" data-s="2">
           <div class="card col" style="gap:6px;padding:18px 20px">
-            <span class="cap red" style="margin:0">1 · Loại bảng Fact &amp; Mức hạt</span>
+            <span class="cap red" style="margin:0">1. Loại bảng Fact &amp; Mức hạt</span>
             <div class="t-lg" style="font-size:20px">Transaction Fact Table</div>
             <p class="t-sm sub">Mỗi dòng ghi nhận đúng <b>1 lượt thi đấu</b> (<span class="m">1 resultId</span>) tại một chặng Grand Prix, dùng <b>Clustered Columnstore Index</b> tối ưu truy vấn tổng hợp OLAP.</p>
           </div>
 
           <div class="card col" style="gap:6px;padding:18px 20px">
-            <span class="cap" style="margin:0">2 · Chiến lược SCD &amp; Khóa SK</span>
+            <span class="cap" style="margin:0">2. Chiến lược SCD &amp; Khóa SK</span>
             <div class="t-lg" style="font-size:20px">SCD Type 1 + Unknown (<span class="m">SK = -1</span>)</div>
             <p class="t-sm sub">Các bảng danh mục lịch sử F1 chỉ sửa lỗi thuộc tính, không đổi phiên bản nên chọn <b>SCD1</b> với Deterministic SK và 1 dòng <span class="m">SK = -1</span> tránh bản ghi mồ côi.</p>
           </div>
 
           <div class="card tint-teal col" style="gap:6px;padding:18px 20px">
-            <span class="cap teal" style="margin:0">3 · Chuẩn hóa DimStatus &amp; 5 cờ BIT</span>
+            <span class="cap teal" style="margin:0">3. Chuẩn hóa DimStatus &amp; 5 cờ BIT</span>
             <div class="t-lg" style="font-size:20px">Tách chiều trạng thái + SSOT</div>
             <p class="t-sm sub">Tách 141 trạng thái thành <b>DimStatus</b> (5 nhóm <span class="m">OutcomeGroup</span>) thay vì nhét chuỗi rời vào Fact. 5 cờ <span class="m">BIT</span> dẫn xuất đảm bảo Power BI và AI Chatbot luôn tính cùng một định nghĩa.</p>
           </div>

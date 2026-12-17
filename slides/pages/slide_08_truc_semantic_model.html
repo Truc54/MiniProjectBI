@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 08 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 08 (Trần Lê Trung Trực), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="8" data-nhan="Semantic Model" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="truc">
+<section class="slide" data-id="8" data-nhan="Semantic Model" data-pill="Phần 2: Chi tiết 5 trang Dashboard" data-presenter="truc">
   <header class="hd"><span class="chip red">Power BI</span><h2>Mô hình ngữ nghĩa (Semantic Model) &amp; Bản đồ 5 trang Báo cáo</h2></header>
   <div class="body">
     <div class="row full" style="gap:24px">
@@ -18,7 +18,7 @@
         <div class="card col" style="gap:8px;padding:18px 22px" data-s="0">
           <span class="cap" style="margin:0">Cấu trúc quan hệ &amp; Quy tắc lọc</span>
           <ul class="ds" style="gap:7px">
-            <li style="font-size:17px"><b>6 quan hệ 1:N, lọc 1 chiều (Single):</b> Từ 6 bảng <span class="m">Dim*</span> chảy xuống <span class="m">dw FactRaceResult</span> — không dùng lọc 2 chiều tránh mơ hồ đường lọc.</li>
+            <li style="font-size:17px"><b>6 quan hệ 1:N, lọc 1 chiều (Single):</b> Từ 6 bảng <span class="m">Dim*</span> chảy xuống <span class="m">dw FactRaceResult</span>, không dùng lọc 2 chiều tránh mơ hồ đường lọc.</li>
             <li style="font-size:17px"><b>Tách bảng giám sát độc lập:</b> <span class="m">ctl vw_etl_run_monitoring</span> không nối vào Star Schema nghiệp vụ để tách biệt hoàn toàn ngữ cảnh vận hành.</li>
             <li style="font-size:17px"><b>Chuẩn hóa dữ liệu địa lý:</b> Gắn Data Category <span class="m">Country/Region</span>, kinh độ/vĩ độ cho <span class="m">DimCircuit</span>.</li>
           </ul>
@@ -27,11 +27,11 @@
         <div class="card col" style="gap:8px;padding:18px 22px" data-s="1">
           <div class="row" style="justify-content:space-between;align-items:center">
             <span class="cap teal" style="margin:0">Tập trung 19 DAX Measures chuẩn hóa</span>
-            <span class="tag teal">_Measures (14) · _ETL (5)</span>
+            <span class="tag teal">_Measures (14), _ETL (5)</span>
           </div>
           <ul class="ds" style="gap:6px">
             <li style="font-size:16.5px"><b>Nhóm thành tích:</b> <span class="m">Total Points</span>, <span class="m">Wins</span>, <span class="m">Podiums</span>, <span class="m">Points Per Entry</span>, <span class="m">Constructor Points Contribution Pct</span>.</li>
-            <li style="font-size:16.5px"><b>Nhóm hoàn thành &amp; Grid:</b> <span class="m">Classified Rate</span>, <span class="m">Non Classified Rate</span>, <span class="m">Mean Classified Finish</span>, <span class="m">Eligible Grid Sample Size</span> — bọc <span class="m">KEEPFILTERS(grid &gt; 0)</span> chống ghi đè ngữ cảnh trục!</li>
+            <li style="font-size:16.5px"><b>Nhóm hoàn thành &amp; Grid:</b> <span class="m">Classified Rate</span>, <span class="m">Non Classified Rate</span>, <span class="m">Mean Classified Finish</span>, <span class="m">Eligible Grid Sample Size</span>, bọc <span class="m">KEEPFILTERS(grid &gt; 0)</span> chống ghi đè ngữ cảnh trục!</li>
             <li style="font-size:16.5px"><b>Nhóm biến động BQ6:</b> <span class="m">Points Prior Round</span>, <span class="m">Points Delta vs Prior Round</span>.</li>
             <li style="font-size:16.5px"><b>Nhóm vận hành:</b> 5 measure trong <span class="m">_ETL_Measures</span> (Lượt chạy, Thành công %, Thời gian TB, Dòng ghi, Dòng từ chối).</li>
           </ul>
@@ -39,7 +39,7 @@
 
         <div class="card tint-blue" style="padding:14px 20px" data-s="1">
           <div class="cap" style="margin-bottom:4px">Hệ thống phân cấp (Hierarchies) hỗ trợ Drill-down</div>
-          <p class="t-sm"><b>Thời gian</b> (Năm→Quý→Tháng→Ngày) · <b>Chặng</b> (Mùa→Chặng) · <b>Đội→Tay đua</b> · <b>Quốc gia→Trường đua</b> · <b>OutcomeGroup→Status</b>.</p>
+          <p class="t-sm"><b>Thời gian</b> (Năm→Quý→Tháng→Ngày), <b>Chặng</b> (Mùa→Chặng), <b>Đội→Tay đua</b>, <b>Quốc gia→Trường đua</b>, <b>OutcomeGroup→Status</b>.</p>
         </div>
       </div>
 
@@ -54,8 +54,8 @@
           <!-- Page 1 -->
           <div class="card tint-teal row" style="padding:14px 18px;align-items:center;justify-content:space-between;border-left:6px solid var(--teal)">
             <div>
-              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 1 · Overview (Tổng quan 77 mùa)</div>
-              <p class="t-sm sub">6 KPI lịch sử · Quy mô chặng &amp; điểm · Tỷ lệ hoàn thành · Top 10 thắng · Donut 5 Outcome · Lưu ý 8 kỷ nguyên</p>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 1: Overview (Tổng quan 77 mùa)</div>
+              <p class="t-sm sub">6 KPI lịch sử, Quy mô chặng &amp; điểm, Tỷ lệ hoàn thành, Top 10 thắng, Donut 5 Outcome, Lưu ý 8 kỷ nguyên</p>
             </div>
             <div class="col" style="gap:4px;align-items:flex-end"><span class="tag teal">BQ1</span><span class="tag teal">BQ5</span></div>
           </div>
@@ -63,20 +63,20 @@
           <!-- Page 2 -->
           <div class="card row" style="padding:14px 18px;align-items:center;justify-content:space-between;border-left:6px solid var(--blue)">
             <div>
-              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 2 · Thành tích &amp; Biến động</div>
-              <p class="t-sm sub">Tách 2 cụm Slicer (Edit Interactions) · Matrix 2 cấp Đội → Tay đua · Waterfall Δ điểm &amp; bảng đóng góp chặng liền trước</p>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 2: Thành tích &amp; Biến động</div>
+              <p class="t-sm sub">Tách 2 cụm Slicer (Edit Interactions), Matrix 2 cấp Đội → Tay đua, Waterfall Δ điểm &amp; bảng đóng góp chặng liền trước</p>
             </div>
-            <div class="col" style="gap:4px;align-items:flex-end"><span class="tag blue">BQ1 · BQ2</span><span class="tag red">BQ6</span></div>
+            <div class="col" style="gap:4px;align-items:flex-end"><span class="tag blue">BQ1, BQ2</span><span class="tag red">BQ6</span></div>
           </div>
 
           <!-- Page 3 + Drill-through connected -->
           <div class="row" style="gap:14px;align-items:stretch">
             <div class="card grow" style="padding:14px 18px;border-left:6px solid var(--navy)">
               <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
-                <div style="font-size:19px;font-weight:800;color:var(--navy)">Trang 3 · Trường đua &amp; Kết quả</div>
-                <span class="tag navy">BQ3 · BQ4 · BQ5</span>
+                <div style="font-size:19px;font-weight:800;color:var(--navy)">Trang 3: Trường đua &amp; Kết quả</div>
+                <span class="tag navy">BQ3, BQ4, BQ5</span>
               </div>
-              <p class="t-sm sub">Top quốc gia · Bảng trường đua · Scatter độ cao · Bộ 3 biểu đồ Grid + cỡ mẫu 4 ô · Top nguyên nhân KPL</p>
+              <p class="t-sm sub">Top quốc gia, Bảng trường đua, Scatter độ cao, Bộ 3 biểu đồ Grid + cỡ mẫu 4 ô, Top nguyên nhân KPL</p>
             </div>
             <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:54px;flex:0 0 54px">
               <span style="font-size:11px;font-weight:800;color:var(--red);text-align:center;line-height:1.1">Chuột phải</span>
@@ -85,7 +85,7 @@
             </div>
             <div class="card tint-red" style="flex:0.82;padding:14px 18px;border-left:6px solid var(--red)">
               <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
-                <div style="font-size:18.5px;font-weight:800;color:#B80500">Trang Ẩn · Hồ sơ trường đua</div>
+                <div style="font-size:18.5px;font-weight:800;color:#B80500">Trang Ẩn: Hồ sơ trường đua</div>
                 <span class="tag red">Drill-through</span>
               </div>
               <p class="t-sm sub"><b>19 visual</b> nhận <span class="m">circuit_name</span>: 7 thẻ định danh, Top thắng, Lịch sử thắng, Donut, KPL ≥ 5 lượt.</p>
@@ -95,8 +95,8 @@
           <!-- Page 4 -->
           <div class="card row" style="padding:14px 18px;align-items:center;justify-content:space-between;background:#F4F6FA;border-left:6px solid #4A5568">
             <div>
-              <div style="font-size:19.5px;font-weight:800;color:var(--navy)">Trang 4 · Hệ thống Giám sát Vận hành ETL</div>
-              <p class="t-sm sub">Đọc <span class="m">ctl.vw_etl_run_monitoring</span> · 5 KPI ETL · Xu hướng thời gian chạy · Nhật ký kiểm toán · Nút ← Trang 1</p>
+              <div style="font-size:19.5px;font-weight:800;color:var(--navy)">Trang 4: Hệ thống Giám sát Vận hành ETL</div>
+              <p class="t-sm sub">Đọc <span class="m">ctl.vw_etl_run_monitoring</span>, 5 KPI ETL, Xu hướng thời gian chạy, Nhật ký kiểm toán, Nút ← Trang 1</p>
             </div>
             <span class="tag gray">Observability</span>
           </div>
@@ -109,7 +109,7 @@
     </div>
   </div>
   <aside class="thoai">
-    <p data-b="0">Chuyển sang phần thứ hai — phân tích chi tiết tầng Dashboard Power BI. Trước hết về Semantic Model: toàn bộ 6 bảng Dimension nối một-nhiều và lọc một chiều xuống bảng FactRaceResult để tránh mọi đường lọc mơ hồ, trong khi view giám sát ETL nằm tách biệt hoàn toàn.</p>
+    <p data-b="0">Chuyển sang phần thứ hai: phân tích chi tiết tầng Dashboard Power BI. Trước hết về Semantic Model: toàn bộ 6 bảng Dimension nối một-nhiều và lọc một chiều xuống bảng FactRaceResult để tránh mọi đường lọc mơ hồ, trong khi view giám sát ETL nằm tách biệt hoàn toàn.</p>
     <p data-b="1">Nhóm gom toàn bộ công thức về 19 DAX measure chuẩn hóa trong hai bảng _Measures và _ETL_Measures. Đáng chú ý, các measure cho BQ4 đều bọc KEEPFILTERS để không ghi đè trục vị trí xuất phát Grid khi lọc chéo. Hệ thống cũng cấu hình các cấp phân cấp để người dùng drill-down tự nhiên theo mùa chặng, đội tay đua và quốc gia trường đua.</p>
     <p data-b="2">Bên phải là bản đồ điều hướng đầy đủ 5 trang báo cáo chuẩn Full-HD gồm 4 trang chính và 1 trang ẩn Drill-through Hồ sơ trường đua nhận ngữ cảnh trực tiếp từ Trang 3. Năm slide tiếp theo sẽ phân tích cụ thể từng trang trên giao diện thật, mở đầu là bạn Phúc với Trang 1 Overview.</p>
   </aside>

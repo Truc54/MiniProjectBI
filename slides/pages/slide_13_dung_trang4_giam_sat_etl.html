@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Slide 13 (Dương Viết Dũng) — Formula 1 BI · Nhóm 7</title>
+<title>Slide 13 (Dương Viết Dũng), Formula 1 BI, Nhóm 7</title>
 <link rel="stylesheet" href="../shared/theme.css">
 </head>
 <body>
 <div id="stage">
 
-<section class="slide" data-id="13" data-nhan="Trang 4 · ETL" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="dung">
+<section class="slide" data-id="13" data-nhan="Trang 4: ETL" data-pill="Phần 2: Chi tiết 5 trang Dashboard" data-presenter="dung">
   <header class="hd"><span class="chip">Trang 4</span><h2>Hệ thống Giám sát Vận hành ETL (Observability &amp; Audit)</h2></header>
   <div class="body">
     <div class="row full" style="gap:24px;align-items:center">
@@ -54,7 +54,7 @@
           <span class="badge-n">2</span>
           <div>
             <h4>5 Chỉ số KPI Sức khỏe Pipeline</h4>
-            <p>Hiển thị trực diện từ <span class="m">_ETL_Measures</span>: <b>18</b> tổng lượt chạy · <b>100,0%</b> tỷ lệ thành công · <b>12,23s</b> thời gian chạy trung bình · <b>171K</b> dòng nạp thành công · <b>0</b> dòng bị từ chối / lỗi.</p>
+            <p>Hiển thị trực diện từ <span class="m">_ETL_Measures</span>: <b>18</b> tổng lượt chạy, <b>100,0%</b> tỷ lệ thành công, <b>12,23s</b> thời gian chạy trung bình, <b>171K</b> dòng nạp thành công, <b>0</b> dòng bị từ chối / lỗi.</p>
           </div>
         </div>
 
@@ -62,7 +62,7 @@
           <span class="badge-n">3</span>
           <div>
             <h4>Xu hướng thực thi &amp; Phân bổ theo bảng đích</h4>
-            <p>Theo dõi diễn biến số dòng nạp và thời gian thực thi theo ngày; biểu đồ thanh bên phải đối chiếu tỷ trọng khối lượng giữa 7 bảng lõi — nổi bật <span class="m">results</span> chiếm hơn 91% tổng dòng nạp.</p>
+            <p>Theo dõi diễn biến số dòng nạp và thời gian thực thi theo ngày; biểu đồ thanh bên phải đối chiếu tỷ trọng khối lượng giữa 7 bảng lõi, nổi bật <span class="m">results</span> chiếm hơn 91% tổng dòng nạp.</p>
           </div>
         </div>
 
@@ -70,14 +70,14 @@
           <span class="badge-n">4</span>
           <div>
             <h4>Bảng Nhật ký Kiểm toán thời gian thực</h4>
-            <p>Liệt kê từng lượt chạy theo thời điểm UTC, chế độ nạp, <span class="m">batch_key</span>, trạng thái tô màu, thời lượng, số dòng ghi/từ chối và thông báo lỗi — chỉ cần bấm <b>Refresh</b> sau bài test Fault Injection ở phần Demo là cảnh báo đỏ hiện ngay lập tức!</p>
+            <p>Liệt kê từng lượt chạy theo thời điểm UTC, chế độ nạp, <span class="m">batch_key</span>, trạng thái tô màu, thời lượng, số dòng ghi/từ chối và thông báo lỗi, chỉ cần bấm <b>Refresh</b> sau bài test Fault Injection ở phần Demo là cảnh báo đỏ hiện ngay lập tức!</p>
           </div>
         </div>
       </div>
     </div>
   </div>
   <aside class="thoai">
-    <p data-b="0">Khép lại tầng báo cáo Power BI là Trang 4 — Hệ thống Giám sát Vận hành ETL. Trang này đọc trực tiếp từ view ctl.vw_etl_run_monitoring, tách biệt hoàn toàn với Star Schema nghiệp vụ để phục vụ đội ngũ vận hành và kiểm toán dữ liệu.</p>
+    <p data-b="0">Khép lại tầng báo cáo Power BI là Trang 4: Hệ thống Giám sát Vận hành ETL. Trang này đọc trực tiếp từ view ctl.vw_etl_run_monitoring, tách biệt hoàn toàn với Star Schema nghiệp vụ để phục vụ đội ngũ vận hành và kiểm toán dữ liệu.</p>
     <p data-b="1">Vùng 1 cung cấp 4 bộ lọc kiểm toán theo bảng đích, chế độ nạp full hay incremental, trạng thái chạy và khoảng ngày UTC, cùng nút quay về Trang 1 ở góc phải.</p>
     <p data-b="2">Vùng 2 là 5 thẻ KPI cốt lõi từ bảng _ETL_Measures phản ánh tức thời sức khỏe pipeline: 18 lượt chạy, tỷ lệ thành công 100%, thời gian trung bình 12,23 giây, 171 nghìn dòng nạp thành công và 0 dòng bị từ chối.</p>
     <p data-b="3">Vùng 3 gồm hai biểu đồ theo dõi xu hướng thời gian thực thi qua các ngày và quy mô dòng nạp phân bổ cho 7 bảng đích, trong đó bảng results chiếm tỷ trọng áp đảo.</p>

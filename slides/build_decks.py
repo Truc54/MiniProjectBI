@@ -78,7 +78,7 @@ def build() -> None:
     full_path = SLIDES_DIR / "slide_thuyet_trinh_nhom7.html"
     full_path.write_text(
         DECK_TEMPLATE.format(
-            title="Formula 1 BI (1950–2026) — Slide Thuyết trình · Nhóm 7 (14 Slide)",
+            title="Formula 1 BI (1950-2026), Slide Thuyết trình, Nhóm 7 (14 Slide)",
             prefix="",
             sections="\n\n".join(all_sections_root),
         ),
@@ -91,13 +91,13 @@ def build() -> None:
         items = list(group)
         first_id, last_id = items[0][1], items[-1][1]
         range_slug = f"slide{first_id:02d}" if first_id == last_id else f"slide{first_id:02d}_{last_id:02d}"
-        range_label = f"Slide {first_id:02d}" if first_id == last_id else f"Slide {first_id:02d}–{last_id:02d}"
+        range_label = f"Slide {first_id:02d}" if first_id == last_id else f"Slide {first_id:02d}-{last_id:02d}"
         display_name = MEMBER_NAMES.get(presenter, presenter)
         out_name = f"clip_{idx:02d}_{presenter}_{range_slug}.html"
         out_path = DECKS_DIR / out_name
         out_path.write_text(
             DECK_TEMPLATE.format(
-                title=f"Clip {idx:02d} · {display_name} ({range_label}) — F1 BI Nhóm 7",
+                title=f"Clip {idx:02d}: {display_name} ({range_label}), F1 BI Nhóm 7",
                 prefix="../",
                 sections="\n\n".join(sec for _, _, sec in items),
             ),
