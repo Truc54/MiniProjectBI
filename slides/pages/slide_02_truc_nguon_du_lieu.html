@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 02 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="2" data-nhan="Nguồn dữ liệu" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+  <header class="hd"><span class="chip">Khảo sát nguồn</span><h2>Từ 17 tệp CSV (754.398 dòng) đến 7 bảng lõi phục vụ phân tích</h2></header>
+  <div class="body">
+    <div class="row full">
+      <!-- LEFT: 7 CORE VS 10 EXCLUDED -->
+      <div class="col" style="flex:1.08;gap:16px">
+        <div class="card" style="padding:16px 20px" data-s="0">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="cap" style="margin:0">7 bảng lõi được nạp vào Staging (30.121 dòng)</span>
+            <span class="tag teal">Cùng phạm vi 1950–26/09/2026</span>
+          </div>
+          <table class="bang" style="font-size:16px">
+            <tr><th>Tệp nguồn</th><th>Vai trò ngữ nghĩa</th><th class="r">Số dòng</th><th>Khóa chính</th></tr>
+            <tr class="hl"><td class="m"><b>results.csv</b></td><td>Kết quả từng tay đua mỗi chặng (Fact)</td><td class="m r"><b>27.568</b></td><td class="m">resultId</td></tr>
+            <tr><td class="m">races.csv</td><td>Danh mục chặng đua Grand Prix</td><td class="m r">1.164</td><td class="m">raceId</td></tr>
+            <tr><td class="m">drivers.csv</td><td>Hồ sơ tay đua lịch sử</td><td class="m r">879</td><td class="m">driverId</td></tr>
+            <tr><td class="m">constructors.csv</td><td>Danh mục đội đua / nhà sản xuất</td><td class="m r">214</td><td class="m">constructorId</td></tr>
+            <tr><td class="m">status.csv</td><td>Danh mục trạng thái kết thúc chặng</td><td class="m r">141</td><td class="m">statusId</td></tr>
+            <tr><td class="m">circuits.csv</td><td>Trường đua, quốc gia &amp; độ cao (m)</td><td class="m r">78</td><td class="m">circuitId</td></tr>
+            <tr><td class="m">seasons.csv</td><td>Danh mục 77 mùa giải tham chiếu</td><td class="m r">77</td><td class="m">year</td></tr>
+          </table>
+        </div>
+
+        <div class="card tint-orange" style="padding:15px 20px" data-s="1">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="cap orange" style="margin:0">10 tệp loại trừ có chủ đích (724.277 dòng)</span>
+            <span class="tag orange">Bảo vệ Grain &amp; tránh trùng lặp</span>
+          </div>
+          <ul class="ds" style="gap:6px">
+            <li style="font-size:16px"><b>Khác mức hạt (Lap / Pit / Qualifying):</b> <span class="m">lap_times</span> (632.937), <span class="m">pit_stops</span> (12.783), <span class="m">qualifying</span> (11.298) — không cùng grain 1 lượt thi đấu chặng chính.</li>
+            <li style="font-size:16px"><b>Bảng tổng hợp tích lũy (gây double-count):</b> <span class="m">driver_standings</span> (35.695), <span class="m">constructor_standings</span> (13.796), <span class="m">constructor_results</span> (13.030).</li>
+            <li style="font-size:16px"><b>Khác thể thức / chỉ có 2025–2026:</b> <span class="m">sprint_results</span> (590), <span class="m">tire_stints</span> (2.208), <span class="m">practice_results</span> (1.901), <span class="m">weather</span> (39).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: SOURCE ERD SVG -->
+      <div class="col" style="flex:0.95;gap:14px">
+        <div class="card grow col" style="padding:18px 20px;justify-content:space-between" data-s="2">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="cap" style="margin:0">Lược đồ quan hệ dữ liệu nguồn (Source ERD — 7 bảng lõi)</span>
+            <span class="tag blue">Kaggle · Ergast + 2025/2026</span>
+          </div>
+          <svg viewBox="0 0 820 560" style="width:100%;height:auto;flex:1 1 auto">
+            <defs>
+              <marker id="arr-erd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6FEB"/>
+              </marker>
+            </defs>
+            <!-- Connectors -->
+            <g stroke="#1F6FEB" stroke-width="2.4" fill="none">
+              <!-- seasons -> races -->
+              <path d="M 195 75 L 270 75" marker-end="url(#arr-erd)"/>
+              <!-- circuits -> races -->
+              <path d="M 615 75 L 545 75" marker-end="url(#arr-erd)"/>
+              <!-- races -> results -->
+              <path d="M 410 165 L 410 218" marker-end="url(#arr-erd)"/>
+              <!-- drivers -> results -->
+              <path d="M 225 320 L 280 320" marker-end="url(#arr-erd)"/>
+              <!-- constructors -> results -->
+              <path d="M 595 320 L 540 320" marker-end="url(#arr-erd)"/>
+              <!-- status -> results -->
+              <path d="M 410 470 L 410 420" marker-end="url(#arr-erd)"/>
+            </g>
+            <!-- Cardinality badges -->
+            <g font-family="Segoe UI" font-size="13" font-weight="700" fill="#0B2A5B">
+              <text x="234" y="64" text-anchor="middle">1 : N</text>
+              <text x="234" y="92" text-anchor="middle" font-size="12" fill="#4A5568">(year)</text>
+              <text x="580" y="64" text-anchor="middle">N : 1</text>
+              <text x="580" y="92" text-anchor="middle" font-size="12" fill="#4A5568">(circuitId)</text>
+              <text x="420" y="198">1 : N (raceId)</text>
+              <text x="252" y="308" text-anchor="middle">1 : N</text>
+              <text x="568" y="308" text-anchor="middle">N : 1</text>
+              <text x="420" y="452">1 : N (statusId)</text>
+            </g>
+
+            <!-- SEASONS -->
+            <g transform="translate(18,22)">
+              <rect width="177" height="106" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="177" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="177" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">seasons (77)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK year</text>
+              <text x="12" y="76" fill="#4A5568" font-family="Consolas" font-size="13">   url</text>
+              <text x="12" y="96" fill="#7A869A" font-size="12">Tham chiếu 1950–2026</text>
+            </g>
+
+            <!-- RACES -->
+            <g transform="translate(275,16)">
+              <rect width="265" height="148" rx="12" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="2.2"/>
+              <rect width="265" height="34" rx="12" fill="#123B7D"/><rect y="22" width="265" height="12" fill="#123B7D"/>
+              <text x="14" y="22" fill="#fff" font-size="15" font-weight="700">races (1.164)</text>
+              <text x="14" y="56" fill="#1F6FEB" font-family="Consolas" font-size="13.5" font-weight="700">PK raceId</text>
+              <text x="14" y="77" fill="#0B2A5B" font-family="Consolas" font-size="13">FK year, circuitId</text>
+              <text x="14" y="98" fill="#4A5568" font-family="Consolas" font-size="13">   round, name, date</text>
+              <text x="14" y="119" fill="#4A5568" font-family="Consolas" font-size="13">   time, url</text>
+              <text x="14" y="139" fill="#2F8F7E" font-size="12" font-weight="600">→ sinh DimRace &amp; DimDate</text>
+            </g>
+
+            <!-- CIRCUITS -->
+            <g transform="translate(618,18)">
+              <rect width="186" height="136" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="186" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="186" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">circuits (78)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK circuitId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   name, location</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   country, lat, lng</text>
+              <text x="12" y="117" fill="#EB6834" font-family="Consolas" font-size="13" font-weight="700">   alt (giữ 0m)</text>
+            </g>
+
+            <!-- DRIVERS -->
+            <g transform="translate(18,242)">
+              <rect width="206" height="154" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="206" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="206" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">drivers (879)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK driverId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   forename, surname</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   code, number, dob</text>
+              <text x="12" y="117" fill="#4A5568" font-family="Consolas" font-size="13">   nationality</text>
+              <text x="12" y="140" fill="#7A869A" font-size="12">865 tay đua có lượt đua</text>
+            </g>
+
+            <!-- RESULTS (CENTRAL) -->
+            <g transform="translate(284,222)">
+              <rect width="252" height="194" rx="14" fill="#F0F6FF" stroke="#E10600" stroke-width="3"/>
+              <rect width="252" height="36" rx="14" fill="#E10600"/><rect y="22" width="252" height="14" fill="#E10600"/>
+              <text x="14" y="24" fill="#fff" font-size="15.5" font-weight="800">results (27.568 dòng)</text>
+              <text x="14" y="58" fill="#B80500" font-family="Consolas" font-size="13.5" font-weight="700">PK resultId (Grain 1:1)</text>
+              <text x="14" y="80" fill="#0B2A5B" font-family="Consolas" font-size="13">FK raceId, driverId</text>
+              <text x="14" y="100" fill="#0B2A5B" font-family="Consolas" font-size="13">FK constructorId, statusId</text>
+              <text x="14" y="122" fill="#141923" font-family="Consolas" font-size="13">   grid, position, points</text>
+              <text x="14" y="143" fill="#141923" font-family="Consolas" font-size="13">   positionText, positionOrder</text>
+              <text x="14" y="164" fill="#4A5568" font-family="Consolas" font-size="13">   laps, fastestLapSpeed...</text>
+              <text x="14" y="184" fill="#E10600" font-size="12" font-weight="700">Bảng hạt nhân xây FactRaceResult</text>
+            </g>
+
+            <!-- CONSTRUCTORS -->
+            <g transform="translate(598,256)">
+              <rect width="206" height="126" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="206" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="206" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">constructors (214)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK constructorId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   name, nationality</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   constructorRef</text>
+              <text x="12" y="116" fill="#7A869A" font-size="12">213 đội đua có lượt đua</text>
+            </g>
+
+            <!-- STATUS -->
+            <g transform="translate(240,472)">
+              <rect width="340" height="80" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
+              <text x="16" y="26" fill="#195E52" font-size="14.5" font-weight="700">status (141 mã trạng thái)</text>
+              <text x="16" y="48" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK statusId · status</text>
+              <text x="16" y="68" fill="#195E52" font-size="12.5" font-weight="600">→ Ánh xạ thành 5 OutcomeGroup trong DimStatus</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chot" data-s="2">
+          <span class="badge-red">Chốt phạm vi</span>
+          <span>Dữ liệu cập nhật đến <b>Chặng 15 — Azerbaijan GP (26/09/2026)</b> · Toàn bộ 7 bảng lõi giữ nguyên 100% quan hệ khóa ngoại khi vào DW.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Bộ dữ liệu Kaggle gốc có 17 tệp CSV với hơn 754 nghìn dòng. Qua khảo sát, nhóm tuyển chọn đúng 7 bảng lõi với 30.121 bản ghi, xoay quanh bảng kết quả chặng chính results có 27.568 dòng và 6 bảng danh mục liên quan từ mùa 1950 đến Chặng 15 Azerbaijan GP năm 2026.</p>
+    <p data-b="1">10 tệp còn lại được loại trừ có chủ đích: các bảng vòng đua lap_times, pit_stops, qualifying có mức hạt chi tiết hơn chặng đua; các bảng standings là dữ liệu cộng dồn dễ gây tính trùng; còn weather hay tire_stints chỉ có dữ liệu 2 năm 2025–2026.</p>
+    <p data-b="2">Bên phải là lược đồ ERD nguồn của 7 bảng lõi. Bảng results đóng vai trò trung tâm liên kết với races, drivers, constructors và status, còn races nối sang circuits và seasons — tạo nền tảng tự nhiên để thiết kế Star Schema ở tầng kho dữ liệu.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

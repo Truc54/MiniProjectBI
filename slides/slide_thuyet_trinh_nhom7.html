@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Formula 1 BI (1950–2026) — Slide Thuyết trình · Nhóm 7 (14 Slide)</title>
+<link rel="stylesheet" href="shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="1" data-nhan="Mở đầu" data-pill="Mở đầu · Lộ trình trình bày" data-presenter="truc">
+  <div class="body">
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="cover-uni" data-s="0">
+          <img src="assets/logo_hcmus.svg" alt="Logo ĐH KHTN TP.HCM">
+          <div class="uni-txt">
+            <span>Trường Đại học Khoa học Tự nhiên · ĐHQG-HCM</span>
+            <small>Hệ thống Thông tin phục vụ Trí tuệ Kinh doanh (BI) · Nhóm 7</small>
+          </div>
+        </div>
+        <h1 class="cover-title" data-s="0">Hệ thống BI Phân tích<br><span>Formula 1 World Championship</span><br>(1950 – 2026)</h1>
+        <div class="cover-accent" data-s="0"></div>
+        <p class="t-md sub" data-s="0">Thiết kế Kho dữ liệu Star Schema, Pipeline ETL tự động (Mage.ai &amp; dbt), Dashboard Power BI đa tầng và Trợ lý AI Hỏi–Đáp có kiểm soát trên dữ liệu lịch sử 77 mùa giải F1.</p>
+        <div class="card" style="padding:16px 20px" data-s="0">
+          <div class="cap muted" style="margin-bottom:8px">Giảng viên hướng dẫn: Hồ Thị Hoàng Vy · Tiết Gia Hồng · Nguyễn Ngọc Minh Châu</div>
+          <div class="team-grid">
+            <div class="member-pill"><b>Dương Viết Dũng</b><span>23120241</span></div>
+            <div class="member-pill"><b>Lê Văn Lộc</b><span>23120141</span></div>
+            <div class="member-pill"><b>Trần Lê Trung Trực</b><span>23120180</span></div>
+            <div class="member-pill"><b>Nguyễn Hồng Phúc</b><span>23120331</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="card tint-navy" style="padding:24px 28px" data-s="1">
+          <div class="cap" style="color:#8CC4FF">Cấu trúc bài trình bày gồm 2 phần tách biệt</div>
+          <div class="col" style="gap:16px;margin-top:12px">
+            <div style="background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px">
+              <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:21px;font-weight:700;color:#fff">Phần 1 · Thuyết trình Thiết kế &amp; Dashboard</span>
+                <span class="tag" style="background:var(--red);color:#fff">Slide 2 → 14</span>
+              </div>
+              <p class="t-sm" style="color:#D8E4F5">Giải trình nguồn dữ liệu, Data Profiling, 6 câu hỏi nghiệp vụ (BQ1–BQ6), Star Schema, Measure, cơ chế ETL an toàn, bảo mật AI và phân tích chi tiết 5 trang Power BI.</p>
+            </div>
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px">
+              <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:21px;font-weight:700;color:#fff">Phần 2 · Video Demo Vận hành Trực tiếp</span>
+                <span class="tag" style="background:var(--teal);color:#fff">4 phần Live</span>
+              </div>
+              <p class="t-sm" style="color:#D8E4F5">Chạy thực tế Pipeline Mage + dbt, Kiểm thử chịu lỗi (Fault Injection), Tương tác Power BI &amp; Drill-through trực tiếp, và AI Chatbot + chặn SQL Injection.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="gap:14px" data-s="1">
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--blue)">77</span><span class="lbl">Mùa giải (1950–2026)</span></div>
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--navy)">27.568</span><span class="lbl">Lượt thi đấu (Fact)</span></div>
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--teal)">5 trang</span><span class="lbl">Power BI + AI Chat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Xin chào Cô và các bạn. Hôm nay Nhóm 7 xin trình bày đồ án Xây dựng Hệ thống Trí tuệ Kinh doanh phân tích dữ liệu giải đua Formula 1 World Championship giai đoạn 1950 đến 2026.</p>
+    <p data-b="1">Để tránh lặp nội dung và đi thẳng vào chiều sâu kỹ thuật, phần trình bày gồm hai chặng rõ ràng: Phần 1 thuyết trình trên slide về khảo sát dữ liệu, thiết kế Star Schema, giải thích chi tiết từng trang Dashboard Power BI và nghiệm thu; Phần 2 sẽ chuyển trực tiếp sang video demo vận hành hệ thống thực tế.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="2" data-nhan="Nguồn dữ liệu" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+  <header class="hd"><span class="chip">Khảo sát nguồn</span><h2>Từ 17 tệp CSV (754.398 dòng) đến 7 bảng lõi phục vụ phân tích</h2></header>
+  <div class="body">
+    <div class="row full">
+      <!-- LEFT: 7 CORE VS 10 EXCLUDED -->
+      <div class="col" style="flex:1.08;gap:16px">
+        <div class="card" style="padding:16px 20px" data-s="0">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="cap" style="margin:0">7 bảng lõi được nạp vào Staging (30.121 dòng)</span>
+            <span class="tag teal">Cùng phạm vi 1950–26/09/2026</span>
+          </div>
+          <table class="bang" style="font-size:16px">
+            <tr><th>Tệp nguồn</th><th>Vai trò ngữ nghĩa</th><th class="r">Số dòng</th><th>Khóa chính</th></tr>
+            <tr class="hl"><td class="m"><b>results.csv</b></td><td>Kết quả từng tay đua mỗi chặng (Fact)</td><td class="m r"><b>27.568</b></td><td class="m">resultId</td></tr>
+            <tr><td class="m">races.csv</td><td>Danh mục chặng đua Grand Prix</td><td class="m r">1.164</td><td class="m">raceId</td></tr>
+            <tr><td class="m">drivers.csv</td><td>Hồ sơ tay đua lịch sử</td><td class="m r">879</td><td class="m">driverId</td></tr>
+            <tr><td class="m">constructors.csv</td><td>Danh mục đội đua / nhà sản xuất</td><td class="m r">214</td><td class="m">constructorId</td></tr>
+            <tr><td class="m">status.csv</td><td>Danh mục trạng thái kết thúc chặng</td><td class="m r">141</td><td class="m">statusId</td></tr>
+            <tr><td class="m">circuits.csv</td><td>Trường đua, quốc gia &amp; độ cao (m)</td><td class="m r">78</td><td class="m">circuitId</td></tr>
+            <tr><td class="m">seasons.csv</td><td>Danh mục 77 mùa giải tham chiếu</td><td class="m r">77</td><td class="m">year</td></tr>
+          </table>
+        </div>
+
+        <div class="card tint-orange" style="padding:15px 20px" data-s="1">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="cap orange" style="margin:0">10 tệp loại trừ có chủ đích (724.277 dòng)</span>
+            <span class="tag orange">Bảo vệ Grain &amp; tránh trùng lặp</span>
+          </div>
+          <ul class="ds" style="gap:6px">
+            <li style="font-size:16px"><b>Khác mức hạt (Lap / Pit / Qualifying):</b> <span class="m">lap_times</span> (632.937), <span class="m">pit_stops</span> (12.783), <span class="m">qualifying</span> (11.298) — không cùng grain 1 lượt thi đấu chặng chính.</li>
+            <li style="font-size:16px"><b>Bảng tổng hợp tích lũy (gây double-count):</b> <span class="m">driver_standings</span> (35.695), <span class="m">constructor_standings</span> (13.796), <span class="m">constructor_results</span> (13.030).</li>
+            <li style="font-size:16px"><b>Khác thể thức / chỉ có 2025–2026:</b> <span class="m">sprint_results</span> (590), <span class="m">tire_stints</span> (2.208), <span class="m">practice_results</span> (1.901), <span class="m">weather</span> (39).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: SOURCE ERD SVG -->
+      <div class="col" style="flex:0.95;gap:14px">
+        <div class="card grow col" style="padding:18px 20px;justify-content:space-between" data-s="2">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="cap" style="margin:0">Lược đồ quan hệ dữ liệu nguồn (Source ERD — 7 bảng lõi)</span>
+            <span class="tag blue">Kaggle · Ergast + 2025/2026</span>
+          </div>
+          <svg viewBox="0 0 820 560" style="width:100%;height:auto;flex:1 1 auto">
+            <defs>
+              <marker id="arr-erd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6FEB"/>
+              </marker>
+            </defs>
+            <!-- Connectors -->
+            <g stroke="#1F6FEB" stroke-width="2.4" fill="none">
+              <!-- seasons -> races -->
+              <path d="M 195 75 L 270 75" marker-end="url(#arr-erd)"/>
+              <!-- circuits -> races -->
+              <path d="M 615 75 L 545 75" marker-end="url(#arr-erd)"/>
+              <!-- races -> results -->
+              <path d="M 410 165 L 410 218" marker-end="url(#arr-erd)"/>
+              <!-- drivers -> results -->
+              <path d="M 225 320 L 280 320" marker-end="url(#arr-erd)"/>
+              <!-- constructors -> results -->
+              <path d="M 595 320 L 540 320" marker-end="url(#arr-erd)"/>
+              <!-- status -> results -->
+              <path d="M 410 470 L 410 420" marker-end="url(#arr-erd)"/>
+            </g>
+            <!-- Cardinality badges -->
+            <g font-family="Segoe UI" font-size="13" font-weight="700" fill="#0B2A5B">
+              <text x="234" y="64" text-anchor="middle">1 : N</text>
+              <text x="234" y="92" text-anchor="middle" font-size="12" fill="#4A5568">(year)</text>
+              <text x="580" y="64" text-anchor="middle">N : 1</text>
+              <text x="580" y="92" text-anchor="middle" font-size="12" fill="#4A5568">(circuitId)</text>
+              <text x="420" y="198">1 : N (raceId)</text>
+              <text x="252" y="308" text-anchor="middle">1 : N</text>
+              <text x="568" y="308" text-anchor="middle">N : 1</text>
+              <text x="420" y="452">1 : N (statusId)</text>
+            </g>
+
+            <!-- SEASONS -->
+            <g transform="translate(18,22)">
+              <rect width="177" height="106" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="177" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="177" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">seasons (77)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK year</text>
+              <text x="12" y="76" fill="#4A5568" font-family="Consolas" font-size="13">   url</text>
+              <text x="12" y="96" fill="#7A869A" font-size="12">Tham chiếu 1950–2026</text>
+            </g>
+
+            <!-- RACES -->
+            <g transform="translate(275,16)">
+              <rect width="265" height="148" rx="12" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="2.2"/>
+              <rect width="265" height="34" rx="12" fill="#123B7D"/><rect y="22" width="265" height="12" fill="#123B7D"/>
+              <text x="14" y="22" fill="#fff" font-size="15" font-weight="700">races (1.164)</text>
+              <text x="14" y="56" fill="#1F6FEB" font-family="Consolas" font-size="13.5" font-weight="700">PK raceId</text>
+              <text x="14" y="77" fill="#0B2A5B" font-family="Consolas" font-size="13">FK year, circuitId</text>
+              <text x="14" y="98" fill="#4A5568" font-family="Consolas" font-size="13">   round, name, date</text>
+              <text x="14" y="119" fill="#4A5568" font-family="Consolas" font-size="13">   time, url</text>
+              <text x="14" y="139" fill="#2F8F7E" font-size="12" font-weight="600">→ sinh DimRace &amp; DimDate</text>
+            </g>
+
+            <!-- CIRCUITS -->
+            <g transform="translate(618,18)">
+              <rect width="186" height="136" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="186" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="186" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">circuits (78)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK circuitId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   name, location</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   country, lat, lng</text>
+              <text x="12" y="117" fill="#EB6834" font-family="Consolas" font-size="13" font-weight="700">   alt (giữ 0m)</text>
+            </g>
+
+            <!-- DRIVERS -->
+            <g transform="translate(18,242)">
+              <rect width="206" height="154" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="206" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="206" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">drivers (879)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK driverId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   forename, surname</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   code, number, dob</text>
+              <text x="12" y="117" fill="#4A5568" font-family="Consolas" font-size="13">   nationality</text>
+              <text x="12" y="140" fill="#7A869A" font-size="12">865 tay đua có lượt đua</text>
+            </g>
+
+            <!-- RESULTS (CENTRAL) -->
+            <g transform="translate(284,222)">
+              <rect width="252" height="194" rx="14" fill="#F0F6FF" stroke="#E10600" stroke-width="3"/>
+              <rect width="252" height="36" rx="14" fill="#E10600"/><rect y="22" width="252" height="14" fill="#E10600"/>
+              <text x="14" y="24" fill="#fff" font-size="15.5" font-weight="800">results (27.568 dòng)</text>
+              <text x="14" y="58" fill="#B80500" font-family="Consolas" font-size="13.5" font-weight="700">PK resultId (Grain 1:1)</text>
+              <text x="14" y="80" fill="#0B2A5B" font-family="Consolas" font-size="13">FK raceId, driverId</text>
+              <text x="14" y="100" fill="#0B2A5B" font-family="Consolas" font-size="13">FK constructorId, statusId</text>
+              <text x="14" y="122" fill="#141923" font-family="Consolas" font-size="13">   grid, position, points</text>
+              <text x="14" y="143" fill="#141923" font-family="Consolas" font-size="13">   positionText, positionOrder</text>
+              <text x="14" y="164" fill="#4A5568" font-family="Consolas" font-size="13">   laps, fastestLapSpeed...</text>
+              <text x="14" y="184" fill="#E10600" font-size="12" font-weight="700">Bảng hạt nhân xây FactRaceResult</text>
+            </g>
+
+            <!-- CONSTRUCTORS -->
+            <g transform="translate(598,256)">
+              <rect width="206" height="126" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="206" height="32" rx="12" fill="#0B2A5B"/><rect y="20" width="206" height="12" fill="#0B2A5B"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">constructors (214)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK constructorId</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="13">   name, nationality</text>
+              <text x="12" y="96" fill="#4A5568" font-family="Consolas" font-size="13">   constructorRef</text>
+              <text x="12" y="116" fill="#7A869A" font-size="12">213 đội đua có lượt đua</text>
+            </g>
+
+            <!-- STATUS -->
+            <g transform="translate(240,472)">
+              <rect width="340" height="80" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
+              <text x="16" y="26" fill="#195E52" font-size="14.5" font-weight="700">status (141 mã trạng thái)</text>
+              <text x="16" y="48" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK statusId · status</text>
+              <text x="16" y="68" fill="#195E52" font-size="12.5" font-weight="600">→ Ánh xạ thành 5 OutcomeGroup trong DimStatus</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chot" data-s="2">
+          <span class="badge-red">Chốt phạm vi</span>
+          <span>Dữ liệu cập nhật đến <b>Chặng 15 — Azerbaijan GP (26/09/2026)</b> · Toàn bộ 7 bảng lõi giữ nguyên 100% quan hệ khóa ngoại khi vào DW.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Bộ dữ liệu Kaggle gốc có 17 tệp CSV với hơn 754 nghìn dòng. Qua khảo sát, nhóm tuyển chọn đúng 7 bảng lõi với 30.121 bản ghi, xoay quanh bảng kết quả chặng chính results có 27.568 dòng và 6 bảng danh mục liên quan từ mùa 1950 đến Chặng 15 Azerbaijan GP năm 2026.</p>
+    <p data-b="1">10 tệp còn lại được loại trừ có chủ đích: các bảng vòng đua lap_times, pit_stops, qualifying có mức hạt chi tiết hơn chặng đua; các bảng standings là dữ liệu cộng dồn dễ gây tính trùng; còn weather hay tire_stints chỉ có dữ liệu 2 năm 2025–2026.</p>
+    <p data-b="2">Bên phải là lược đồ ERD nguồn của 7 bảng lõi. Bảng results đóng vai trò trung tâm liên kết với races, drivers, constructors và status, còn races nối sang circuits và seasons — tạo nền tảng tự nhiên để thiết kế Star Schema ở tầng kho dữ liệu.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="3" data-nhan="Data Profiling" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+  <header class="hd"><span class="chip blue">Data Profiling</span><h2>4 đặc thù ngữ nghĩa F1 phát hiện khi khảo sát và hướng xử lý</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:18px">
+      <!-- TOP 4 DIAGNOSTIC CARDS -->
+      <div class="row focus" style="gap:18px">
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="0" data-h="0">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag blue">Đặc thù 1</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">\N → NULL</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Chuỗi rỗng &amp; ký tự <span class="m">\N</span></div>
+          <p class="t-sm sub"><b>results.position</b> khuyết <b>11.074</b> dòng (40,2%); <b>fastestLapSpeed</b> khuyết <b>19.316</b> dòng (70,1%, chỉ đo từ 2004–2024); 14 tay đua trống quốc tịch.</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Chuẩn hóa về <span class="m">SQL NULL</span> ở tầng <span class="m">stg_clean</span>, tuyệt đối không điền 0.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="1" data-h="1">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag teal">Đặc thù 2</span><span class="m" style="font-size:15px;color:var(--teal);font-weight:700">grid = 0 · alt = 0</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Bảo toàn giá trị số <span class="m">0</span> hợp lệ</div>
+          <p class="t-sm sub"><b>1.638</b> dòng có <b>grid = 0</b> (xuất phát từ pit lane / không xếp lưới) và <b>3</b> trường đua có độ cao <b>alt = 0m</b> (mực nước biển).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Giữ nguyên giá trị 0, gắn cờ <span class="m">is_valid_grid_start</span> để loại khỏi phép tính tiến/lùi bậc.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="2" data-h="2">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag orange">Đặc thù 3</span><span class="m" style="font-size:15px;color:var(--orange);font-weight:700">141 → 5 nhóm</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Tách <span class="m">DNS</span> &amp; <span class="m">DSQ</span> khỏi DNF</div>
+          <p class="t-sm sub">Không gộp mù mọi lượt không về đích: <b>RETIREMENT_DNF</b> (9.771) khác bản chất với <b>DNS</b> (258), <b>DSQ</b> (162) và <b>OTHER</b> (1.538).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Xây bảng ánh xạ kiểm soát vào <span class="m">DimStatus.OutcomeGroup</span>.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="3" data-h="3">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag red">Đặc thù 4</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">10 → 25 điểm</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">8 kỷ nguyên đổi thang điểm</div>
+          <p class="t-sm sub">Từ 1950 (thắng 8đ, Top 5) qua 2003 (10đ, Top 8) đến bước nhảy <b>2010</b> (<b>25đ, Top 10</b>) và 2019–2024 (+1đ Fastest Lap).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Nhúng cảnh báo ngữ cảnh trực tiếp trên Power BI, ưu tiên so tỷ lệ %.</p>
+        </div>
+      </div>
+
+      <!-- BOTTOM: REAL DATA CHART FROM DATASET BY DECADE -->
+      <div class="card grow row" style="padding:20px 26px;gap:28px;align-items:center" data-s="3">
+        <div class="col" style="flex:1.45;gap:8px">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <div>
+              <span class="cap" style="margin:0">Minh chứng dữ liệu thật qua 8 thập niên (1950s – 2020s · tính trực tiếp từ dataset/results.csv)</span>
+              <div class="t-sm sub">Cột xanh: Tổng điểm ghi nhận theo thập niên (nhảy vọt từ 2010s) · Đường đỏ: Tỷ lệ được phân loại (%)</div>
+            </div>
+            <div class="row" style="gap:14px;font-size:14px;font-weight:700">
+              <span style="color:var(--blue)">■ Tổng điểm thập niên</span>
+              <span style="color:var(--red)">● Tỷ lệ phân loại (%)</span>
+            </div>
+          </div>
+          <!-- REAL DATA SVG CHART: Decades 1950s..2020s
+               Points:   2010.6, 2476.0, 3574.0, 3874.5, 4183.0, 6100.5, 20118.0, 14789.5 (max 22000)
+               Cls_pct:  49.8,   49.9,   49.2,   41.5,   48.8,   69.8,   82.1,    86.7    (0..100%)
+          -->
+          <svg viewBox="0 0 1120 300" style="width:100%;height:auto">
+            <!-- Grid lines -->
+            <g stroke="#E2EAF4" stroke-width="1.2">
+              <line x1="66" y1="36" x2="1050" y2="36"/>
+              <line x1="66" y1="90" x2="1050" y2="90"/>
+              <line x1="66" y1="144" x2="1050" y2="144"/>
+              <line x1="66" y1="198" x2="1050" y2="198"/>
+              <line x1="66" y1="252" x2="1050" y2="252" stroke="#94A3B8" stroke-width="1.5"/>
+            </g>
+            <!-- Left Y axis (Points) -->
+            <g font-family="Consolas" font-size="13" fill="#5B6B82" text-anchor="end">
+              <text x="58" y="40">22K</text>
+              <text x="58" y="94">16.5K</text>
+              <text x="58" y="148">11K</text>
+              <text x="58" y="202">5.5K</text>
+              <text x="58" y="256">0</text>
+            </g>
+            <!-- Right Y axis (%) -->
+            <g font-family="Consolas" font-size="13" fill="#E10600" text-anchor="start">
+              <text x="1060" y="40">100%</text>
+              <text x="1060" y="94">75%</text>
+              <text x="1060" y="148">50%</text>
+              <text x="1060" y="202">25%</text>
+              <text x="1060" y="256">0%</text>
+            </g>
+            <!-- Vertical divider at 2010s scoring rule jump -->
+            <line x1="802" y1="24" x2="802" y2="252" stroke="#E10600" stroke-width="1.8" stroke-dasharray="6 5"/>
+            <rect x="730" y="6" width="154" height="22" rx="11" fill="#FDECEB"/>
+            <text x="807" y="21" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B80500">Đổi luật 2010 (25đ)</text>
+
+            <!-- Bars (height scale: 216px = 22000 pts) -->
+            <g>
+              <!-- 1950s: 2011 -> h=20 -->
+              <rect x="92" y="232" width="66" height="20" rx="6" fill="#9AC2F9"/>
+              <text x="125" y="226" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">2.011</text>
+              <!-- 1960s: 2476 -> h=24 -->
+              <rect x="215" y="228" width="66" height="24" rx="6" fill="#9AC2F9"/>
+              <text x="248" y="222" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">2.476</text>
+              <!-- 1970s: 3574 -> h=35 -->
+              <rect x="338" y="217" width="66" height="35" rx="6" fill="#9AC2F9"/>
+              <text x="371" y="211" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">3.574</text>
+              <!-- 1980s: 3875 -> h=38 -->
+              <rect x="461" y="214" width="66" height="38" rx="6" fill="#9AC2F9"/>
+              <text x="494" y="208" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">3.875</text>
+              <!-- 1990s: 4183 -> h=41 -->
+              <rect x="584" y="211" width="66" height="41" rx="6" fill="#9AC2F9"/>
+              <text x="617" y="205" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">4.183</text>
+              <!-- 2000s: 6101 -> h=60 -->
+              <rect x="707" y="192" width="66" height="60" rx="6" fill="#5A9CF5"/>
+              <text x="740" y="186" text-anchor="middle" font-family="Consolas" font-size="13" fill="#0B2A5B" font-weight="700">6.101</text>
+              <!-- 2010s: 20118 -> h=198 -->
+              <rect x="830" y="54" width="66" height="198" rx="6" fill="#1F6FEB"/>
+              <text x="863" y="48" text-anchor="middle" font-family="Consolas" font-size="13.5" fill="#0B2A5B" font-weight="800">20.118</text>
+              <!-- 2020s (2020-2026): 14790 -> h=145 -->
+              <rect x="953" y="107" width="66" height="145" rx="6" fill="#1F6FEB"/>
+              <text x="986" y="101" text-anchor="middle" font-family="Consolas" font-size="13.5" fill="#0B2A5B" font-weight="800">14.790*</text>
+            </g>
+
+            <!-- Line (Classified %: y = 252 - pct*2.16) -->
+            <!-- 49.8->144, 49.9->144, 49.2->146, 41.5->162, 48.8->147, 69.8->101, 82.1->75, 86.7->65 -->
+            <polyline points="125,144 248,144 371,146 494,162 617,147 740,101 863,75 986,65" fill="none" stroke="#E10600" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#FFFFFF" stroke="#E10600" stroke-width="3">
+              <circle cx="125" cy="144" r="5.5"/><circle cx="248" cy="144" r="5.5"/><circle cx="371" cy="146" r="5.5"/>
+              <circle cx="494" cy="162" r="5.5"/><circle cx="617" cy="147" r="5.5"/><circle cx="740" cy="101" r="5.5"/>
+              <circle cx="863" cy="75" r="5.5"/><circle cx="986" cy="65" r="5.5"/>
+            </g>
+            <g font-family="Consolas" font-size="13" font-weight="700" fill="#B80500" text-anchor="middle">
+              <text x="125" y="132">49,8%</text><text x="248" y="132">49,9%</text><text x="371" y="134">49,2%</text>
+              <text x="494" y="182">41,5%</text><text x="617" y="135">48,8%</text><text x="740" y="89">69,8%</text>
+              <text x="863" y="69" fill="#FFFFFF" stroke="#B80500" stroke-width="3" paint-order="stroke">82,1%</text>
+              <text x="986" y="53">86,7%</text>
+            </g>
+            <!-- X axis labels -->
+            <g font-family="Segoe UI" font-size="14" font-weight="700" fill="#141923" text-anchor="middle">
+              <text x="125" y="276">1950s</text><text x="248" y="276">1960s</text><text x="371" y="276">1970s</text>
+              <text x="494" y="276">1980s</text><text x="617" y="276">1990s</text><text x="740" y="276">2000s</text>
+              <text x="863" y="276">2010s</text><text x="986" y="276">2020–26*</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="col" style="flex:0.55;gap:12px">
+          <div class="card tint-blue" style="padding:14px 18px">
+            <div class="cap">Tác động đến thiết kế BI</div>
+            <ul class="ds" style="gap:7px">
+              <li style="font-size:16px">Thập niên <b>1980s</b> có tỷ lệ hoàn thành chạm đáy <b>41,5%</b> (kỷ nguyên turbo dễ hỏng động cơ).</li>
+              <li style="font-size:16px">Giai đoạn <b>2020–2026</b> đạt <b>86,7%</b> — độ tin cậy xe tăng gấp đôi.</li>
+              <li style="font-size:16px">Tổng điểm <b>2010s (20.118đ)</b> tăng gấp <b>3,3 lần</b> 2000s chủ yếu do đổi luật điểm 2010.</li>
+            </ul>
+          </div>
+          <div class="chot soft" style="padding:12px 16px;font-size:16px">
+            <span><b>Nguyên tắc:</b> Không làm mất ngữ nghĩa nguồn khi làm sạch; mọi quy tắc đều được mã hóa thành test tự động trong <b>dbt</b>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Khi profiling dữ liệu thật, nhóm phát hiện 4 đặc thù ngữ nghĩa quan trọng. Thứ nhất, tệp nguồn dùng ký tự \N cho dữ liệu khuyết — như 11.074 dòng không có vị trí về đích, chiếm 40,2%. Nhóm chuyển toàn bộ về SQL NULL ở tầng stg_clean và tuyệt đối không ép về số 0.</p>
+    <p data-b="1">Thứ hai, ngược lại, số 0 trong grid bằng 0 — gồm 1.638 lượt xuất phát pit lane — và độ cao 0 mét của 3 trường đua là giá trị có thật, nên phải giữ nguyên và gắn cờ is_valid_grid_start để lọc đúng khi tính chỉ số tiến lùi bậc.</p>
+    <p data-b="2">Thứ ba, 141 mã trạng thái kết thúc được ánh xạ có kiểm soát thành 5 nhóm OutcomeGroup, tách rạch ròi DNS và DSQ ra khỏi nhóm bỏ cuộc RETIREMENT_DNF thay vì gộp chung.</p>
+    <p data-b="3">Thứ tư, biểu đồ dữ liệu thật theo 8 thập niên bên dưới cho thấy hai xu hướng rõ nét: tỷ lệ hoàn thành tăng từ đáy 41,5% thập niên 80 lên 86,7% giai đoạn 2020–2026; còn tổng điểm tăng vọt hơn 3 lần từ thập niên 2010 do luật nâng điểm thắng từ 10 lên 25. Nhờ phát hiện này, dashboard luôn đặt cảnh báo so sánh ngữ cảnh.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="4" data-nhan="6 Câu hỏi BQ" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+  <header class="hd"><span class="chip">Nghiệp vụ</span><h2>6 Câu hỏi Nghiệp vụ (BQ1–BQ6) &amp; Ma trận ánh xạ sang Power BI</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:16px">
+      <div class="card focus" style="padding:18px 24px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center" data-s="0">
+        <table class="bang" style="font-size:19px">
+          <tr>
+            <th style="width:96px;padding:13px 14px">Mã BQ</th>
+            <th style="width:37%;padding:13px 14px">Câu hỏi phân tích nghiệp vụ</th>
+            <th style="width:28%;padding:13px 14px">Chiều &amp; Chỉ số chính (DAX)</th>
+            <th style="width:25%;padding:13px 14px">Trang Power BI giải quyết</th>
+          </tr>
+          <tr data-h="1">
+            <td style="padding:16px 14px"><span class="tag navy">BQ1</span></td>
+            <td style="padding:16px 14px"><b>Xu hướng vĩ mô 77 mùa:</b> Quy mô chặng, tổng điểm, tỷ lệ hoàn thành biến động ra sao từ 1950–2026?</td>
+            <td class="sub" style="padding:16px 14px">Mùa giải → Chặng · <span class="m">Total Points</span>, <span class="m">Classified Rate</span>, <span class="m">Wins</span></td>
+            <td style="padding:16px 14px"><span class="tag teal">Trang 1 · Overview</span> <span class="tag blue">Trang 2</span></td>
+          </tr>
+          <tr data-h="1">
+            <td style="padding:16px 14px"><span class="tag navy">BQ2</span></td>
+            <td style="padding:16px 14px"><b>Tay đua &amp; Đội đua:</b> Ai dẫn đầu về điểm, thắng, podium và tỷ trọng đóng góp nội bộ đội đua?</td>
+            <td class="sub" style="padding:16px 14px">Đội đua → Tay đua · <span class="m">Total Points</span>, <span class="m">Wins</span>, <span class="m">Contribution Pct</span></td>
+            <td style="padding:16px 14px"><span class="tag teal">Trang 1</span> <span class="tag blue">Trang 2 (Matrix 2 cấp)</span></td>
+          </tr>
+          <tr data-h="2">
+            <td style="padding:16px 14px"><span class="tag navy">BQ3</span></td>
+            <td style="padding:16px 14px"><b>Trường đua &amp; Địa lý:</b> Quốc gia/trường đua tổ chức nhiều nhất; độ cao có liên hệ tỷ lệ không phân loại?</td>
+            <td class="sub" style="padding:16px 14px">Quốc gia → Trường đua · Số chặng, Độ cao (m), <span class="m">Non Classified Rate</span></td>
+            <td style="padding:16px 14px"><span class="tag blue">Trang 3</span> <span class="tag red">Trang Ẩn Drill-through</span></td>
+          </tr>
+          <tr data-h="2">
+            <td style="padding:16px 14px"><span class="tag navy">BQ4</span></td>
+            <td style="padding:16px 14px"><b>Vị trí xuất phát → Kết quả:</b> Grid ảnh hưởng thế nào đến hạng về đích, điểm TB và số bậc tiến/lùi?</td>
+            <td class="sub" style="padding:16px 14px">Grid (1–26) · <span class="m">Mean Classified Finish</span>, <span class="m">Avg Places Gained</span>, cỡ mẫu <span class="m">n</span></td>
+            <td style="padding:16px 14px"><span class="tag blue">Trang 3 (cỡ mẫu 4 ô)</span></td>
+          </tr>
+          <tr data-h="2">
+            <td style="padding:16px 14px"><span class="tag navy">BQ5</span></td>
+            <td style="padding:16px 14px"><b>Cơ cấu kết quả &amp; Rủi ro:</b> Tỷ trọng 5 nhóm <span class="m">OutcomeGroup</span> theo mùa/đội và top nguyên nhân KPL?</td>
+            <td class="sub" style="padding:16px 14px">OutcomeGroup → Status · <span class="m">Non Classified Rate</span>, đếm theo nguyên nhân</td>
+            <td style="padding:16px 14px"><span class="tag teal">Trang 1</span> <span class="tag blue">Trang 3</span> <span class="tag red">Trang Ẩn</span></td>
+          </tr>
+          <tr data-h="3">
+            <td style="padding:16px 14px"><span class="tag red">BQ6</span></td>
+            <td style="padding:16px 14px"><b>Biến động chặng liền kề:</b> Điểm của đội và tay đua tăng/giảm (<span class="m">Δ điểm</span>) ra sao so với chặng ngay trước?</td>
+            <td class="sub" style="padding:16px 14px">Mùa &amp; Chặng · <span class="m">Points Prior Round</span>, <span class="m">Points Delta vs Prior Round</span></td>
+            <td style="padding:16px 14px"><span class="tag blue">Trang 2 (Waterfall + Đóng góp)</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="row" style="gap:18px" data-s="3">
+        <div class="card tint-blue grow row" style="align-items:center;gap:16px;padding:16px 22px">
+          <span class="tag navy" style="font-size:15px;padding:6px 14px">Giám sát vận hành</span>
+          <p class="t-sm"><b>Trang 4 — Giám sát ETL:</b> Theo dõi sức khỏe nạp dữ liệu (<span class="m">ctl.vw_etl_run_monitoring</span>) — lượt chạy, tỷ lệ thành công, thời gian và dòng từ chối.</p>
+        </div>
+        <div class="card tint-orange grow row" style="align-items:center;gap:16px;padding:16px 22px">
+          <span class="tag orange" style="font-size:15px;padding:6px 14px">Hỏi–Đáp tự nhiên</span>
+          <p class="t-sm"><b>Streamlit + Gemini 3 Flash:</b> Trả lời câu hỏi ad-hoc trên cùng nguồn <span class="m">dw.*</span> &amp; <span class="m">ctl.*</span>, xuất bảng thật và biểu đồ Altair.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Từ dữ liệu đã khảo sát, nhóm xây dựng 6 câu hỏi nghiệp vụ BQ1 đến BQ6 và ánh xạ trực tiếp sang cấu trúc 5 trang Power BI để mỗi biểu đồ đều phục vụ một mục đích phân tích cụ thể.</p>
+    <p data-b="1">BQ1 và BQ2 tập trung vào xu hướng vĩ mô 77 mùa cùng thành tích tay đua, đội đua và tỷ trọng đóng góp nội bộ — được trình bày xuyên suốt ở Trang 1 Overview và Trang 2 Thành tích &amp; Biến động.</p>
+    <p data-b="2">BQ3, BQ4 và BQ5 đi sâu vào địa lý trường đua, mối quan hệ giữa vị trí xuất phát Grid với kết quả về đích trên cỡ mẫu hợp lệ, và cơ cấu 5 nhóm trạng thái kết quả — tập trung tại Trang 3 cùng Trang ẩn Drill-through Hồ sơ trường đua.</p>
+    <p data-b="3">BQ6 phân tích biến động điểm số giữa hai chặng liên tiếp bằng biểu đồ Waterfall ở Trang 2. Bên cạnh 6 câu hỏi nghiệp vụ, hệ thống còn bổ sung Trang 4 giám sát vận hành ETL và ứng dụng AI Chatbot dùng chung một nguồn dữ liệu chuẩn duy nhất.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="5" data-nhan="Kiến trúc & Star" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+  <header class="hd"><span class="chip">Kiến trúc &amp; DW</span><h2>Kiến trúc BI 4 tầng &amp; Mô hình Star Schema (Transaction Fact)</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:16px">
+      <!-- TOP: 4-TIER ARCHITECTURE PIPELINE -->
+      <div class="card" style="padding:14px 20px" data-s="0">
+        <div class="cap" style="margin-bottom:8px">Luồng dữ liệu End-to-End 4 tầng (Dockerized Mage.ai + SQL Server 2022 + dbt)</div>
+        <svg viewBox="0 0 1720 112" style="width:100%;height:auto">
+          <defs>
+            <marker id="arr-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6FEB"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Source -->
+          <rect x="4" y="8" width="290" height="96" rx="14" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
+          <text x="20" y="34" font-size="14" font-weight="700" fill="#1F6FEB">TẦNG 1 · NGUỒN DỮ LIỆU</text>
+          <text x="20" y="60" font-size="19" font-weight="700" fill="#0B2A5B">7 tệp CSV (Read-Only)</text>
+          <text x="20" y="85" font-size="14.5" fill="#4A5568">30.121 dòng · 1950–26/09/2026</text>
+
+          <line x1="298" y1="56" x2="346" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 2: Mage.ai -->
+          <rect x="354" y="8" width="380" height="96" rx="14" fill="#E6F0FB" stroke="#1F6FEB" stroke-width="2"/>
+          <text x="370" y="34" font-size="14" font-weight="700" fill="#0B2A5B">TẦNG 2 · ĐIỀU PHỐI ETL (MAGE.AI 0.9.79)</text>
+          <text x="370" y="60" font-size="18.5" font-weight="700" fill="#0B2A5B">1 Pipeline tham số hóa · 5 Blocks</text>
+          <text x="370" y="85" font-size="14.5" fill="#123B7D">Full / Incremental · 3 Schedule Triggers</text>
+
+          <line x1="738" y1="56" x2="786" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 3: SQL Server + dbt -->
+          <rect x="794" y="8" width="466" height="96" rx="14" fill="#0B2A5B"/>
+          <text x="812" y="34" font-size="14" font-weight="700" fill="#8CC4FF">TẦNG 3 · SQL SERVER 2022 (F1_BI) + DBT</text>
+          <text x="812" y="60" font-size="18" font-weight="700" fill="#FFFFFF">stg (7) → stg_clean (7 view) → dw (Star + CCI)</text>
+          <text x="812" y="85" font-size="14.5" fill="#CBD6E8">+ Schema ctl (etl_run_log, etl_batch_state, vw_monitoring)</text>
+
+          <line x1="1264" y1="56" x2="1312" y2="56" stroke="#E10600" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 4: Consumers -->
+          <rect x="1320" y="8" width="396" height="96" rx="14" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
+          <text x="1338" y="34" font-size="14" font-weight="700" fill="#195E52">TẦNG 4 · TIÊU THỤ READ-ONLY (SSOT)</text>
+          <text x="1338" y="60" font-size="18" font-weight="700" fill="#0B2A5B">Power BI (5 trang) · Streamlit AI</text>
+          <text x="1338" y="85" font-size="14.5" fill="#195E52">19 DAX Measures · f1_ai_reader + Gemini 3 Flash</text>
+        </svg>
+      </div>
+
+      <!-- BOTTOM: STAR SCHEMA SVG + DESIGN RATIONALE -->
+      <div class="row grow" style="gap:20px">
+        <!-- Star Schema SVG (100% accurate to dbt/models/marts/fact_race_result.sql) -->
+        <div class="card" style="flex:1.38;padding:16px 20px;display:flex;flex-direction:column" data-s="1">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span class="cap" style="margin:0">Mô hình Star Schema vật lý tại schema <span class="m">dw</span> (1 Transaction Fact + 6 Dimension SCD Type 1)</span>
+            <span class="tag red">Grain = 1 resultId</span>
+          </div>
+          <svg viewBox="0 0 980 518" style="width:100%;height:auto;flex:1 1 auto">
+            <!-- Connectors 1:N to center Fact -->
+            <g stroke="#1F6FEB" stroke-width="2.2" fill="none">
+              <path d="M 248 92 L 336 168"/>
+              <path d="M 248 258 L 336 258"/>
+              <path d="M 248 424 L 336 346"/>
+              <path d="M 732 92 L 644 168"/>
+              <path d="M 732 258 L 644 258"/>
+              <path d="M 732 424 L 644 346"/>
+            </g>
+            <!-- 1:N labels -->
+            <g font-family="Consolas" font-size="12.5" font-weight="700" fill="#1F6FEB">
+              <text x="272" y="114">1:N</text><text x="276" y="249">1:N</text><text x="272" y="408">1:N</text>
+              <text x="684" y="114">N:1</text><text x="682" y="249">N:1</text><text x="684" y="408">N:1</text>
+            </g>
+
+            <!-- LEFT 3 DIMS -->
+            <!-- DimDate -->
+            <g transform="translate(8,14)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimDate (28.125)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK date_sk (YYYYMMDD)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">   full_date, calendar_year</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   quarter_num, month_num</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   day_of_week, month_name</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1950–2026 + SK = -1</text>
+            </g>
+
+            <!-- DimRace -->
+            <g transform="translate(8,184)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimRace (1.165)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK race_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_race_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   season_year, round_num</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   race_name, race_date</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1.164 chặng + SK = -1</text>
+            </g>
+
+            <!-- DimCircuit -->
+            <g transform="translate(8,354)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimCircuit (79)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK circuit_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_circuit_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   circuit_name, country</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   locality, altitude_m, lat/lng</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">78 trường đua + SK = -1</text>
+            </g>
+
+            <!-- CENTER FACT -->
+            <g transform="translate(336,44)">
+              <rect width="308" height="430" rx="16" fill="#F5F9FF" stroke="#E10600" stroke-width="3"/>
+              <rect width="308" height="44" rx="16" fill="#0B2A5B"/><rect y="26" width="308" height="18" fill="#0B2A5B"/>
+              <text x="16" y="28" fill="#fff" font-size="16" font-weight="800">dw.FactRaceResult (27.568)</text>
+              <rect x="16" y="54" width="276" height="24" rx="6" fill="#FDECEB"/>
+              <text x="24" y="70" fill="#B80500" font-size="12.5" font-weight="700">Transaction Fact · Clustered Columnstore</text>
+
+              <text x="16" y="102" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK  source_result_id (Degenerate NK)</text>
+              <text x="16" y="124" fill="#0B2A5B" font-family="Consolas" font-size="13">FK  date_sk, race_sk, circuit_sk</text>
+              <text x="16" y="144" fill="#0B2A5B" font-family="Consolas" font-size="13">FK  driver_sk, constructor_sk, status_sk</text>
+
+              <line x1="16" y1="158" x2="292" y2="158" stroke="#CBD8EA" stroke-width="1.2"/>
+              <text x="16" y="178" fill="#123B7D" font-size="12.5" font-weight="700">CHỈ SỐ NGHIỆP VỤ (MEASURES)</text>
+              <text x="16" y="200" fill="#141923" font-family="Consolas" font-size="13">    points (DECIMAL 10,2)</text>
+              <text x="16" y="220" fill="#141923" font-family="Consolas" font-size="13">    grid_position (INT · giữ 0)</text>
+              <text x="16" y="240" fill="#141923" font-family="Consolas" font-size="13">    finish_position (INT · NULLable)</text>
+              <text x="16" y="260" fill="#141923" font-family="Consolas" font-size="13">    position_order, position_text</text>
+              <text x="16" y="280" fill="#E10600" font-family="Consolas" font-size="13" font-weight="700">    places_gained (grid - finish)</text>
+
+              <line x1="16" y1="294" x2="292" y2="294" stroke="#CBD8EA" stroke-width="1.2"/>
+              <text x="16" y="314" fill="#195E52" font-size="12.5" font-weight="700">5 CỜ BIT CHUẨN HÓA (SSOT)</text>
+              <text x="16" y="336" fill="#195E52" font-family="Consolas" font-size="13">    is_win · is_podium</text>
+              <text x="16" y="356" fill="#195E52" font-family="Consolas" font-size="13">    is_classified · is_points_finish</text>
+              <text x="16" y="376" fill="#195E52" font-family="Consolas" font-size="13">    is_valid_grid_start (grid &gt; 0)</text>
+              <text x="16" y="406" fill="#4A5568" font-size="12">Không loại trừ nhau: cùng dùng cho Power BI &amp; AI</text>
+            </g>
+
+            <!-- RIGHT 3 DIMS -->
+            <!-- DimDriver -->
+            <g transform="translate(732,14)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimDriver (880)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK driver_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_driver_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   full_name, code, number</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   nationality, dob</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">879 tay đua + SK = -1</text>
+            </g>
+
+            <!-- DimConstructor -->
+            <g transform="translate(732,184)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimConstructor (215)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK constructor_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_constructor_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   constructor_name</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   nationality</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">214 đội đua + SK = -1</text>
+            </g>
+
+            <!-- DimStatus (HIGHLIGHTED!) -->
+            <g transform="translate(732,354)">
+              <rect width="240" height="150" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2.5"/>
+              <rect width="240" height="32" rx="12" fill="#2F8F7E"/><rect y="20" width="240" height="12" fill="#2F8F7E"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimStatus (142)</text>
+              <text x="12" y="54" fill="#0B2A5B" font-family="Consolas" font-size="13" font-weight="700">PK status_sk (SCD1)</text>
+              <text x="12" y="75" fill="#195E52" font-family="Consolas" font-size="12.5">NK source_status_id</text>
+              <text x="12" y="95" fill="#195E52" font-family="Consolas" font-size="12.5">   status_label (141 mã)</text>
+              <text x="12" y="115" fill="#B80500" font-family="Consolas" font-size="12.5" font-weight="700">   outcome_group (5 nhóm)</text>
+              <text x="12" y="138" fill="#195E52" font-size="12" font-weight="700">141 mã + SK = -1</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- RIGHT RATIONALE -->
+        <div class="col" style="flex:0.65;gap:14px" data-s="2">
+          <div class="card col" style="gap:6px;padding:18px 20px">
+            <span class="cap red" style="margin:0">1 · Loại bảng Fact &amp; Mức hạt</span>
+            <div class="t-lg" style="font-size:20px">Transaction Fact Table</div>
+            <p class="t-sm sub">Mỗi dòng ghi nhận đúng <b>1 lượt thi đấu</b> (<span class="m">1 resultId</span>) tại một chặng Grand Prix, dùng <b>Clustered Columnstore Index</b> tối ưu truy vấn tổng hợp OLAP.</p>
+          </div>
+
+          <div class="card col" style="gap:6px;padding:18px 20px">
+            <span class="cap" style="margin:0">2 · Chiến lược SCD &amp; Khóa SK</span>
+            <div class="t-lg" style="font-size:20px">SCD Type 1 + Unknown (<span class="m">SK = -1</span>)</div>
+            <p class="t-sm sub">Các bảng danh mục lịch sử F1 chỉ sửa lỗi thuộc tính, không đổi phiên bản nên chọn <b>SCD1</b> với Deterministic SK và 1 dòng <span class="m">SK = -1</span> tránh bản ghi mồ côi.</p>
+          </div>
+
+          <div class="card tint-teal col" style="gap:6px;padding:18px 20px">
+            <span class="cap teal" style="margin:0">3 · Chuẩn hóa DimStatus &amp; 5 cờ BIT</span>
+            <div class="t-lg" style="font-size:20px">Tách chiều trạng thái + SSOT</div>
+            <p class="t-sm sub">Tách 141 trạng thái thành <b>DimStatus</b> (5 nhóm <span class="m">OutcomeGroup</span>) thay vì nhét chuỗi rời vào Fact. 5 cờ <span class="m">BIT</span> dẫn xuất đảm bảo Power BI và AI Chatbot luôn tính cùng một định nghĩa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Kiến trúc tổng thể gồm 4 tầng rõ ràng: từ 7 tệp CSV chỉ đọc, đi qua một pipeline Mage.ai tham số hóa có 5 block và 3 lịch kích hoạt, nạp vào SQL Server 2022 qua ba schema staging, stg_clean và dw cùng schema ctl giám sát, rồi phục vụ Power BI và Trợ lý AI ở chế độ chỉ đọc.</p>
+    <p data-b="1">Ở trung tâm là mô hình Star Schema gồm 1 bảng Transaction Fact duy nhất là FactRaceResult với đúng 27.568 dòng ở mức hạt 1 resultId, nối 1-nhiều với 6 bảng Dimension gồm DimDate, DimRace, DimCircuit, DimDriver, DimConstructor và DimStatus.</p>
+    <p data-b="2">Điểm đáng chú ý là toàn bộ 6 Dimension áp dụng SCD Type 1, có bản ghi Unknown Member mang khóa âm 1 để đảm bảo toàn vẹn tham chiếu. Đặc biệt, trạng thái kết thúc được tách thành DimStatus độc lập gom 141 mã về 5 nhóm OutcomeGroup, kết hợp 5 cờ BIT dẫn xuất giúp Power BI và AI luôn thống nhất một định nghĩa duy nhất.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="6" data-nhan="Measure & Mẫu thật" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+  <header class="hd"><span class="chip blue">Chi tiết Fact</span><h2>Phân loại Measure &amp; Tính tay minh họa trên 4 dòng thật</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:15px">
+      <!-- TOP: ADDITIVE VS NON-ADDITIVE -->
+      <div class="row" style="gap:18px" data-s="0">
+        <div class="card tint-teal grow" style="padding:14px 20px">
+          <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span class="cap teal" style="margin:0">Additive Measures (Cộng được qua mọi chiều)</span>
+            <span class="tag teal">SUM / COUNT</span>
+          </div>
+          <p class="t-sm"><span class="m">Total Entries</span> (COUNT), <span class="m">Total Points</span> (SUM), <span class="m">Wins</span> (SUM <span class="m">is_win</span>), <span class="m">Podiums</span> (SUM <span class="m">is_podium</span>), <span class="m">Classified Entries</span>, <span class="m">Non Classified Entries</span>.</p>
+        </div>
+        <div class="card tint-blue grow" style="padding:14px 20px">
+          <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span class="cap" style="margin:0">Non-additive Measures (Không cộng trực tiếp — phải tính lại tỷ lệ/TB)</span>
+            <span class="tag blue">AVG / DIVIDE / Δ</span>
+          </div>
+          <p class="t-sm"><span class="m">grid_position</span>, <span class="m">finish_position</span>, <span class="m">places_gained</span>, <span class="m">Classified Rate</span>, <span class="m">Mean Classified Finish</span>, <span class="m">Constructor Contribution Pct</span>, <span class="m">Points Delta</span>.</p>
+        </div>
+      </div>
+
+      <!-- MIDDLE: 4 REAL ROWS FROM dataset/results.csv -->
+      <div class="card focus" style="padding:16px 20px" data-s="1">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="cap" style="margin:0">4 dòng dữ liệu thật trích từ <span class="m">dw.FactRaceResult</span> (nguồn <span class="m">dataset/results.csv</span>)</span>
+          <span class="tag navy">Minh họa đầy đủ 4 kịch bản biên F1</span>
+        </div>
+        <table class="bang" style="font-size:16.5px">
+          <tr>
+            <th>resultId</th>
+            <th>Chặng đua · Tay đua (Đội)</th>
+            <th class="r">grid</th>
+            <th class="r">finish</th>
+            <th class="r">points</th>
+            <th>DimStatus (OutcomeGroup)</th>
+            <th class="r">places_gained</th>
+            <th class="c">is_cls</th>
+            <th class="c">valid_grid</th>
+          </tr>
+          <tr data-h="2 3">
+            <td class="m"><b>25926</b></td>
+            <td>Miami GP 2023 · <b>Max Verstappen</b> (Red Bull)</td>
+            <td class="m r">9</td>
+            <td class="m r"><b>1</b></td>
+            <td class="m r"><b>26,0</b></td>
+            <td>Finished <span class="tag teal">CLASSIFIED</span></td>
+            <td class="m r" style="color:var(--teal);font-weight:700">+8</td>
+            <td class="m c"><b>1</b></td>
+            <td class="m c"><b>1</b></td>
+          </tr>
+          <tr data-h="3">
+            <td class="m"><b>26324</b></td>
+            <td>Saudi GP 2024 · <b>Lance Stroll</b> (Aston Martin)</td>
+            <td class="m r">10</td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m r">0,0</td>
+            <td>Accident <span class="tag orange">RETIREMENT_DNF</span></td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m c">0</td>
+            <td class="m c">1</td>
+          </tr>
+          <tr class="hl-warn" data-h="2">
+            <td class="m"><b>25898</b></td>
+            <td>Australian GP 2023 · <b>Pierre Gasly</b> (Alpine)</td>
+            <td class="m r">9</td>
+            <td class="m r"><b>13</b></td>
+            <td class="m r">0,0</td>
+            <td>Collision <span class="tag orange">RETIREMENT_DNF</span></td>
+            <td class="m r" style="color:var(--red);font-weight:700">-4</td>
+            <td class="m c" style="color:var(--red)"><b>1</b></td>
+            <td class="m c"><b>1</b></td>
+          </tr>
+          <tr class="hl" data-h="3">
+            <td class="m"><b>26457</b></td>
+            <td>Canadian GP 2024 · <b>Valtteri Bottas</b> (Sauber)</td>
+            <td class="m r" style="color:var(--blue)"><b>0</b></td>
+            <td class="m r">13</td>
+            <td class="m r">0,0</td>
+            <td>Finished <span class="tag teal">CLASSIFIED</span></td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m c">1</td>
+            <td class="m c" style="color:var(--blue)"><b>0</b></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- BOTTOM: 2 HAND-CALCULATION PROOF CARDS -->
+      <div class="row grow" style="gap:18px">
+        <div class="card col" style="flex:1;padding:20px 24px;gap:12px;border-left:5px solid var(--orange);justify-content:space-between" data-s="2">
+          <div class="col" style="gap:10px">
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="cap orange" style="margin:0">Tính tay 1 · Lý giải chênh lệch 59,8% vs 57,5%</span>
+              <span class="tag orange">Khác nhau 655 dòng toàn tập</span>
+            </div>
+            <div class="card tint-orange" style="padding:11px 16px;font-size:18px">
+              <span class="m">is_classified</span>: <b>3 / 4 = 75,0%</b> &nbsp;≠&nbsp; <span class="m">OutcomeGroup = CLASSIFIED</span>: <b>2 / 4 = 50,0%</b>
+            </div>
+            <p class="t-md"><b>Additive trên 4 dòng:</b> <span class="m">Total Entries = 4</span>, <span class="m">Total Points = 26,0</span>.</p>
+            <p class="t-md sub"><b>Nguyên nhân:</b> Dòng <span class="m">25898</span> (Gasly) va chạm cuối chặng nên mang mã <i>Collision (DNF)</i> nhưng đã hoàn thành ≥90% quãng đường nên FIA vẫn xếp hạng 13.</p>
+          </div>
+          <div class="chot soft" style="padding:10px 16px;font-size:16.5px;background:var(--orange-soft);border-color:#F7D3C2;color:#7C2D12">
+            <span>Toàn tập: <b>16.494</b> vs <b>15.839</b> = chênh đúng <b>+679 DNF + 3 DNS + 1 OTHER − 28 lapped</b> (= 655).</span>
+          </div>
+        </div>
+
+        <div class="card col" style="flex:1;padding:20px 24px;gap:12px;border-left:5px solid var(--blue);justify-content:space-between" data-s="3">
+          <div class="col" style="gap:10px">
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="cap" style="margin:0">Tính tay 2 · Tại sao phải lọc <span class="m">is_valid_grid_start = 1</span>?</span>
+              <span class="tag blue">Tránh méo số liệu Grid = 0</span>
+            </div>
+            <div class="card tint-blue" style="padding:11px 16px;font-size:18px">
+              <b>Avg Places Gained</b> = (+8 + (−4)) / 2 = <b style="color:var(--teal)">+2,00 bậc</b> &nbsp;(chỉ lấy 2/4 dòng hợp lệ)
+            </div>
+            <p class="t-md">Chỉ giữ dòng đồng thời thỏa <span class="m">valid_grid = 1</span> &amp; <span class="m">is_cls = 1</span>: giữ <b>Verstappen (+8)</b> và <b>Gasly (−4)</b>; loại <b>Stroll</b> (<span class="m">finish = NULL</span>) và <b>Bottas</b> (<span class="m">grid = 0</span>, pit lane).</p>
+            <p class="t-md sub">Nếu không loại <span class="m">grid = 0</span>, phép trừ <span class="m">0 − 13 = −13</span> kéo chỉ số trung bình tụt từ <b>+2,00</b> xuống <b>−3,00</b>!</p>
+          </div>
+          <div class="chot soft" style="padding:10px 16px;font-size:16.5px">
+            <span>Toàn tập có đúng <b>16.434</b> dòng hợp lệ (khớp 100% thẻ cỡ mẫu <b>n</b> ở Trang 3).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Để minh bạch cách tính trên kho dữ liệu, nhóm phân loại rõ hai nhóm measure: Additive gồm số lượt, tổng điểm, số chiến thắng và podium có thể cộng trực tiếp qua mọi chiều; còn Non-additive gồm vị trí xuất phát, về đích, số bậc tiến lùi và các tỷ lệ phần trăm bắt buộc phải tính lại từ tử số và mẫu số.</p>
+    <p data-b="1">Bảng giữa trích nguyên văn 4 dòng thật từ bảng FactRaceResult đại diện cho 4 kịch bản biên tiêu biểu của F1: Verstappen thắng chặng từ vị trí 9, Stroll bỏ cuộc không có vị trí về đích, Gasly va chạm cuối chặng nhưng vẫn được xếp hạng 13, và Bottas xuất phát từ pit lane với grid bằng 0.</p>
+    <p data-b="2">Nhìn vào dòng 25898 của Gasly, ta thấy ngay lý do tỷ lệ hoàn thành 59,8% khác với nhóm CLASSIFIED 57,5% trên Dashboard: theo luật F1, xe gặp sự cố cuối chặng nhưng hoàn thành đủ quãng đường vẫn được xếp hạng chính thức. Trên toàn bộ 27.568 dòng, sự khác biệt này giải thích trọn vẹn con số chênh lệch 655 dòng.</p>
+    <p data-b="3">Tương tự, với dòng 26457 của Bottas có grid bằng 0, chỉ số Avg Places Gained bắt buộc phải lọc theo cờ is_valid_grid_start bằng 1 và có vị trí về đích. Nhờ vậy kết quả tính tay trên 4 dòng là dương 2 bậc, thay vì bị kéo tụt xuống âm 3 bậc nếu lấy 0 trừ 13 một cách cơ học.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="7" data-nhan="ETL & Bảo mật AI" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+  <header class="hd"><span class="chip">Kỹ thuật cốt lõi</span><h2>Cơ chế ETL An toàn (Failure Recovery) &amp; Phòng thủ AI 2 lớp</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px">
+      <!-- LEFT: ETL PIPELINE & FAILURE RECOVERY -->
+      <div class="card grow col" style="padding:20px 24px;gap:14px" data-s="0">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="cap" style="margin:0">Pipeline <span class="m">f1_source_to_stage</span> · 3 Giao dịch độc lập</span>
+          <span class="tag blue">Atomic &amp; Idempotent</span>
+        </div>
+
+        <svg viewBox="0 0 820 350" style="width:100%;height:auto">
+          <defs>
+            <marker id="arr-etl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6FEB"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#E10600"/>
+            </marker>
+          </defs>
+          <!-- Row 1: 5 blocks -->
+          <rect x="6" y="16" width="136" height="68" rx="12" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
+          <text x="74" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0B2A5B">1. load_f1_csv</text>
+          <text x="74" y="64" text-anchor="middle" font-size="12" fill="#4A5568">Đọc &amp; lọc batch</text>
+          <line x1="142" y1="50" x2="168" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <rect x="174" y="16" width="144" height="68" rx="12" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
+          <text x="246" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0B2A5B">2. validate_table</text>
+          <text x="246" y="64" text-anchor="middle" font-size="12" fill="#4A5568">Schema · PK · null</text>
+          <line x1="318" y1="50" x2="344" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <rect x="350" y="10" width="152" height="80" rx="12" fill="#E6F0FB" stroke="#1F6FEB" stroke-width="2.5"/>
+          <text x="426" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1F6FEB">TX 1 · sp_getapplock</text>
+          <text x="426" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B2A5B">3. load_sqlserver</text>
+          <text x="426" y="75" text-anchor="middle" font-size="12" fill="#123B7D">DELETE + INSERT stg</text>
+          <line x1="502" y1="50" x2="528" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <rect x="534" y="10" width="136" height="80" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2.5"/>
+          <text x="602" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#195E52">CHẠY TRƯỚC TX 2</text>
+          <text x="602" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B2A5B">4. dbt run+test</text>
+          <text x="602" y="75" text-anchor="middle" font-size="12" fill="#195E52">61/61 test → dw</text>
+          <line x1="670" y1="50" x2="696" y2="50" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <rect x="702" y="10" width="114" height="80" rx="12" fill="#0B2A5B"/>
+          <text x="759" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#8CC4FF">TX 2</text>
+          <text x="759" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5. commit</text>
+          <text x="759" y="74" text-anchor="middle" font-size="11.5" fill="#CBD6E8">watermark</text>
+
+          <!-- Failure path arrows -->
+          <path d="M 426 90 L 426 144" stroke="#E10600" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+          <path d="M 602 90 L 602 144" stroke="#E10600" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+
+          <!-- Rollback & Audit box -->
+          <rect x="64" y="150" width="714" height="84" rx="14" fill="#FDECEB" stroke="#E10600" stroke-width="2"/>
+          <text x="86" y="178" font-size="14.5" font-weight="800" fill="#B80500">KHI PHÁT SINH LỖI (FAULT INJECTION / MẤT KẾT NỐI)</text>
+          <text x="86" y="201" font-size="14" fill="#141923">• TX 1 tự <tspan font-weight="700">ROLLBACK</tspan> nguyên tử → dữ liệu <tspan font-family="Consolas">stg</tspan> &amp; <tspan font-family="Consolas">dw</tspan> cũ nguyên vẹn 100%.</text>
+          <text x="86" y="222" font-size="14" fill="#141923">• TX 2 <tspan font-weight="700">không tiến watermark</tspan> → lần chạy sau nối tiếp đúng mốc, chạy lại không trùng.</text>
+
+          <!-- TX 3 Audit box -->
+          <path d="M 421 234 L 421 266" stroke="#0B2A5B" stroke-width="2.2" marker-end="url(#arr-etl)"/>
+          <rect x="44" y="272" width="754" height="66" rx="12" fill="#F4F7FC" stroke="#0B2A5B" stroke-width="2"/>
+          <text x="64" y="299" font-size="14" font-weight="800" fill="#0B2A5B">TX 3 ĐỘC LẬP · GHI NHẬT KÝ KIỂM TOÁN (ctl.etl_run_log)</text>
+          <text x="64" y="322" font-size="13.5" fill="#4A5568">Luôn ghi nhận cả thành công lẫn thất bại (kèm error_message, rows_rejected) → hiển thị ngay trên Power BI Trang 4.</text>
+        </svg>
+
+        <div class="card tint-blue grow col" style="padding:18px 22px;justify-content:center" data-s="1">
+          <div class="cap" style="margin-bottom:8px">Tự động hóa lịch chạy &amp; Đồng bộ xóa nguồn</div>
+          <ul class="ds" style="gap:10px">
+            <li style="font-size:17.5px"><b>3 Schedule Triggers</b> cấu hình trong <span class="m">triggers.yaml</span>: nạp Full định kỳ <span class="m">@daily</span> (đối soát &amp; đồng bộ cả bản ghi bị xóa nguồn) và Incremental <span class="m">@hourly</span> theo <span class="m">batch_key = season_year</span>.</li>
+            <li style="font-size:17.5px">Cơ chế khóa <span class="m">sp_getapplock</span> ngăn 2 lượt chạy đồng thời ghi đè lên cùng một bảng đích.</li>
+            <li style="font-size:17.5px">Chạy lại nhiều lần cho cùng <span class="m">batch_key</span> hoàn toàn <b>Idempotent</b> (xóa–chèn sạch, không nhân bản dòng).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: AI ASSISTANT & 2-LAYER SECURITY -->
+      <div class="card grow col" style="padding:20px 24px;gap:14px" data-s="2">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="cap orange" style="margin:0">Trợ lý AI F1 (Streamlit + Gemini 3 Flash)</span>
+          <span class="tag red">Phòng thủ 2 lớp (Defense-in-Depth)</span>
+        </div>
+
+        <svg viewBox="0 0 820 350" style="width:100%;height:auto">
+          <!-- User prompt -->
+          <rect x="20" y="14" width="780" height="54" rx="12" fill="#FFF1EA" stroke="#EB6834" stroke-width="2"/>
+          <text x="40" y="38" font-size="14" font-weight="800" fill="#B84214">NGƯỜI DÙNG (STREAMLIT — 2 TAB: TÓM TẮT AI &amp; CHATBOT HỎI–ĐÁP)</text>
+          <text x="40" y="57" font-size="13.5" fill="#4A5568">Đặt câu hỏi tiếng Việt về F1 hoặc chẩn đoán ETL → Gemini sinh truy vấn T-SQL đọc dữ liệu thật</text>
+
+          <line x1="410" y1="68" x2="410" y2="96" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <!-- Layer 1 -->
+          <rect x="20" y="102" width="780" height="82" rx="14" fill="#FDECEB" stroke="#E10600" stroke-width="2.4"/>
+          <rect x="34" y="114" width="110" height="24" rx="12" fill="#E10600"/>
+          <text x="89" y="130" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">LỚP BẢO VỆ 1</text>
+          <text x="158" y="131" font-size="15.5" font-weight="800" fill="#B80500">Application SQL Guardrail (sql_guard.py)</text>
+          <text x="36" y="156" font-size="14" fill="#141923">• Chỉ chấp nhận <tspan font-family="Consolas" font-weight="700">SELECT / WITH</tspan> · Chặn tuyệt đối <tspan font-family="Consolas">DROP, DELETE, UPDATE, INSERT, EXEC, ;, --, /* */</tspan></text>
+          <text x="36" y="175" font-size="14" fill="#141923">• Whitelist duy nhất schema <tspan font-family="Consolas" font-weight="700">dw.*</tspan> &amp; <tspan font-family="Consolas" font-weight="700">ctl.*</tspan> · Tự ép giới hạn <tspan font-family="Consolas">TOP N</tspan> &amp; timeout</text>
+
+          <line x1="410" y1="184" x2="410" y2="210" stroke="#1F6FEB" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <!-- Layer 2 -->
+          <rect x="20" y="216" width="780" height="66" rx="14" fill="#0B2A5B"/>
+          <rect x="34" y="228" width="110" height="24" rx="12" fill="#1F6FEB"/>
+          <text x="89" y="244" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">LỚP BẢO VỆ 2</text>
+          <text x="158" y="245" font-size="15.5" font-weight="800" fill="#FFFFFF">Database Least-Privilege Login (f1_ai_reader)</text>
+          <text x="36" y="269" font-size="14" fill="#CBD6E8">• Tài khoản SQL Server chỉ cấp <tspan font-family="Consolas" fill="#8CC4FF">SELECT</tspan> trên <tspan font-family="Consolas" fill="#8CC4FF">dw.*, ctl.*</tspan> · <tspan font-family="Consolas" fill="#FCA5A5">DENY</tspan> toàn bộ <tspan font-family="Consolas" fill="#FCA5A5">stg.*, sys.*</tspan> và mọi thao tác ghi.</text>
+
+          <line x1="410" y1="282" x2="410" y2="306" stroke="#2F8F7E" stroke-width="2.4" marker-end="url(#arr-etl)"/>
+
+          <!-- Output -->
+          <rect x="20" y="310" width="780" height="36" rx="10" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
+          <text x="410" y="333" text-anchor="middle" font-size="14.5" font-weight="700" fill="#195E52">Đầu ra Grounded 100%: Bảng số liệu thật + Biểu đồ Altair + Diễn giải không bịa số</text>
+        </svg>
+
+        <div class="card tint-teal grow col" style="padding:18px 22px;justify-content:center" data-s="3">
+          <div class="cap teal" style="margin-bottom:8px">3 cam kết tin cậy của Trợ lý AI</div>
+          <ul class="ds" style="gap:10px">
+            <li style="font-size:17.5px"><b>Zero Hallucination:</b> Mọi con số trả lời đều sinh từ kết quả truy vấn thật trên <span class="m">dw.*</span> và đối khớp 100% với Power BI.</li>
+            <li style="font-size:17.5px"><b>Đa tác vụ F1 &amp; Chẩn đoán ETL:</b> Hỗ trợ tóm tắt mùa giải/đội đua kèm biểu đồ Altair lẫn kiểm tra lỗi pipeline trên <span class="m">ctl.*</span>.</li>
+            <li style="font-size:17.5px"><b>Kiểm chứng trực tiếp ở Demo:</b> Thử tấn công Prompt Injection (<span class="m">DROP TABLE</span>, đọc <span class="m">stg.*</span>) chứng minh cả hai lớp bảo vệ chặn đứng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Ở phần kỹ thuật vận hành, điểm nổi bật đầu tiên là cơ chế an toàn và phục hồi sau sự cố của pipeline ETL. Nhóm thiết kế 3 giao dịch tách biệt: Giao dịch 1 nạp bảng staging có khóa ứng dụng sp_getapplock và tự rollback nguyên tử nếu dữ liệu lỗi; bước dbt run và dbt test bắt buộc chạy thành công trước Giao dịch 2 commit watermark; còn Giao dịch 3 ghi log kiểm toán độc lập nên mọi lỗi đều được lưu vết đầy đủ.</p>
+    <p data-b="1">Ngoài ra, 3 lịch chạy định kỳ giúp hệ thống nạp Incremental hằng giờ theo mùa giải và chạy Full Reload hằng ngày để đồng bộ cả những bản ghi bị xóa ở nguồn.</p>
+    <p data-b="2">Điểm nổi bật thứ hai là Trợ lý AI F1 xây dựng bằng Streamlit và Gemini 3 Flash, áp dụng mô hình phòng thủ 2 lớp: Lớp 1 sql_guard.py kiểm tra cú pháp chỉ cho phép SELECT hoặc WITH và whitelist đúng hai schema dw và ctl; Lớp 2 là tài khoản SQL Server f1_ai_reader có quyền tối thiểu, bị từ chối truy cập vào staging và mọi thao tác ghi.</p>
+    <p data-b="3">Nhờ kiến trúc này, AI không bao giờ bịa số liệu mà trả về bảng thật cùng biểu đồ Altair đối khớp với Power BI — phần này sẽ được kiểm chứng trực tiếp bằng kịch bản tấn công SQL Injection trong video demo.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="8" data-nhan="Semantic Model" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="truc">
+  <header class="hd"><span class="chip red">Power BI</span><h2>Mô hình ngữ nghĩa (Semantic Model) &amp; Bản đồ 5 trang Báo cáo</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px">
+      <!-- LEFT: SEMANTIC MODEL SPECS -->
+      <div class="col" style="flex:0.92;gap:14px">
+        <div class="card col" style="gap:8px;padding:18px 22px" data-s="0">
+          <span class="cap" style="margin:0">Cấu trúc quan hệ &amp; Quy tắc lọc</span>
+          <ul class="ds" style="gap:7px">
+            <li style="font-size:17px"><b>6 quan hệ 1:N, lọc 1 chiều (Single):</b> Từ 6 bảng <span class="m">Dim*</span> chảy xuống <span class="m">dw FactRaceResult</span> — không dùng lọc 2 chiều tránh mơ hồ đường lọc.</li>
+            <li style="font-size:17px"><b>Tách bảng giám sát độc lập:</b> <span class="m">ctl vw_etl_run_monitoring</span> không nối vào Star Schema nghiệp vụ để tách biệt hoàn toàn ngữ cảnh vận hành.</li>
+            <li style="font-size:17px"><b>Chuẩn hóa dữ liệu địa lý:</b> Gắn Data Category <span class="m">Country/Region</span>, kinh độ/vĩ độ cho <span class="m">DimCircuit</span>.</li>
+          </ul>
+        </div>
+
+        <div class="card col" style="gap:8px;padding:18px 22px" data-s="1">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="cap teal" style="margin:0">Tập trung 19 DAX Measures chuẩn hóa</span>
+            <span class="tag teal">_Measures (14) · _ETL (5)</span>
+          </div>
+          <ul class="ds" style="gap:6px">
+            <li style="font-size:16.5px"><b>Nhóm thành tích:</b> <span class="m">Total Points</span>, <span class="m">Wins</span>, <span class="m">Podiums</span>, <span class="m">Points Per Entry</span>, <span class="m">Constructor Points Contribution Pct</span>.</li>
+            <li style="font-size:16.5px"><b>Nhóm hoàn thành &amp; Grid:</b> <span class="m">Classified Rate</span>, <span class="m">Non Classified Rate</span>, <span class="m">Mean Classified Finish</span>, <span class="m">Eligible Grid Sample Size</span> — bọc <span class="m">KEEPFILTERS(grid &gt; 0)</span> chống ghi đè ngữ cảnh trục!</li>
+            <li style="font-size:16.5px"><b>Nhóm biến động BQ6:</b> <span class="m">Points Prior Round</span>, <span class="m">Points Delta vs Prior Round</span>.</li>
+            <li style="font-size:16.5px"><b>Nhóm vận hành:</b> 5 measure trong <span class="m">_ETL_Measures</span> (Lượt chạy, Thành công %, Thời gian TB, Dòng ghi, Dòng từ chối).</li>
+          </ul>
+        </div>
+
+        <div class="card tint-blue" style="padding:14px 20px" data-s="1">
+          <div class="cap" style="margin-bottom:4px">Hệ thống phân cấp (Hierarchies) hỗ trợ Drill-down</div>
+          <p class="t-sm"><b>Thời gian</b> (Năm→Quý→Tháng→Ngày) · <b>Chặng</b> (Mùa→Chặng) · <b>Đội→Tay đua</b> · <b>Quốc gia→Trường đua</b> · <b>OutcomeGroup→Status</b>.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: 5-PAGE NAVIGATION MAP -->
+      <div class="card col" style="flex:1.12;padding:20px 24px;justify-content:space-between" data-s="2">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="cap" style="margin:0">Bản đồ điều hướng 5 trang trong <span class="m">F1_Analytics_Final.pbix</span> (1920×1080)</span>
+          <span class="tag navy">4 trang chính + 1 trang ẩn</span>
+        </div>
+
+        <div class="col" style="gap:14px;margin:8px 0">
+          <!-- Page 1 -->
+          <div class="card tint-teal row" style="padding:14px 18px;align-items:center;justify-content:space-between;border-left:6px solid var(--teal)">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 1 · Overview (Tổng quan 77 mùa)</div>
+              <p class="t-sm sub">6 KPI lịch sử · Quy mô chặng &amp; điểm · Tỷ lệ hoàn thành · Top 10 thắng · Donut 5 Outcome · Lưu ý 8 kỷ nguyên</p>
+            </div>
+            <div class="col" style="gap:4px;align-items:flex-end"><span class="tag teal">BQ1</span><span class="tag teal">BQ5</span></div>
+          </div>
+
+          <!-- Page 2 -->
+          <div class="card row" style="padding:14px 18px;align-items:center;justify-content:space-between;border-left:6px solid var(--blue)">
+            <div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)">Trang 2 · Thành tích &amp; Biến động</div>
+              <p class="t-sm sub">Tách 2 cụm Slicer (Edit Interactions) · Matrix 2 cấp Đội → Tay đua · Waterfall Δ điểm &amp; bảng đóng góp chặng liền trước</p>
+            </div>
+            <div class="col" style="gap:4px;align-items:flex-end"><span class="tag blue">BQ1 · BQ2</span><span class="tag red">BQ6</span></div>
+          </div>
+
+          <!-- Page 3 + Drill-through connected -->
+          <div class="row" style="gap:14px;align-items:stretch">
+            <div class="card grow" style="padding:14px 18px;border-left:6px solid var(--navy)">
+              <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
+                <div style="font-size:19px;font-weight:800;color:var(--navy)">Trang 3 · Trường đua &amp; Kết quả</div>
+                <span class="tag navy">BQ3 · BQ4 · BQ5</span>
+              </div>
+              <p class="t-sm sub">Top quốc gia · Bảng trường đua · Scatter độ cao · Bộ 3 biểu đồ Grid + cỡ mẫu 4 ô · Top nguyên nhân KPL</p>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:54px;flex:0 0 54px">
+              <span style="font-size:11px;font-weight:800;color:var(--red);text-align:center;line-height:1.1">Chuột phải</span>
+              <span style="font-size:26px;font-weight:800;color:var(--red);line-height:1">⟶</span>
+              <span style="font-size:11px;font-weight:700;color:var(--ink3)">Nút ←</span>
+            </div>
+            <div class="card tint-red" style="flex:0.82;padding:14px 18px;border-left:6px solid var(--red)">
+              <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
+                <div style="font-size:18.5px;font-weight:800;color:#B80500">Trang Ẩn · Hồ sơ trường đua</div>
+                <span class="tag red">Drill-through</span>
+              </div>
+              <p class="t-sm sub"><b>19 visual</b> nhận <span class="m">circuit_name</span>: 7 thẻ định danh, Top thắng, Lịch sử thắng, Donut, KPL ≥ 5 lượt.</p>
+            </div>
+          </div>
+
+          <!-- Page 4 -->
+          <div class="card row" style="padding:14px 18px;align-items:center;justify-content:space-between;background:#F4F6FA;border-left:6px solid #4A5568">
+            <div>
+              <div style="font-size:19.5px;font-weight:800;color:var(--navy)">Trang 4 · Hệ thống Giám sát Vận hành ETL</div>
+              <p class="t-sm sub">Đọc <span class="m">ctl.vw_etl_run_monitoring</span> · 5 KPI ETL · Xu hướng thời gian chạy · Nhật ký kiểm toán · Nút ← Trang 1</p>
+            </div>
+            <span class="tag gray">Observability</span>
+          </div>
+        </div>
+
+        <div class="chot soft" style="padding:11px 18px;font-size:16.5px">
+          <span><b>Năm slide tiếp theo (Slide 9 → 13):</b> Đi sâu chi tiết từng vùng biểu đồ, cách giải quyết BQ và luồng Drill-through trên ảnh thật của từng trang.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Chuyển sang phần thứ hai — phân tích chi tiết tầng Dashboard Power BI. Trước hết về Semantic Model: toàn bộ 6 bảng Dimension nối một-nhiều và lọc một chiều xuống bảng FactRaceResult để tránh mọi đường lọc mơ hồ, trong khi view giám sát ETL nằm tách biệt hoàn toàn.</p>
+    <p data-b="1">Nhóm gom toàn bộ công thức về 19 DAX measure chuẩn hóa trong hai bảng _Measures và _ETL_Measures. Đáng chú ý, các measure cho BQ4 đều bọc KEEPFILTERS để không ghi đè trục vị trí xuất phát Grid khi lọc chéo. Hệ thống cũng cấu hình các cấp phân cấp để người dùng drill-down tự nhiên theo mùa chặng, đội tay đua và quốc gia trường đua.</p>
+    <p data-b="2">Bên phải là bản đồ điều hướng đầy đủ 5 trang báo cáo chuẩn Full-HD gồm 4 trang chính và 1 trang ẩn Drill-through Hồ sơ trường đua nhận ngữ cảnh trực tiếp từ Trang 3. Năm slide tiếp theo sẽ phân tích cụ thể từng trang trên giao diện thật, mở đầu là bạn Phúc với Trang 1 Overview.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="9" data-nhan="Trang 1 · Overview" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="phuc">
+  <header class="hd"><span class="chip teal">Trang 1</span><h2>Overview — Toàn cảnh 77 mùa giải Formula 1 (BQ1 &amp; BQ5)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: REAL SCREENSHOT WITH NUMBERED ZONE OVERLAYS -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="assets/pbi_01_overview.png" alt="Power BI Trang 1 Overview">
+          <!-- Zone 1: 6 KPIs -->
+          <div class="vung" style="left:1.0%;top:10.0%;width:98.0%;height:11.6%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">6 Thẻ KPI lịch sử (1950–2026)</span>
+          </div>
+          <!-- Zone 2: Combo + Area (BQ1) -->
+          <div class="vung blue" style="left:1.0%;top:22.0%;width:98.0%;height:39.8%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">BQ1 · Xu hướng quy mô &amp; tỷ lệ hoàn thành</span>
+          </div>
+          <!-- Zone 3: Top 10 Wins + Donut Outcome (BQ2 & BQ5) -->
+          <div class="vung teal" style="left:1.0%;top:62.4%;width:63.0%;height:36.4%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Top 10 chiến thắng &amp; BQ5 · 5 nhóm Outcome</span>
+          </div>
+          <!-- Zone 4: Context Note -->
+          <div class="vung" style="left:64.4%;top:62.4%;width:34.6%;height:36.4%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Lưu ý 8 kỷ nguyên &amp; 59,8% vs 57,5%</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>Thanh trên: Điều hướng nhanh sang Trang 2, Trang 3 + 2 Slicer lọc chéo theo <b>Mùa giải</b> và <b>Đội đua</b></span>
+          <span class="m" style="color:var(--teal);font-weight:700">1920×1080 · F1_Analytics_Final.pbix</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:13px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>6 KPI Tổng quan lịch sử</h4>
+            <p><b>1.164</b> chặng · <b>865</b> tay đua · <b>213</b> đội · <b>27.568</b> lượt · <b>57.126,05đ</b> · <b>59,8%</b> hoàn thành. Lưu ý <b>865 &lt; 879</b> vì 14 tay đua trong danh mục không có lượt đua nào trong Fact.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>Giải quyết BQ1 · Quy mô &amp; Độ tin cậy</h4>
+            <p>Số chặng tăng từ <b>7</b> (1950) lên <b>24</b> (2024–25). Đường điểm dựng đứng từ <b>2010</b> (đổi luật 25đ). Biểu đồ miền phải cho thấy <b>Classified Rate</b> tăng vọt từ ~45% lên <b>85–87%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Top 10 Chiến thắng &amp; BQ5 Tổng thể</h4>
+            <p>Hamilton dẫn đầu <b>106</b> thắng, Schumacher <b>91</b>, Verstappen <b>71</b> (hiện 11 thanh do Clark &amp; Lauda hòa <b>25</b>). Donut chia 5 nhóm: <b>CLASSIFIED 57,5%</b>, <b>DNF 35,4%</b>, <b>OTHER 5,6%</b>, <b>DNS 0,9%</b>, <b>DSQ 0,6%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>Khung lưu ý ngữ cảnh chống đọc sai số</h4>
+            <p>Liệt kê đủ <b>8 kỷ nguyên tính điểm</b> và giải thích ngay tại chỗ vì sao KPI <b>59,8%</b> (có <span class="m">finish_position</span>) cao hơn lát cắt <b>57,5%</b> trên Donut (<span class="m">OutcomeGroup</span>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Đây là giao diện thật của Trang 1 Overview, đóng vai trò trang nhập cuộc giúp người xem nắm ngay bức tranh tổng thể 77 mùa giải và lọc nhanh theo mùa hoặc đội đua ở góc trên phải.</p>
+    <p data-b="1">Vùng 1 là dải 6 thẻ KPI lịch sử: 1.164 chặng, 865 tay đua, 213 đội đua, 27.568 lượt tham gia, hơn 57 nghìn điểm và tỷ lệ hoàn thành 59,8%. Con số 865 tay đua nhỏ hơn 879 trong bảng danh mục là hoàn toàn chính xác vì 14 tay đua chưa từng có bản ghi kết quả chặng chính.</p>
+    <p data-b="2">Vùng 2 trả lời BQ1 ở tầm vĩ mô: biểu đồ cột kết hợp đường bên trái cho thấy quy mô mùa giải mở rộng từ 7 lên 24 chặng và bước nhảy tổng điểm tại mốc 2010; còn biểu đồ miền bên phải chứng minh tỷ lệ hoàn thành đã cải thiện mạnh từ dưới 50% lên hơn 85% trong kỷ nguyên hiện đại.</p>
+    <p data-b="3">Vùng 3 giới thiệu bảng xếp hạng Top 10 tay đua thắng nhiều nhất dẫn đầu bởi Hamilton với 106 chiến thắng — biểu đồ hiện 11 dòng vì Clark và Lauda đồng hạng 25 thắng — bên cạnh Donut giải quyết BQ5 tổng thể qua 5 nhóm OutcomeGroup.</p>
+    <p data-b="4">Cuối cùng, Vùng 4 là khung lưu ý ngữ cảnh liệt kê đủ 8 giai đoạn đổi luật điểm và giải thích sự chênh lệch giữa 59,8% và 57,5% để người ra quyết định không so sánh nhầm. Tiếp theo, bạn Dũng sẽ trình bày Trang 2 Thành tích và Biến động.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="10" data-nhan="Trang 2 · Thành tích" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="dung">
+  <header class="hd"><span class="chip blue">Trang 2</span><h2>Thành tích &amp; Biến động — Xếp hạng và Δ điểm chặng (BQ1, BQ2, BQ6)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: REAL SCREENSHOT WITH ZONES -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="assets/pbi_02_thanh_tich.png" alt="Power BI Trang 2 Thành tích và Biến động">
+          <!-- Zone 1: Slicers + 4 KPIs -->
+          <div class="vung" style="left:1.0%;top:4.6%;width:98.0%;height:19.0%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">2 cụm Slicer tách tương tác + 4 KPI (1.167 Wins &gt; 1.164 chặng)</span>
+          </div>
+          <!-- Zone 2: Left Cluster (BQ1) -->
+          <div class="vung blue" style="left:1.0%;top:24.2%;width:31.8%;height:71.2%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">Cụm trái · BQ1 (Mùa → Chặng)</span>
+          </div>
+          <!-- Zone 3: Middle Cluster (BQ2) -->
+          <div class="vung teal" style="left:33.4%;top:24.2%;width:32.6%;height:71.2%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Cụm giữa · BQ2 (Top 10 &amp; Matrix 2 cấp)</span>
+          </div>
+          <!-- Zone 4: Right Cluster (BQ6) -->
+          <div class="vung" style="left:66.6%;top:24.2%;width:32.4%;height:71.2%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Cụm phải · BQ6 (Waterfall Δ điểm)</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>Bố cục 3 cột đối xứng tương ứng 3 câu hỏi <b>BQ1 (trái)</b> · <b>BQ2 (giữa)</b> · <b>BQ6 (phải)</b></span>
+          <span class="m" style="color:var(--blue);font-weight:700">Edit Interactions tách slicer BQ6 độc lập</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:12px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>Tách 2 cụm Slicer &amp; 1.167 Wins</h4>
+            <p>Dùng <b>Edit Interactions</b> để 2 slicer <b>BQ6 · Mùa/Chặng</b> chỉ điều khiển cụm phải, không làm hỏng xu hướng BQ1/BQ2. <b>1.167 Wins &gt; 1.164 chặng</b> là đúng lịch sử vì 3 chặng thập niên 1950 chia sẻ xe thắng (1951, 1956, 1957).</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>Cụm trái · BQ1 chi tiết Mùa → Chặng</h4>
+            <p>Biểu đồ đường cho phép <b>drill-down từ mùa xuống từng chặng</b>; biểu đồ kết hợp dưới cùng so sánh cột <i>Classified Entries</i> cùng đường <i>Wins</i> và <i>Podiums</i> xuyên 77 mùa.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Cụm giữa · BQ2 &amp; Matrix bung cấp Đội → Tay đua</h4>
+            <p>Top 10 tay đua theo tổng điểm (Hamilton <b>5,1K</b>) và <b>Matrix 2 cấp</b> bấm dấu <b>+</b> để mở tỷ trọng đóng góp <span class="m">Contribution Pct</span> — ví dụ <b>Red Bull 2023 (790đ): Verstappen 67,09% / Pérez 32,91%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>Cụm phải · BQ6 Waterfall &amp; Đóng góp Δ điểm</h4>
+            <p>Waterfall 2021 lộ rõ cú sụt <b>−52đ</b> ở Chặng 12 (Belgian GP mưa nửa điểm) rồi bật lại <b>+52đ</b>. Tại <b>Chặng 10 Silverstone</b>, tổng mùa chỉ giảm <b>−1đ</b> (102→101) nhưng <b>Ferrari +12đ, Mercedes +10đ, Red Bull −34đ</b>!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Sang Trang 2 Thành tích &amp; Biến động, bố cục được chia thành ba cụm cột mạch lạc phục vụ lần lượt BQ1, BQ2 và BQ6.</p>
+    <p data-b="1">Ở dải trên cùng là điểm thiết kế tinh tế: nhóm dùng Edit Interactions tách hai bộ lọc BQ6 Mùa giải và Chặng ra riêng cho cụm phải để không khóa mất bối cảnh nhiều mùa của BQ1 và BQ2. Đồng thời thẻ KPI hiển thị 1.167 chiến thắng — nhiều hơn 1.164 chặng đúng 3 lượt do quy định chia sẻ xe thập niên 1950.</p>
+    <p data-b="2">Cụm bên trái giải quyết BQ1 ở mức sâu hơn, hỗ trợ drill-down tổng điểm từ mùa giải xuống từng chặng và đối chiếu lượng xe hoàn thành với số lần lên bục podium.</p>
+    <p data-b="3">Cụm giữa trả lời BQ2 gồm xếp hạng Top 10 tay đua theo tổng điểm và bảng Matrix hai cấp Đội đua đến Tay đua. Người xem có thể bấm dấu cộng để xem đóng góp nội bộ — chẳng hạn mùa 2023 Red Bull ghi 790 điểm chặng chính thì Verstappen đóng góp tới 67,09% còn Pérez 32,91%.</p>
+    <p data-b="4">Cụm bên phải giải quyết BQ6 bằng Waterfall delta điểm so với chặng liền trước. Ví dụ ngay trên hình ở mùa 2021: Waterfall làm nổi bật cú sụt 52 điểm ở Chặng 12 nước Bỉ trao nửa điểm do mưa; còn bảng đóng góp tại Chặng 10 Silverstone cho thấy tổng điểm toàn chặng chỉ đổi trừ 1, nhưng phía dưới là cuộc đảo chiều lớn khi Ferrari tăng 12, Mercedes tăng 10 và Red Bull mất trắng 34 điểm. Tiếp theo, bạn Lộc sẽ trình bày Trang 3 Trường đua và Kết quả cùng trang ẩn Drill-through Hồ sơ trường đua.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="11" data-nhan="Trang 3 · Trường đua" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="loc">
+  <header class="hd"><span class="chip">Trang 3</span><h2>Trường đua &amp; Kết quả — Địa lý, Grid và Rủi ro (BQ3, BQ4, BQ5)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: REAL SCREENSHOT WITH ZONES -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="assets/pbi_03_truong_dua.png" alt="Power BI Trang 3 Trường đua và Kết quả">
+          <!-- Zone 1: KPIs + Row 2 (BQ3) -->
+          <div class="vung blue" style="left:1.0%;top:10.0%;width:98.0%;height:49.6%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">BQ3 · 6 KPI + Quốc gia + Bảng trường đua + Scatter độ cao</span>
+          </div>
+          <!-- Zone 2: Bottom-Left 3 Grid charts (BQ4) -->
+          <div class="vung" style="left:1.0%;top:60.4%;width:47.4%;height:38.6%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">BQ4 · Grid → Hạng, Điểm &amp; Tiến/lùi</span>
+          </div>
+          <!-- Zone 3: Center +2.94 & 4-cell sample table (BQ4) -->
+          <div class="vung teal" style="left:48.8%;top:60.4%;width:13.8%;height:38.6%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Cỡ mẫu 4 ô</span>
+          </div>
+          <!-- Zone 4: Bottom-Right 3 Outcome visuals (BQ5) -->
+          <div class="vung" style="left:63.1%;top:60.4%;width:35.9%;height:38.6%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">BQ5 · Outcome &amp; Top nguyên nhân KPL</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>5 Slicer: <b>Mùa giải (1950–2026) · Quốc gia · Trường đua · Đội đua · Nhóm kết quả</b></span>
+          <span class="m" style="color:var(--red);font-weight:700">Chuột phải tên trường đua → Drill-through</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:12px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>BQ3 · Phân bố địa lý &amp; Độ cao trường đua</h4>
+            <p><b>78</b> trường đua · Top quốc gia: <b>Italy 110</b>, <b>UK 81</b> (tooltip: 2.016 lượt, 42,6% KPL), <b>USA 80</b>. Bảng so sánh dẫn đầu bởi <b>Monza (76)</b>, <b>Monaco (72)</b>, <b>Silverstone (61)</b>. Scatter (lọc ≥30 lượt) cho thấy độ cao không tạo tương quan tuyến tính đơn giản với KPL.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>BQ4 · Ảnh hưởng Grid &amp; Thiên lệch sống sót</h4>
+            <p>Điểm TB giảm mạnh từ <b>Grid 1 (11,62đ)</b> xuống <b>Grid 10 (2,31đ)</b>. Đường hạng về đích TB tăng đều rồi <b>gập xuống ở Grid ≥ 20</b> do <i>thiên lệch sống sót</i> (chỉ xe bền bỉ về đích mới được tính, hưởng lợi từ xe trước DNF). Histogram tiến/lùi đạt đỉnh tại <b>0</b> (1.987 lượt).</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Minh bạch cỡ mẫu BQ4 (<span class="m">n = 16.434</span>)</h4>
+            <p>Số bậc tiến TB toàn mẫu là <b>+2,94</b> (tiến 11.036 · giữ 1.987 · lùi 3.411). Bảng 4 ô công khai loại trừ <b>11.134</b> bản ghi không đủ điều kiện: <b>1.578</b> (Sai/Sai), <b>60</b> (pit lane), <b>9.496</b> (DNF).</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>BQ5 · Cơ cấu theo mùa &amp; Nguyên nhân KPL</h4>
+            <p>Cột chồng 100% cho thấy nhóm <b>OTHER biến mất từ 2014+</b>. Top nguyên nhân ngoài CLASSIFIED: <b>Engine (2.026)</b>, <b>Accident (1.062)</b>, <b>Did not qualify (1.025)</b>, <b>Collision (854)</b> — kèm so sánh theo đội đua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Trang 3 Trường đua &amp; Kết quả đảm nhiệm ba câu hỏi chuyên sâu là BQ3, BQ4 và BQ5, kèm bộ 5 slicer lọc đa chiều từ mùa giải, quốc gia đến nhóm kết quả.</p>
+    <p data-b="1">Vùng 1 giải quyết BQ3 với 6 thẻ KPI và 3 trực quan địa lý: Italy dẫn đầu 110 chặng, kế đến là Anh 81 và Mỹ 80; bảng so sánh chi tiết 78 trường đua mà người dùng có thể chuột phải để drill-through; cùng biểu đồ phân tán độ cao lọc ngưỡng tối thiểu 30 lượt cho thấy độ cao không quyết định đơn tuyến tỷ lệ không phân loại.</p>
+    <p data-b="2">Vùng 2 trả lời BQ4 qua bộ ba biểu đồ vị trí xuất phát: điểm trung bình giảm dốc từ 11,62 điểm ở vị trí pole xuống 2,31 điểm ở vị trí 10. Đáng chú ý, đường vị trí về đích trung bình có đoạn gập nhẹ từ Grid 20 trở đi do hiệu ứng thiên lệch sống sót — những xe xuất phát cuối còn trụ lại về đích sẽ tự động vượt qua các xe phía trước bỏ cuộc.</p>
+    <p data-b="3">Vùng 3 bảo chứng độ trung thực thống kê cho BQ4: thẻ số bậc tiến trung bình dương 2,94 đi kèm ngay bảng ma trận 4 ô công khai cỡ mẫu hợp lệ 16.434 lượt và 11.134 lượt bị loại trừ vì xuất phát pit lane hoặc không có hạng về đích.</p>
+    <p data-b="4">Cuối cùng, Vùng 4 giải quyết BQ5 chi tiết: theo thời gian nhóm OTHER không còn xuất hiện từ sau 2014, còn nguyên nhân không được phân loại lớn nhất trong lịch sử là hỏng động cơ Engine với 2.026 lượt, tiếp theo là tai nạn Accident và không qua vòng loại.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="12" data-nhan="Drill-through" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="loc">
+  <header class="hd"><span class="chip red">Trang Ẩn</span><h2>Drill-through: Hồ sơ trường đua chi tiết (19 visual · Silverstone)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: FULL-SIZE REAL SCREENSHOT WITH 4 FLOATING ZONES -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="assets/pbi_04_drillthrough.png" alt="Power BI Trang ẩn Hồ sơ trường đua Silverstone">
+          <!-- Zone 1: Back button + 7 identity KPI cards -->
+          <div class="vung" style="left:0.8%;top:0.8%;width:98.4%;height:19.6%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">Nút ← quay lại Trang 3 + 7 thẻ định danh Silverstone</span>
+          </div>
+          <!-- Zone 2: Top drivers & constructors winners -->
+          <div class="vung blue" style="left:0.8%;top:21.4%;width:59.6%;height:37.6%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">Top tay đua &amp; đội đua thắng nhiều nhất tại trường đua</span>
+          </div>
+          <!-- Zone 3: Donut outcome + 1,478 / 37.8% KPI cards -->
+          <div class="vung teal" style="left:60.8%;top:21.4%;width:38.4%;height:37.6%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Cơ cấu 5 nhóm Outcome tại Silverstone</span>
+          </div>
+          <!-- Zone 4: Bottom row (Winner history, Driver KPL >=5, 1,478/37.8%, Trend) -->
+          <div class="vung" style="left:0.8%;top:60.0%;width:98.4%;height:39.0%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Lịch sử nhà vô địch · KPL theo tay đua (≥5 lượt) · 1.478 lượt &amp; Xu hướng</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>Luồng kích hoạt: <b>Trang 3 → Chuột phải tên trường đua → Drill through → Hồ sơ trường đua</b></span>
+          <span class="m" style="color:var(--red);font-weight:700">Field: dw DimCircuit[circuit_name]</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:12px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>Luồng Drill-through &amp; 7 Thẻ định danh</h4>
+            <p>Chuột phải bất kỳ trường đua nào ở Trang 3 để truyền ngữ cảnh <span class="m">circuit_name</span>. Ví dụ <b>Silverstone Circuit</b> hiện đủ: <b>UK · Silverstone · 153m · 61 chặng · 1950-05-13 → 2026-07-05</b> (lấy ngày chặng đầu/cuối từ Fact) và nút <b>←</b> quay về nguyên trạng Trang 3.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>Ai thống trị tại trường đua này? (BQ2 × BQ3)</h4>
+            <p>Biểu đồ ngang xếp hạng tay đua và đội đua vô địch nhiều nhất ngay tại Silverstone: <b>Lewis Hamilton (9)</b>, <b>Alain Prost (5)</b>; cấp đội dẫn đầu là <b>Ferrari (16)</b>, <b>McLaren (13)</b>, <b>Mercedes (9)</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Hồ sơ rủi ro tại trường đua (BQ5 cục bộ)</h4>
+            <p>Donut chia rõ cơ cấu kết quả riêng của Silverstone: <b>CLASSIFIED 59,47%</b>, <b>RETIREMENT_DNF 34,3%</b>, <b>OTHER 5,28%</b>, <b>DNS 0,74%</b> — tổng <b>1.478</b> lượt xuất phát, tỷ lệ không phân loại <b>37,8%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>Lịch sử vô địch &amp; Chống nhiễu cỡ mẫu nhỏ</h4>
+            <p>Bảng lịch sử liệt kê chi tiết người thắng và vị trí Grid từ <b>2026 (Leclerc)</b> ngược về 1950. Đặc biệt, bảng <i>Tỷ lệ KPL theo tay đua</i> đặt <b>ngưỡng lọc ≥ 5 lượt</b> để tránh nhiễu từ tay đua chỉ dự 1 chặng bỏ cuộc 100%, kèm đường xu hướng KPL giảm rõ rệt sau năm 2000.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Đi sâu từ Trang 3, nhóm thiết kế thêm trang ẩn Hồ sơ trường đua gồm 19 visual hoạt động theo cơ chế Drill-through — trên màn hình là minh họa thực tế khi đi sâu vào trường đua Silverstone Circuit.</p>
+    <p data-b="1">Khi người dùng chuột phải vào tên bất kỳ trường đua nào trên Trang 3 và chọn Drill through, ngữ cảnh circuit_name tự động truyền sang: 7 thẻ định danh trên cùng cập nhật đầy đủ quốc gia Anh, độ cao 153 mét, 61 chặng từ ngày 13 tháng 5 năm 1950 đến 5 tháng 7 năm 2026 lấy trực tiếp từ bảng Fact, cùng nút mũi tên góc trên trái quay về nguyên bộ lọc cũ ở Trang 3.</p>
+    <p data-b="2">Ở hàng giữa bên trái, hồ sơ chỉ rõ ai là người thống trị trường đua này: Lewis Hamilton giữ kỷ lục 9 lần thắng chặng, còn ở cấp đội đua Ferrari dẫn đầu 16 chiến thắng theo sau là McLaren 13 chiến thắng.</p>
+    <p data-b="3">Ở góc phải là biểu đồ Donut phân tích rủi ro riêng tại Silverstone với 59,47% nhóm CLASSIFIED và 34,3% nhóm RETIREMENT_DNF trên tổng 1.478 lượt xuất phát.</p>
+    <p data-b="4">Hàng dưới cùng cung cấp bảng lịch sử nhà vô địch mới nhất đến năm 2026, đường xu hướng tỷ lệ không phân loại giảm mạnh sau năm 2000, và đặc biệt bảng tỷ lệ không phân loại theo tay đua đã đặt ngưỡng lọc tối thiểu 5 lượt để loại nhiễu cỡ mẫu nhỏ. Tiếp theo, bạn Dũng sẽ trình bày Trang 4 Hệ thống Giám sát Vận hành ETL.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="13" data-nhan="Trang 4 · ETL" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="dung">
+  <header class="hd"><span class="chip">Trang 4</span><h2>Hệ thống Giám sát Vận hành ETL (Observability &amp; Audit)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: FULL-SIZE REAL SCREENSHOT WITH 4 FLOATING ZONES -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="assets/pbi_05_giam_sat_etl.png" alt="Power BI Trang 4 Hệ thống Giám sát Vận hành ETL">
+          <!-- Zone 1: 4 Slicers + Back to Page 1 button -->
+          <div class="vung blue" style="left:1.2%;top:8.6%;width:97.6%;height:8.8%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">4 Slicer kiểm toán + Nút ← Quay lại Trang 1</span>
+          </div>
+          <!-- Zone 2: 5 ETL KPI cards -->
+          <div class="vung teal" style="left:1.2%;top:17.8%;width:97.6%;height:10.0%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">5 KPI sức khỏe ETL (_ETL_Measures)</span>
+          </div>
+          <!-- Zone 3: Trend & Table volume charts -->
+          <div class="vung" style="left:1.2%;top:28.6%;width:97.6%;height:32.0%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Xu hướng thời gian chạy &amp; Quy mô nạp theo 7 bảng đích</span>
+          </div>
+          <!-- Zone 4: Audit log table -->
+          <div class="vung blue" style="left:1.2%;top:61.6%;width:97.6%;height:35.6%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Nhật ký chi tiết từng lượt chạy (ctl.vw_etl_run_monitoring)</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>Nguồn độc lập: <span class="m">ctl.vw_etl_run_monitoring</span> (tách khỏi Star Schema nghiệp vụ <span class="m">dw.*</span>)</span>
+          <span class="m" style="color:var(--navy);font-weight:700">5 Measures trong bảng _ETL_Measures</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:12px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>4 Bộ lọc kiểm toán &amp; Điều hướng</h4>
+            <p>Cho phép quản trị viên lọc nhanh theo <b>Bảng đích</b> (<span class="m">target_table</span>), <b>Chế độ nạp</b> (<span class="m">full / incremental</span>), <b>Trạng thái</b> (<span class="m">success / failed</span>) và <b>Khoảng ngày chạy UTC</b>, kèm nút xanh <b>← Quay lại Trang 1</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>5 Chỉ số KPI Sức khỏe Pipeline</h4>
+            <p>Hiển thị trực diện từ <span class="m">_ETL_Measures</span>: <b>18</b> tổng lượt chạy · <b>100,0%</b> tỷ lệ thành công · <b>12,23s</b> thời gian chạy trung bình · <b>171K</b> dòng nạp thành công · <b>0</b> dòng bị từ chối / lỗi.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Xu hướng thực thi &amp; Phân bổ theo bảng đích</h4>
+            <p>Theo dõi diễn biến số dòng nạp và thời gian thực thi theo ngày; biểu đồ thanh bên phải đối chiếu tỷ trọng khối lượng giữa 7 bảng lõi — nổi bật <span class="m">results</span> chiếm hơn 91% tổng dòng nạp.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>Bảng Nhật ký Kiểm toán thời gian thực</h4>
+            <p>Liệt kê từng lượt chạy theo thời điểm UTC, chế độ nạp, <span class="m">batch_key</span>, trạng thái tô màu, thời lượng, số dòng ghi/từ chối và thông báo lỗi — chỉ cần bấm <b>Refresh</b> sau bài test Fault Injection ở phần Demo là cảnh báo đỏ hiện ngay lập tức!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Khép lại tầng báo cáo Power BI là Trang 4 — Hệ thống Giám sát Vận hành ETL. Trang này đọc trực tiếp từ view ctl.vw_etl_run_monitoring, tách biệt hoàn toàn với Star Schema nghiệp vụ để phục vụ đội ngũ vận hành và kiểm toán dữ liệu.</p>
+    <p data-b="1">Vùng 1 cung cấp 4 bộ lọc kiểm toán theo bảng đích, chế độ nạp full hay incremental, trạng thái chạy và khoảng ngày UTC, cùng nút quay về Trang 1 ở góc phải.</p>
+    <p data-b="2">Vùng 2 là 5 thẻ KPI cốt lõi từ bảng _ETL_Measures phản ánh tức thời sức khỏe pipeline: 18 lượt chạy, tỷ lệ thành công 100%, thời gian trung bình 12,23 giây, 171 nghìn dòng nạp thành công và 0 dòng bị từ chối.</p>
+    <p data-b="3">Vùng 3 gồm hai biểu đồ theo dõi xu hướng thời gian thực thi qua các ngày và quy mô dòng nạp phân bổ cho 7 bảng đích, trong đó bảng results chiếm tỷ trọng áp đảo.</p>
+    <p data-b="4">Cuối cùng, Vùng 4 là bảng nhật ký chi tiết từng lượt chạy hiển thị rõ batch_key, số dòng ghi, dòng từ chối và thông báo lỗi. Trong phần Demo lát nữa, ngay sau khi bơm lỗi Fault Injection, ta chỉ cần bấm Refresh là các dòng failed màu đỏ sẽ hiện ra trực tiếp tại bảng này. Cuối cùng, bạn Trực sẽ tổng kết kết quả nghiệm thu và kết nối sang phần Demo trực tiếp.</p>
+  </aside>
+</section>
+
+<section class="slide" data-id="14" data-nhan="Nghiệm thu & Demo" data-pill="Kết nối sang Video Demo" data-presenter="truc">
+  <header class="hd"><span class="chip teal">Nghiệm thu</span><h2>Kết quả Kiểm thử Tự động &amp; Lộ trình Phần 2 — Demo Trực tiếp</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:20px;justify-content:space-between">
+      <!-- TOP: 4 QA SCORECARDS -->
+      <div class="row" style="gap:20px" data-s="0">
+        <div class="kpi-box grow" style="border-top:5px solid var(--teal)">
+          <span class="cap teal">Tầng Kho dữ liệu (dbt)</span>
+          <span class="val" style="color:var(--teal)">61 / 61</span>
+          <span class="lbl">dbt Data Quality Tests Pass</span>
+          <span class="note">PK, FK, not_null, grain, SK = -1, dải giá trị hợp lệ</span>
+        </div>
+        <div class="kpi-box grow" style="border-top:5px solid var(--blue)">
+          <span class="cap">Đối soát End-to-End</span>
+          <span class="val" style="color:var(--blue)">43 / 43</span>
+          <span class="lbl">Semantic &amp; Baseline Checks</span>
+          <span class="note">Khớp 100% từ CSV nguồn → SQL dw → Power BI</span>
+        </div>
+        <div class="kpi-box grow" style="border-top:5px solid var(--navy)">
+          <span class="cap muted">Tầng Báo cáo Power BI</span>
+          <span class="val">6 / 6</span>
+          <span class="lbl">Kịch bản QA Lọc chéo &amp; Drill-through</span>
+          <span class="note">Toàn tập, Monaco, Bahrain, Ferrari, 2014–26, DNS/DSQ</span>
+        </div>
+        <div class="kpi-box grow" style="border-top:5px solid var(--red)">
+          <span class="cap red">Bảo mật AI &amp; Chịu lỗi</span>
+          <span class="val" style="color:var(--red)">51 passed</span>
+          <span class="lbl">Automated Pytest QA Suite</span>
+          <span class="note">sql_guard, f1_ai_reader, Grounding, Atomic Rollback</span>
+        </div>
+      </div>
+
+      <!-- MIDDLE: BRIDGE TO 4 LIVE DEMO PARTS -->
+      <div class="card col" style="padding:22px 28px;gap:16px;flex:1 1 auto" data-s="1">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <div>
+            <span class="cap red" style="margin:0">Chuyển tiếp liền mạch sang Phần 2 · Video Demo Vận hành Hệ thống Thực tế</span>
+            <h3 style="font-size:26px;color:var(--navy);margin-top:2px">4 nội dung sẽ kiểm chứng trực tiếp trên môi trường thật (không lặp lý thuyết)</h3>
+          </div>
+          <span class="tag navy" style="font-size:15px;padding:7px 16px">Docker · SQL Server · Power BI · Streamlit</span>
+        </div>
+
+        <div class="row grow" style="gap:18px;align-items:stretch">
+          <div class="card tint-blue grow col" style="padding:20px 22px;justify-content:space-between">
+            <div class="col" style="gap:10px">
+              <span class="tag blue" style="align-self:flex-start">Demo 1 · ETL &amp; Lập lịch</span>
+              <div class="t-lg" style="font-size:22px">Mage.ai + dbt Live</div>
+              <p class="t-md sub">Kiểm tra lịch Schedule Triggers, chạy trực tiếp <span class="m">f1_source_to_stage</span> và đối chứng kết quả trong <span class="m">ctl.etl_run_log</span> cùng Star Schema <span class="m">dw</span>.</p>
+            </div>
+            <span class="m" style="font-size:14px;color:var(--navy2);font-weight:700">triggers.yaml · sp_getapplock · 61 dbt tests</span>
+          </div>
+
+          <div class="card tint-red grow col" style="padding:20px 22px;justify-content:space-between">
+            <div class="col" style="gap:10px">
+              <span class="tag red" style="align-self:flex-start">Demo 2 · Chịu lỗi</span>
+              <div class="t-lg" style="font-size:22px">Fault Injection &amp; Rollback</div>
+              <p class="t-md sub">Bơm dữ liệu sai quy tắc vào pipeline, chứng minh <b>Atomic Rollback</b> giữ nguyên dữ liệu cũ và ghi nhận lỗi chính xác trong nhật ký <span class="m">ctl</span>.</p>
+            </div>
+            <span class="m" style="font-size:14px;color:#B80500;font-weight:700">TX 1 ROLLBACK · Watermark an toàn</span>
+          </div>
+
+          <div class="card tint-teal grow col" style="padding:20px 22px;justify-content:space-between">
+            <div class="col" style="gap:10px">
+              <span class="tag teal" style="align-self:flex-start">Demo 3 · Power BI</span>
+              <div class="t-lg" style="font-size:22px">Tương tác 5 trang thực tế</div>
+              <p class="t-md sub">Lọc chéo trên Overview, bung Matrix <span class="m">Đội→Tay đua</span>, xem Waterfall BQ6, chuột phải <b>Drill-through</b> hồ sơ trường đua và kiểm tra Trang 4 ETL.</p>
+            </div>
+            <span class="m" style="font-size:14px;color:#195E52;font-weight:700">Cross-filter · Matrix · Drill-through</span>
+          </div>
+
+          <div class="card tint-orange grow col" style="padding:20px 22px;justify-content:space-between">
+            <div class="col" style="gap:10px">
+              <span class="tag orange" style="align-self:flex-start">Demo 4 · AI Assistant</span>
+              <div class="t-lg" style="font-size:22px">Hỏi–Đáp &amp; Phòng thủ 2 lớp</div>
+              <p class="t-md sub">Chạy tóm tắt AI + biểu đồ Altair, hỏi đáp số liệu F1 / chẩn đoán ETL và thực hiện <b>tấn công SQL Injection</b> chứng minh hệ thống chặn tuyệt đối.</p>
+            </div>
+            <span class="m" style="font-size:14px;color:#B84214;font-weight:700">sql_guard.py · f1_ai_reader · Gemini 3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CLOSER -->
+      <div class="chot" style="padding:16px 26px;font-size:21px;justify-content:space-between" data-s="2">
+        <div class="row" style="align-items:center;gap:14px">
+          <span class="badge-red">Bắt đầu Demo</span>
+          <span>Cảm ơn Cô và các bạn đã lắng nghe phần thuyết trình — <b>xin mời theo dõi phần Demo vận hành trực tiếp hệ thống ngay sau đây!</b></span>
+        </div>
+        <span class="m" style="font-size:16px;color:#8CC4FF">Nhóm 7 · F1 BI (1950–2026)</span>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Trước khi chuyển sang phần vận hành thực tế, đây là bức tranh kết quả nghiệm thu tự động của toàn hệ thống: 61 trên 61 bài test chất lượng dữ liệu dbt đều đạt, 43 trên 43 kiểm tra đối soát khớp tuyệt đối từ tệp CSV nguồn qua SQL Server lên Power BI, 6 trên 6 kịch bản lọc chéo và drill-through Power BI đều chuẩn xác, và 51 bài test pytest bảo mật AI cùng chịu lỗi đều thông qua.</p>
+    <p data-b="1">Ngay sau đây, nhóm sẽ bước sang Phần 2 — video demo trực tiếp trên môi trường thật gồm 4 nội dung nối tiếp mà không lặp lại phần giới thiệu: chạy pipeline Mage và dbt, kiểm thử bơm lỗi chứng minh rollback nguyên tử, thao tác tương tác trên 5 trang Power BI và kiểm chứng Trợ lý AI cùng kịch bản chặn tấn công SQL Injection.</p>
+    <p data-b="2">Cảm ơn Cô và các bạn đã theo dõi phần thuyết trình thiết kế. Xin mời Cô và các bạn đến với phần demo trực tiếp hệ thống ngay sau đây.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="shared/engine.js"></script>
+</body>
+</html>

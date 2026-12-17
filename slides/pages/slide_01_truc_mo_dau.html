@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 01 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="1" data-nhan="Mở đầu" data-pill="Mở đầu · Lộ trình trình bày" data-presenter="truc">
+  <div class="body">
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="cover-uni" data-s="0">
+          <img src="../assets/logo_hcmus.svg" alt="Logo ĐH KHTN TP.HCM">
+          <div class="uni-txt">
+            <span>Trường Đại học Khoa học Tự nhiên · ĐHQG-HCM</span>
+            <small>Hệ thống Thông tin phục vụ Trí tuệ Kinh doanh (BI) · Nhóm 7</small>
+          </div>
+        </div>
+        <h1 class="cover-title" data-s="0">Hệ thống BI Phân tích<br><span>Formula 1 World Championship</span><br>(1950 – 2026)</h1>
+        <div class="cover-accent" data-s="0"></div>
+        <p class="t-md sub" data-s="0">Thiết kế Kho dữ liệu Star Schema, Pipeline ETL tự động (Mage.ai &amp; dbt), Dashboard Power BI đa tầng và Trợ lý AI Hỏi–Đáp có kiểm soát trên dữ liệu lịch sử 77 mùa giải F1.</p>
+        <div class="card" style="padding:16px 20px" data-s="0">
+          <div class="cap muted" style="margin-bottom:8px">Giảng viên hướng dẫn: Hồ Thị Hoàng Vy · Tiết Gia Hồng · Nguyễn Ngọc Minh Châu</div>
+          <div class="team-grid">
+            <div class="member-pill"><b>Dương Viết Dũng</b><span>23120241</span></div>
+            <div class="member-pill"><b>Lê Văn Lộc</b><span>23120141</span></div>
+            <div class="member-pill"><b>Trần Lê Trung Trực</b><span>23120180</span></div>
+            <div class="member-pill"><b>Nguyễn Hồng Phúc</b><span>23120331</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="card tint-navy" style="padding:24px 28px" data-s="1">
+          <div class="cap" style="color:#8CC4FF">Cấu trúc bài trình bày gồm 2 phần tách biệt</div>
+          <div class="col" style="gap:16px;margin-top:12px">
+            <div style="background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px">
+              <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:21px;font-weight:700;color:#fff">Phần 1 · Thuyết trình Thiết kế &amp; Dashboard</span>
+                <span class="tag" style="background:var(--red);color:#fff">Slide 2 → 14</span>
+              </div>
+              <p class="t-sm" style="color:#D8E4F5">Giải trình nguồn dữ liệu, Data Profiling, 6 câu hỏi nghiệp vụ (BQ1–BQ6), Star Schema, Measure, cơ chế ETL an toàn, bảo mật AI và phân tích chi tiết 5 trang Power BI.</p>
+            </div>
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px">
+              <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:21px;font-weight:700;color:#fff">Phần 2 · Video Demo Vận hành Trực tiếp</span>
+                <span class="tag" style="background:var(--teal);color:#fff">4 phần Live</span>
+              </div>
+              <p class="t-sm" style="color:#D8E4F5">Chạy thực tế Pipeline Mage + dbt, Kiểm thử chịu lỗi (Fault Injection), Tương tác Power BI &amp; Drill-through trực tiếp, và AI Chatbot + chặn SQL Injection.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="gap:14px" data-s="1">
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--blue)">77</span><span class="lbl">Mùa giải (1950–2026)</span></div>
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--navy)">27.568</span><span class="lbl">Lượt thi đấu (Fact)</span></div>
+          <div class="kpi-box grow" style="padding:14px 18px"><span class="val" style="font-size:32px;color:var(--teal)">5 trang</span><span class="lbl">Power BI + AI Chat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Xin chào Cô và các bạn. Hôm nay Nhóm 7 xin trình bày đồ án Xây dựng Hệ thống Trí tuệ Kinh doanh phân tích dữ liệu giải đua Formula 1 World Championship giai đoạn 1950 đến 2026.</p>
+    <p data-b="1">Để tránh lặp nội dung và đi thẳng vào chiều sâu kỹ thuật, phần trình bày gồm hai chặng rõ ràng: Phần 1 thuyết trình trên slide về khảo sát dữ liệu, thiết kế Star Schema, giải thích chi tiết từng trang Dashboard Power BI và nghiệm thu; Phần 2 sẽ chuyển trực tiếp sang video demo vận hành hệ thống thực tế.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

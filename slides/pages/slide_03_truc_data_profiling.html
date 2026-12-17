@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 03 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="3" data-nhan="Data Profiling" data-pill="Phần 1 · Dữ liệu & Nghiệp vụ" data-presenter="truc">
+  <header class="hd"><span class="chip blue">Data Profiling</span><h2>4 đặc thù ngữ nghĩa F1 phát hiện khi khảo sát và hướng xử lý</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:18px">
+      <!-- TOP 4 DIAGNOSTIC CARDS -->
+      <div class="row focus" style="gap:18px">
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="0" data-h="0">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag blue">Đặc thù 1</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">\N → NULL</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Chuỗi rỗng &amp; ký tự <span class="m">\N</span></div>
+          <p class="t-sm sub"><b>results.position</b> khuyết <b>11.074</b> dòng (40,2%); <b>fastestLapSpeed</b> khuyết <b>19.316</b> dòng (70,1%, chỉ đo từ 2004–2024); 14 tay đua trống quốc tịch.</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Chuẩn hóa về <span class="m">SQL NULL</span> ở tầng <span class="m">stg_clean</span>, tuyệt đối không điền 0.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="1" data-h="1">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag teal">Đặc thù 2</span><span class="m" style="font-size:15px;color:var(--teal);font-weight:700">grid = 0 · alt = 0</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Bảo toàn giá trị số <span class="m">0</span> hợp lệ</div>
+          <p class="t-sm sub"><b>1.638</b> dòng có <b>grid = 0</b> (xuất phát từ pit lane / không xếp lưới) và <b>3</b> trường đua có độ cao <b>alt = 0m</b> (mực nước biển).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Giữ nguyên giá trị 0, gắn cờ <span class="m">is_valid_grid_start</span> để loại khỏi phép tính tiến/lùi bậc.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="2" data-h="2">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag orange">Đặc thù 3</span><span class="m" style="font-size:15px;color:var(--orange);font-weight:700">141 → 5 nhóm</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">Tách <span class="m">DNS</span> &amp; <span class="m">DSQ</span> khỏi DNF</div>
+          <p class="t-sm sub">Không gộp mù mọi lượt không về đích: <b>RETIREMENT_DNF</b> (9.771) khác bản chất với <b>DNS</b> (258), <b>DSQ</b> (162) và <b>OTHER</b> (1.538).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Xây bảng ánh xạ kiểm soát vào <span class="m">DimStatus.OutcomeGroup</span>.</p>
+        </div>
+
+        <div class="card grow col" style="gap:8px;padding:18px 20px" data-s="3" data-h="3">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <span class="tag red">Đặc thù 4</span><span class="m" style="font-size:15px;color:var(--red);font-weight:700">10 → 25 điểm</span>
+          </div>
+          <div class="t-lg" style="font-size:20px">8 kỷ nguyên đổi thang điểm</div>
+          <p class="t-sm sub">Từ 1950 (thắng 8đ, Top 5) qua 2003 (10đ, Top 8) đến bước nhảy <b>2010</b> (<b>25đ, Top 10</b>) và 2019–2024 (+1đ Fastest Lap).</p>
+          <p class="t-sm" style="color:var(--navy);font-weight:600">→ Nhúng cảnh báo ngữ cảnh trực tiếp trên Power BI, ưu tiên so tỷ lệ %.</p>
+        </div>
+      </div>
+
+      <!-- BOTTOM: REAL DATA CHART FROM DATASET BY DECADE -->
+      <div class="card grow row" style="padding:20px 26px;gap:28px;align-items:center" data-s="3">
+        <div class="col" style="flex:1.45;gap:8px">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <div>
+              <span class="cap" style="margin:0">Minh chứng dữ liệu thật qua 8 thập niên (1950s – 2020s · tính trực tiếp từ dataset/results.csv)</span>
+              <div class="t-sm sub">Cột xanh: Tổng điểm ghi nhận theo thập niên (nhảy vọt từ 2010s) · Đường đỏ: Tỷ lệ được phân loại (%)</div>
+            </div>
+            <div class="row" style="gap:14px;font-size:14px;font-weight:700">
+              <span style="color:var(--blue)">■ Tổng điểm thập niên</span>
+              <span style="color:var(--red)">● Tỷ lệ phân loại (%)</span>
+            </div>
+          </div>
+          <!-- REAL DATA SVG CHART: Decades 1950s..2020s
+               Points:   2010.6, 2476.0, 3574.0, 3874.5, 4183.0, 6100.5, 20118.0, 14789.5 (max 22000)
+               Cls_pct:  49.8,   49.9,   49.2,   41.5,   48.8,   69.8,   82.1,    86.7    (0..100%)
+          -->
+          <svg viewBox="0 0 1120 300" style="width:100%;height:auto">
+            <!-- Grid lines -->
+            <g stroke="#E2EAF4" stroke-width="1.2">
+              <line x1="66" y1="36" x2="1050" y2="36"/>
+              <line x1="66" y1="90" x2="1050" y2="90"/>
+              <line x1="66" y1="144" x2="1050" y2="144"/>
+              <line x1="66" y1="198" x2="1050" y2="198"/>
+              <line x1="66" y1="252" x2="1050" y2="252" stroke="#94A3B8" stroke-width="1.5"/>
+            </g>
+            <!-- Left Y axis (Points) -->
+            <g font-family="Consolas" font-size="13" fill="#5B6B82" text-anchor="end">
+              <text x="58" y="40">22K</text>
+              <text x="58" y="94">16.5K</text>
+              <text x="58" y="148">11K</text>
+              <text x="58" y="202">5.5K</text>
+              <text x="58" y="256">0</text>
+            </g>
+            <!-- Right Y axis (%) -->
+            <g font-family="Consolas" font-size="13" fill="#E10600" text-anchor="start">
+              <text x="1060" y="40">100%</text>
+              <text x="1060" y="94">75%</text>
+              <text x="1060" y="148">50%</text>
+              <text x="1060" y="202">25%</text>
+              <text x="1060" y="256">0%</text>
+            </g>
+            <!-- Vertical divider at 2010s scoring rule jump -->
+            <line x1="802" y1="24" x2="802" y2="252" stroke="#E10600" stroke-width="1.8" stroke-dasharray="6 5"/>
+            <rect x="730" y="6" width="154" height="22" rx="11" fill="#FDECEB"/>
+            <text x="807" y="21" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B80500">Đổi luật 2010 (25đ)</text>
+
+            <!-- Bars (height scale: 216px = 22000 pts) -->
+            <g>
+              <!-- 1950s: 2011 -> h=20 -->
+              <rect x="92" y="232" width="66" height="20" rx="6" fill="#9AC2F9"/>
+              <text x="125" y="226" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">2.011</text>
+              <!-- 1960s: 2476 -> h=24 -->
+              <rect x="215" y="228" width="66" height="24" rx="6" fill="#9AC2F9"/>
+              <text x="248" y="222" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">2.476</text>
+              <!-- 1970s: 3574 -> h=35 -->
+              <rect x="338" y="217" width="66" height="35" rx="6" fill="#9AC2F9"/>
+              <text x="371" y="211" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">3.574</text>
+              <!-- 1980s: 3875 -> h=38 -->
+              <rect x="461" y="214" width="66" height="38" rx="6" fill="#9AC2F9"/>
+              <text x="494" y="208" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">3.875</text>
+              <!-- 1990s: 4183 -> h=41 -->
+              <rect x="584" y="211" width="66" height="41" rx="6" fill="#9AC2F9"/>
+              <text x="617" y="205" text-anchor="middle" font-family="Consolas" font-size="13" fill="#4A5568">4.183</text>
+              <!-- 2000s: 6101 -> h=60 -->
+              <rect x="707" y="192" width="66" height="60" rx="6" fill="#5A9CF5"/>
+              <text x="740" y="186" text-anchor="middle" font-family="Consolas" font-size="13" fill="#0B2A5B" font-weight="700">6.101</text>
+              <!-- 2010s: 20118 -> h=198 -->
+              <rect x="830" y="54" width="66" height="198" rx="6" fill="#1F6FEB"/>
+              <text x="863" y="48" text-anchor="middle" font-family="Consolas" font-size="13.5" fill="#0B2A5B" font-weight="800">20.118</text>
+              <!-- 2020s (2020-2026): 14790 -> h=145 -->
+              <rect x="953" y="107" width="66" height="145" rx="6" fill="#1F6FEB"/>
+              <text x="986" y="101" text-anchor="middle" font-family="Consolas" font-size="13.5" fill="#0B2A5B" font-weight="800">14.790*</text>
+            </g>
+
+            <!-- Line (Classified %: y = 252 - pct*2.16) -->
+            <!-- 49.8->144, 49.9->144, 49.2->146, 41.5->162, 48.8->147, 69.8->101, 82.1->75, 86.7->65 -->
+            <polyline points="125,144 248,144 371,146 494,162 617,147 740,101 863,75 986,65" fill="none" stroke="#E10600" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#FFFFFF" stroke="#E10600" stroke-width="3">
+              <circle cx="125" cy="144" r="5.5"/><circle cx="248" cy="144" r="5.5"/><circle cx="371" cy="146" r="5.5"/>
+              <circle cx="494" cy="162" r="5.5"/><circle cx="617" cy="147" r="5.5"/><circle cx="740" cy="101" r="5.5"/>
+              <circle cx="863" cy="75" r="5.5"/><circle cx="986" cy="65" r="5.5"/>
+            </g>
+            <g font-family="Consolas" font-size="13" font-weight="700" fill="#B80500" text-anchor="middle">
+              <text x="125" y="132">49,8%</text><text x="248" y="132">49,9%</text><text x="371" y="134">49,2%</text>
+              <text x="494" y="182">41,5%</text><text x="617" y="135">48,8%</text><text x="740" y="89">69,8%</text>
+              <text x="863" y="69" fill="#FFFFFF" stroke="#B80500" stroke-width="3" paint-order="stroke">82,1%</text>
+              <text x="986" y="53">86,7%</text>
+            </g>
+            <!-- X axis labels -->
+            <g font-family="Segoe UI" font-size="14" font-weight="700" fill="#141923" text-anchor="middle">
+              <text x="125" y="276">1950s</text><text x="248" y="276">1960s</text><text x="371" y="276">1970s</text>
+              <text x="494" y="276">1980s</text><text x="617" y="276">1990s</text><text x="740" y="276">2000s</text>
+              <text x="863" y="276">2010s</text><text x="986" y="276">2020–26*</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="col" style="flex:0.55;gap:12px">
+          <div class="card tint-blue" style="padding:14px 18px">
+            <div class="cap">Tác động đến thiết kế BI</div>
+            <ul class="ds" style="gap:7px">
+              <li style="font-size:16px">Thập niên <b>1980s</b> có tỷ lệ hoàn thành chạm đáy <b>41,5%</b> (kỷ nguyên turbo dễ hỏng động cơ).</li>
+              <li style="font-size:16px">Giai đoạn <b>2020–2026</b> đạt <b>86,7%</b> — độ tin cậy xe tăng gấp đôi.</li>
+              <li style="font-size:16px">Tổng điểm <b>2010s (20.118đ)</b> tăng gấp <b>3,3 lần</b> 2000s chủ yếu do đổi luật điểm 2010.</li>
+            </ul>
+          </div>
+          <div class="chot soft" style="padding:12px 16px;font-size:16px">
+            <span><b>Nguyên tắc:</b> Không làm mất ngữ nghĩa nguồn khi làm sạch; mọi quy tắc đều được mã hóa thành test tự động trong <b>dbt</b>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Khi profiling dữ liệu thật, nhóm phát hiện 4 đặc thù ngữ nghĩa quan trọng. Thứ nhất, tệp nguồn dùng ký tự \N cho dữ liệu khuyết — như 11.074 dòng không có vị trí về đích, chiếm 40,2%. Nhóm chuyển toàn bộ về SQL NULL ở tầng stg_clean và tuyệt đối không ép về số 0.</p>
+    <p data-b="1">Thứ hai, ngược lại, số 0 trong grid bằng 0 — gồm 1.638 lượt xuất phát pit lane — và độ cao 0 mét của 3 trường đua là giá trị có thật, nên phải giữ nguyên và gắn cờ is_valid_grid_start để lọc đúng khi tính chỉ số tiến lùi bậc.</p>
+    <p data-b="2">Thứ ba, 141 mã trạng thái kết thúc được ánh xạ có kiểm soát thành 5 nhóm OutcomeGroup, tách rạch ròi DNS và DSQ ra khỏi nhóm bỏ cuộc RETIREMENT_DNF thay vì gộp chung.</p>
+    <p data-b="3">Thứ tư, biểu đồ dữ liệu thật theo 8 thập niên bên dưới cho thấy hai xu hướng rõ nét: tỷ lệ hoàn thành tăng từ đáy 41,5% thập niên 80 lên 86,7% giai đoạn 2020–2026; còn tổng điểm tăng vọt hơn 3 lần từ thập niên 2010 do luật nâng điểm thắng từ 10 lên 25. Nhờ phát hiện này, dashboard luôn đặt cảnh báo so sánh ngữ cảnh.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

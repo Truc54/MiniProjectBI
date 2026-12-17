@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 06 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="6" data-nhan="Measure & Mẫu thật" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+  <header class="hd"><span class="chip blue">Chi tiết Fact</span><h2>Phân loại Measure &amp; Tính tay minh họa trên 4 dòng thật</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:15px">
+      <!-- TOP: ADDITIVE VS NON-ADDITIVE -->
+      <div class="row" style="gap:18px" data-s="0">
+        <div class="card tint-teal grow" style="padding:14px 20px">
+          <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span class="cap teal" style="margin:0">Additive Measures (Cộng được qua mọi chiều)</span>
+            <span class="tag teal">SUM / COUNT</span>
+          </div>
+          <p class="t-sm"><span class="m">Total Entries</span> (COUNT), <span class="m">Total Points</span> (SUM), <span class="m">Wins</span> (SUM <span class="m">is_win</span>), <span class="m">Podiums</span> (SUM <span class="m">is_podium</span>), <span class="m">Classified Entries</span>, <span class="m">Non Classified Entries</span>.</p>
+        </div>
+        <div class="card tint-blue grow" style="padding:14px 20px">
+          <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:4px">
+            <span class="cap" style="margin:0">Non-additive Measures (Không cộng trực tiếp — phải tính lại tỷ lệ/TB)</span>
+            <span class="tag blue">AVG / DIVIDE / Δ</span>
+          </div>
+          <p class="t-sm"><span class="m">grid_position</span>, <span class="m">finish_position</span>, <span class="m">places_gained</span>, <span class="m">Classified Rate</span>, <span class="m">Mean Classified Finish</span>, <span class="m">Constructor Contribution Pct</span>, <span class="m">Points Delta</span>.</p>
+        </div>
+      </div>
+
+      <!-- MIDDLE: 4 REAL ROWS FROM dataset/results.csv -->
+      <div class="card focus" style="padding:16px 20px" data-s="1">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="cap" style="margin:0">4 dòng dữ liệu thật trích từ <span class="m">dw.FactRaceResult</span> (nguồn <span class="m">dataset/results.csv</span>)</span>
+          <span class="tag navy">Minh họa đầy đủ 4 kịch bản biên F1</span>
+        </div>
+        <table class="bang" style="font-size:16.5px">
+          <tr>
+            <th>resultId</th>
+            <th>Chặng đua · Tay đua (Đội)</th>
+            <th class="r">grid</th>
+            <th class="r">finish</th>
+            <th class="r">points</th>
+            <th>DimStatus (OutcomeGroup)</th>
+            <th class="r">places_gained</th>
+            <th class="c">is_cls</th>
+            <th class="c">valid_grid</th>
+          </tr>
+          <tr data-h="2 3">
+            <td class="m"><b>25926</b></td>
+            <td>Miami GP 2023 · <b>Max Verstappen</b> (Red Bull)</td>
+            <td class="m r">9</td>
+            <td class="m r"><b>1</b></td>
+            <td class="m r"><b>26,0</b></td>
+            <td>Finished <span class="tag teal">CLASSIFIED</span></td>
+            <td class="m r" style="color:var(--teal);font-weight:700">+8</td>
+            <td class="m c"><b>1</b></td>
+            <td class="m c"><b>1</b></td>
+          </tr>
+          <tr data-h="3">
+            <td class="m"><b>26324</b></td>
+            <td>Saudi GP 2024 · <b>Lance Stroll</b> (Aston Martin)</td>
+            <td class="m r">10</td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m r">0,0</td>
+            <td>Accident <span class="tag orange">RETIREMENT_DNF</span></td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m c">0</td>
+            <td class="m c">1</td>
+          </tr>
+          <tr class="hl-warn" data-h="2">
+            <td class="m"><b>25898</b></td>
+            <td>Australian GP 2023 · <b>Pierre Gasly</b> (Alpine)</td>
+            <td class="m r">9</td>
+            <td class="m r"><b>13</b></td>
+            <td class="m r">0,0</td>
+            <td>Collision <span class="tag orange">RETIREMENT_DNF</span></td>
+            <td class="m r" style="color:var(--red);font-weight:700">-4</td>
+            <td class="m c" style="color:var(--red)"><b>1</b></td>
+            <td class="m c"><b>1</b></td>
+          </tr>
+          <tr class="hl" data-h="3">
+            <td class="m"><b>26457</b></td>
+            <td>Canadian GP 2024 · <b>Valtteri Bottas</b> (Sauber)</td>
+            <td class="m r" style="color:var(--blue)"><b>0</b></td>
+            <td class="m r">13</td>
+            <td class="m r">0,0</td>
+            <td>Finished <span class="tag teal">CLASSIFIED</span></td>
+            <td class="r"><span class="null-pill">NULL</span></td>
+            <td class="m c">1</td>
+            <td class="m c" style="color:var(--blue)"><b>0</b></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- BOTTOM: 2 HAND-CALCULATION PROOF CARDS -->
+      <div class="row grow" style="gap:18px">
+        <div class="card col" style="flex:1;padding:20px 24px;gap:12px;border-left:5px solid var(--orange);justify-content:space-between" data-s="2">
+          <div class="col" style="gap:10px">
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="cap orange" style="margin:0">Tính tay 1 · Lý giải chênh lệch 59,8% vs 57,5%</span>
+              <span class="tag orange">Khác nhau 655 dòng toàn tập</span>
+            </div>
+            <div class="card tint-orange" style="padding:11px 16px;font-size:18px">
+              <span class="m">is_classified</span>: <b>3 / 4 = 75,0%</b> &nbsp;≠&nbsp; <span class="m">OutcomeGroup = CLASSIFIED</span>: <b>2 / 4 = 50,0%</b>
+            </div>
+            <p class="t-md"><b>Additive trên 4 dòng:</b> <span class="m">Total Entries = 4</span>, <span class="m">Total Points = 26,0</span>.</p>
+            <p class="t-md sub"><b>Nguyên nhân:</b> Dòng <span class="m">25898</span> (Gasly) va chạm cuối chặng nên mang mã <i>Collision (DNF)</i> nhưng đã hoàn thành ≥90% quãng đường nên FIA vẫn xếp hạng 13.</p>
+          </div>
+          <div class="chot soft" style="padding:10px 16px;font-size:16.5px;background:var(--orange-soft);border-color:#F7D3C2;color:#7C2D12">
+            <span>Toàn tập: <b>16.494</b> vs <b>15.839</b> = chênh đúng <b>+679 DNF + 3 DNS + 1 OTHER − 28 lapped</b> (= 655).</span>
+          </div>
+        </div>
+
+        <div class="card col" style="flex:1;padding:20px 24px;gap:12px;border-left:5px solid var(--blue);justify-content:space-between" data-s="3">
+          <div class="col" style="gap:10px">
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="cap" style="margin:0">Tính tay 2 · Tại sao phải lọc <span class="m">is_valid_grid_start = 1</span>?</span>
+              <span class="tag blue">Tránh méo số liệu Grid = 0</span>
+            </div>
+            <div class="card tint-blue" style="padding:11px 16px;font-size:18px">
+              <b>Avg Places Gained</b> = (+8 + (−4)) / 2 = <b style="color:var(--teal)">+2,00 bậc</b> &nbsp;(chỉ lấy 2/4 dòng hợp lệ)
+            </div>
+            <p class="t-md">Chỉ giữ dòng đồng thời thỏa <span class="m">valid_grid = 1</span> &amp; <span class="m">is_cls = 1</span>: giữ <b>Verstappen (+8)</b> và <b>Gasly (−4)</b>; loại <b>Stroll</b> (<span class="m">finish = NULL</span>) và <b>Bottas</b> (<span class="m">grid = 0</span>, pit lane).</p>
+            <p class="t-md sub">Nếu không loại <span class="m">grid = 0</span>, phép trừ <span class="m">0 − 13 = −13</span> kéo chỉ số trung bình tụt từ <b>+2,00</b> xuống <b>−3,00</b>!</p>
+          </div>
+          <div class="chot soft" style="padding:10px 16px;font-size:16.5px">
+            <span>Toàn tập có đúng <b>16.434</b> dòng hợp lệ (khớp 100% thẻ cỡ mẫu <b>n</b> ở Trang 3).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Để minh bạch cách tính trên kho dữ liệu, nhóm phân loại rõ hai nhóm measure: Additive gồm số lượt, tổng điểm, số chiến thắng và podium có thể cộng trực tiếp qua mọi chiều; còn Non-additive gồm vị trí xuất phát, về đích, số bậc tiến lùi và các tỷ lệ phần trăm bắt buộc phải tính lại từ tử số và mẫu số.</p>
+    <p data-b="1">Bảng giữa trích nguyên văn 4 dòng thật từ bảng FactRaceResult đại diện cho 4 kịch bản biên tiêu biểu của F1: Verstappen thắng chặng từ vị trí 9, Stroll bỏ cuộc không có vị trí về đích, Gasly va chạm cuối chặng nhưng vẫn được xếp hạng 13, và Bottas xuất phát từ pit lane với grid bằng 0.</p>
+    <p data-b="2">Nhìn vào dòng 25898 của Gasly, ta thấy ngay lý do tỷ lệ hoàn thành 59,8% khác với nhóm CLASSIFIED 57,5% trên Dashboard: theo luật F1, xe gặp sự cố cuối chặng nhưng hoàn thành đủ quãng đường vẫn được xếp hạng chính thức. Trên toàn bộ 27.568 dòng, sự khác biệt này giải thích trọn vẹn con số chênh lệch 655 dòng.</p>
+    <p data-b="3">Tương tự, với dòng 26457 của Bottas có grid bằng 0, chỉ số Avg Places Gained bắt buộc phải lọc theo cờ is_valid_grid_start bằng 1 và có vị trí về đích. Nhờ vậy kết quả tính tay trên 4 dòng là dương 2 bậc, thay vì bị kéo tụt xuống âm 3 bậc nếu lấy 0 trừ 13 một cách cơ học.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

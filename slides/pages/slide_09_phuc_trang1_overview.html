@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 09 (Nguyễn Hồng Phúc) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="9" data-nhan="Trang 1 · Overview" data-pill="Phần 2 · Chi tiết 5 trang Dashboard" data-presenter="phuc">
+  <header class="hd"><span class="chip teal">Trang 1</span><h2>Overview — Toàn cảnh 77 mùa giải Formula 1 (BQ1 &amp; BQ5)</h2></header>
+  <div class="body">
+    <div class="row full" style="gap:24px;align-items:center">
+      <!-- LEFT: REAL SCREENSHOT WITH NUMBERED ZONE OVERLAYS -->
+      <div class="col" style="flex:1.58;gap:12px">
+        <div class="dash-wrap" data-s="0">
+          <img src="../assets/pbi_01_overview.png" alt="Power BI Trang 1 Overview">
+          <!-- Zone 1: 6 KPIs -->
+          <div class="vung" style="left:1.0%;top:10.0%;width:98.0%;height:11.6%" data-o="1">
+            <span class="so-vung">1</span><span class="tag-vung">6 Thẻ KPI lịch sử (1950–2026)</span>
+          </div>
+          <!-- Zone 2: Combo + Area (BQ1) -->
+          <div class="vung blue" style="left:1.0%;top:22.0%;width:98.0%;height:39.8%" data-o="2">
+            <span class="so-vung">2</span><span class="tag-vung">BQ1 · Xu hướng quy mô &amp; tỷ lệ hoàn thành</span>
+          </div>
+          <!-- Zone 3: Top 10 Wins + Donut Outcome (BQ2 & BQ5) -->
+          <div class="vung teal" style="left:1.0%;top:62.4%;width:63.0%;height:36.4%" data-o="3">
+            <span class="so-vung">3</span><span class="tag-vung">Top 10 chiến thắng &amp; BQ5 · 5 nhóm Outcome</span>
+          </div>
+          <!-- Zone 4: Context Note -->
+          <div class="vung" style="left:64.4%;top:62.4%;width:34.6%;height:36.4%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Lưu ý 8 kỷ nguyên &amp; 59,8% vs 57,5%</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
+          <span>Thanh trên: Điều hướng nhanh sang Trang 2, Trang 3 + 2 Slicer lọc chéo theo <b>Mùa giải</b> và <b>Đội đua</b></span>
+          <span class="m" style="color:var(--teal);font-weight:700">1920×1080 · F1_Analytics_Final.pbix</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPLANATION STEPS -->
+      <div class="col focus" style="flex:0.92;gap:13px">
+        <div class="step-card" data-s="1" data-h="1">
+          <span class="badge-n">1</span>
+          <div>
+            <h4>6 KPI Tổng quan lịch sử</h4>
+            <p><b>1.164</b> chặng · <b>865</b> tay đua · <b>213</b> đội · <b>27.568</b> lượt · <b>57.126,05đ</b> · <b>59,8%</b> hoàn thành. Lưu ý <b>865 &lt; 879</b> vì 14 tay đua trong danh mục không có lượt đua nào trong Fact.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="2" data-h="2">
+          <span class="badge-n">2</span>
+          <div>
+            <h4>Giải quyết BQ1 · Quy mô &amp; Độ tin cậy</h4>
+            <p>Số chặng tăng từ <b>7</b> (1950) lên <b>24</b> (2024–25). Đường điểm dựng đứng từ <b>2010</b> (đổi luật 25đ). Biểu đồ miền phải cho thấy <b>Classified Rate</b> tăng vọt từ ~45% lên <b>85–87%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="3" data-h="3">
+          <span class="badge-n">3</span>
+          <div>
+            <h4>Top 10 Chiến thắng &amp; BQ5 Tổng thể</h4>
+            <p>Hamilton dẫn đầu <b>106</b> thắng, Schumacher <b>91</b>, Verstappen <b>71</b> (hiện 11 thanh do Clark &amp; Lauda hòa <b>25</b>). Donut chia 5 nhóm: <b>CLASSIFIED 57,5%</b>, <b>DNF 35,4%</b>, <b>OTHER 5,6%</b>, <b>DNS 0,9%</b>, <b>DSQ 0,6%</b>.</p>
+          </div>
+        </div>
+
+        <div class="step-card" data-s="4" data-h="4">
+          <span class="badge-n">4</span>
+          <div>
+            <h4>Khung lưu ý ngữ cảnh chống đọc sai số</h4>
+            <p>Liệt kê đủ <b>8 kỷ nguyên tính điểm</b> và giải thích ngay tại chỗ vì sao KPI <b>59,8%</b> (có <span class="m">finish_position</span>) cao hơn lát cắt <b>57,5%</b> trên Donut (<span class="m">OutcomeGroup</span>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Đây là giao diện thật của Trang 1 Overview, đóng vai trò trang nhập cuộc giúp người xem nắm ngay bức tranh tổng thể 77 mùa giải và lọc nhanh theo mùa hoặc đội đua ở góc trên phải.</p>
+    <p data-b="1">Vùng 1 là dải 6 thẻ KPI lịch sử: 1.164 chặng, 865 tay đua, 213 đội đua, 27.568 lượt tham gia, hơn 57 nghìn điểm và tỷ lệ hoàn thành 59,8%. Con số 865 tay đua nhỏ hơn 879 trong bảng danh mục là hoàn toàn chính xác vì 14 tay đua chưa từng có bản ghi kết quả chặng chính.</p>
+    <p data-b="2">Vùng 2 trả lời BQ1 ở tầm vĩ mô: biểu đồ cột kết hợp đường bên trái cho thấy quy mô mùa giải mở rộng từ 7 lên 24 chặng và bước nhảy tổng điểm tại mốc 2010; còn biểu đồ miền bên phải chứng minh tỷ lệ hoàn thành đã cải thiện mạnh từ dưới 50% lên hơn 85% trong kỷ nguyên hiện đại.</p>
+    <p data-b="3">Vùng 3 giới thiệu bảng xếp hạng Top 10 tay đua thắng nhiều nhất dẫn đầu bởi Hamilton với 106 chiến thắng — biểu đồ hiện 11 dòng vì Clark và Lauda đồng hạng 25 thắng — bên cạnh Donut giải quyết BQ5 tổng thể qua 5 nhóm OutcomeGroup.</p>
+    <p data-b="4">Cuối cùng, Vùng 4 là khung lưu ý ngữ cảnh liệt kê đủ 8 giai đoạn đổi luật điểm và giải thích sự chênh lệch giữa 59,8% và 57,5% để người ra quyết định không so sánh nhầm. Tiếp theo, bạn Dũng sẽ trình bày Trang 2 Thành tích và Biến động.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

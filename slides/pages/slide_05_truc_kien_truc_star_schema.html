@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Slide 05 (Trần Lê Trung Trực) — Formula 1 BI · Nhóm 7</title>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" data-id="5" data-nhan="Kiến trúc & Star" data-pill="Phần 1 · Thiết kế Hệ thống" data-presenter="truc">
+  <header class="hd"><span class="chip">Kiến trúc &amp; DW</span><h2>Kiến trúc BI 4 tầng &amp; Mô hình Star Schema (Transaction Fact)</h2></header>
+  <div class="body">
+    <div class="col full" style="gap:16px">
+      <!-- TOP: 4-TIER ARCHITECTURE PIPELINE -->
+      <div class="card" style="padding:14px 20px" data-s="0">
+        <div class="cap" style="margin-bottom:8px">Luồng dữ liệu End-to-End 4 tầng (Dockerized Mage.ai + SQL Server 2022 + dbt)</div>
+        <svg viewBox="0 0 1720 112" style="width:100%;height:auto">
+          <defs>
+            <marker id="arr-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6FEB"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Source -->
+          <rect x="4" y="8" width="290" height="96" rx="14" fill="#F4F7FC" stroke="#B8CDE6" stroke-width="2"/>
+          <text x="20" y="34" font-size="14" font-weight="700" fill="#1F6FEB">TẦNG 1 · NGUỒN DỮ LIỆU</text>
+          <text x="20" y="60" font-size="19" font-weight="700" fill="#0B2A5B">7 tệp CSV (Read-Only)</text>
+          <text x="20" y="85" font-size="14.5" fill="#4A5568">30.121 dòng · 1950–26/09/2026</text>
+
+          <line x1="298" y1="56" x2="346" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 2: Mage.ai -->
+          <rect x="354" y="8" width="380" height="96" rx="14" fill="#E6F0FB" stroke="#1F6FEB" stroke-width="2"/>
+          <text x="370" y="34" font-size="14" font-weight="700" fill="#0B2A5B">TẦNG 2 · ĐIỀU PHỐI ETL (MAGE.AI 0.9.79)</text>
+          <text x="370" y="60" font-size="18.5" font-weight="700" fill="#0B2A5B">1 Pipeline tham số hóa · 5 Blocks</text>
+          <text x="370" y="85" font-size="14.5" fill="#123B7D">Full / Incremental · 3 Schedule Triggers</text>
+
+          <line x1="738" y1="56" x2="786" y2="56" stroke="#1F6FEB" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 3: SQL Server + dbt -->
+          <rect x="794" y="8" width="466" height="96" rx="14" fill="#0B2A5B"/>
+          <text x="812" y="34" font-size="14" font-weight="700" fill="#8CC4FF">TẦNG 3 · SQL SERVER 2022 (F1_BI) + DBT</text>
+          <text x="812" y="60" font-size="18" font-weight="700" fill="#FFFFFF">stg (7) → stg_clean (7 view) → dw (Star + CCI)</text>
+          <text x="812" y="85" font-size="14.5" fill="#CBD6E8">+ Schema ctl (etl_run_log, etl_batch_state, vw_monitoring)</text>
+
+          <line x1="1264" y1="56" x2="1312" y2="56" stroke="#E10600" stroke-width="3" marker-end="url(#arr-arch)"/>
+
+          <!-- Box 4: Consumers -->
+          <rect x="1320" y="8" width="396" height="96" rx="14" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2"/>
+          <text x="1338" y="34" font-size="14" font-weight="700" fill="#195E52">TẦNG 4 · TIÊU THỤ READ-ONLY (SSOT)</text>
+          <text x="1338" y="60" font-size="18" font-weight="700" fill="#0B2A5B">Power BI (5 trang) · Streamlit AI</text>
+          <text x="1338" y="85" font-size="14.5" fill="#195E52">19 DAX Measures · f1_ai_reader + Gemini 3 Flash</text>
+        </svg>
+      </div>
+
+      <!-- BOTTOM: STAR SCHEMA SVG + DESIGN RATIONALE -->
+      <div class="row grow" style="gap:20px">
+        <!-- Star Schema SVG (100% accurate to dbt/models/marts/fact_race_result.sql) -->
+        <div class="card" style="flex:1.38;padding:16px 20px;display:flex;flex-direction:column" data-s="1">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span class="cap" style="margin:0">Mô hình Star Schema vật lý tại schema <span class="m">dw</span> (1 Transaction Fact + 6 Dimension SCD Type 1)</span>
+            <span class="tag red">Grain = 1 resultId</span>
+          </div>
+          <svg viewBox="0 0 980 518" style="width:100%;height:auto;flex:1 1 auto">
+            <!-- Connectors 1:N to center Fact -->
+            <g stroke="#1F6FEB" stroke-width="2.2" fill="none">
+              <path d="M 248 92 L 336 168"/>
+              <path d="M 248 258 L 336 258"/>
+              <path d="M 248 424 L 336 346"/>
+              <path d="M 732 92 L 644 168"/>
+              <path d="M 732 258 L 644 258"/>
+              <path d="M 732 424 L 644 346"/>
+            </g>
+            <!-- 1:N labels -->
+            <g font-family="Consolas" font-size="12.5" font-weight="700" fill="#1F6FEB">
+              <text x="272" y="114">1:N</text><text x="276" y="249">1:N</text><text x="272" y="408">1:N</text>
+              <text x="684" y="114">N:1</text><text x="682" y="249">N:1</text><text x="684" y="408">N:1</text>
+            </g>
+
+            <!-- LEFT 3 DIMS -->
+            <!-- DimDate -->
+            <g transform="translate(8,14)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimDate (28.125)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK date_sk (YYYYMMDD)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">   full_date, calendar_year</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   quarter_num, month_num</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   day_of_week, month_name</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1950–2026 + SK = -1</text>
+            </g>
+
+            <!-- DimRace -->
+            <g transform="translate(8,184)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimRace (1.165)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK race_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_race_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   season_year, round_num</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   race_name, race_date</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">1.164 chặng + SK = -1</text>
+            </g>
+
+            <!-- DimCircuit -->
+            <g transform="translate(8,354)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimCircuit (79)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK circuit_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_circuit_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   circuit_name, country</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   locality, altitude_m, lat/lng</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">78 trường đua + SK = -1</text>
+            </g>
+
+            <!-- CENTER FACT -->
+            <g transform="translate(336,44)">
+              <rect width="308" height="430" rx="16" fill="#F5F9FF" stroke="#E10600" stroke-width="3"/>
+              <rect width="308" height="44" rx="16" fill="#0B2A5B"/><rect y="26" width="308" height="18" fill="#0B2A5B"/>
+              <text x="16" y="28" fill="#fff" font-size="16" font-weight="800">dw.FactRaceResult (27.568)</text>
+              <rect x="16" y="54" width="276" height="24" rx="6" fill="#FDECEB"/>
+              <text x="24" y="70" fill="#B80500" font-size="12.5" font-weight="700">Transaction Fact · Clustered Columnstore</text>
+
+              <text x="16" y="102" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK  source_result_id (Degenerate NK)</text>
+              <text x="16" y="124" fill="#0B2A5B" font-family="Consolas" font-size="13">FK  date_sk, race_sk, circuit_sk</text>
+              <text x="16" y="144" fill="#0B2A5B" font-family="Consolas" font-size="13">FK  driver_sk, constructor_sk, status_sk</text>
+
+              <line x1="16" y1="158" x2="292" y2="158" stroke="#CBD8EA" stroke-width="1.2"/>
+              <text x="16" y="178" fill="#123B7D" font-size="12.5" font-weight="700">CHỈ SỐ NGHIỆP VỤ (MEASURES)</text>
+              <text x="16" y="200" fill="#141923" font-family="Consolas" font-size="13">    points (DECIMAL 10,2)</text>
+              <text x="16" y="220" fill="#141923" font-family="Consolas" font-size="13">    grid_position (INT · giữ 0)</text>
+              <text x="16" y="240" fill="#141923" font-family="Consolas" font-size="13">    finish_position (INT · NULLable)</text>
+              <text x="16" y="260" fill="#141923" font-family="Consolas" font-size="13">    position_order, position_text</text>
+              <text x="16" y="280" fill="#E10600" font-family="Consolas" font-size="13" font-weight="700">    places_gained (grid - finish)</text>
+
+              <line x1="16" y1="294" x2="292" y2="294" stroke="#CBD8EA" stroke-width="1.2"/>
+              <text x="16" y="314" fill="#195E52" font-size="12.5" font-weight="700">5 CỜ BIT CHUẨN HÓA (SSOT)</text>
+              <text x="16" y="336" fill="#195E52" font-family="Consolas" font-size="13">    is_win · is_podium</text>
+              <text x="16" y="356" fill="#195E52" font-family="Consolas" font-size="13">    is_classified · is_points_finish</text>
+              <text x="16" y="376" fill="#195E52" font-family="Consolas" font-size="13">    is_valid_grid_start (grid &gt; 0)</text>
+              <text x="16" y="406" fill="#4A5568" font-size="12">Không loại trừ nhau: cùng dùng cho Power BI &amp; AI</text>
+            </g>
+
+            <!-- RIGHT 3 DIMS -->
+            <!-- DimDriver -->
+            <g transform="translate(732,14)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimDriver (880)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK driver_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_driver_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   full_name, code, number</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   nationality, dob</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">879 tay đua + SK = -1</text>
+            </g>
+
+            <!-- DimConstructor -->
+            <g transform="translate(732,184)">
+              <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#B8CDE6" stroke-width="2"/>
+              <rect width="240" height="32" rx="12" fill="#123B7D"/><rect y="20" width="240" height="12" fill="#123B7D"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimConstructor (215)</text>
+              <text x="12" y="54" fill="#1F6FEB" font-family="Consolas" font-size="13" font-weight="700">PK constructor_sk (SCD1)</text>
+              <text x="12" y="75" fill="#4A5568" font-family="Consolas" font-size="12.5">NK source_constructor_id</text>
+              <text x="12" y="95" fill="#4A5568" font-family="Consolas" font-size="12.5">   constructor_name</text>
+              <text x="12" y="115" fill="#4A5568" font-family="Consolas" font-size="12.5">   nationality</text>
+              <text x="12" y="138" fill="#2F8F7E" font-size="12" font-weight="700">214 đội đua + SK = -1</text>
+            </g>
+
+            <!-- DimStatus (HIGHLIGHTED!) -->
+            <g transform="translate(732,354)">
+              <rect width="240" height="150" rx="12" fill="#E3F3EE" stroke="#2F8F7E" stroke-width="2.5"/>
+              <rect width="240" height="32" rx="12" fill="#2F8F7E"/><rect y="20" width="240" height="12" fill="#2F8F7E"/>
+              <text x="12" y="21" fill="#fff" font-size="14" font-weight="700">dw.DimStatus (142)</text>
+              <text x="12" y="54" fill="#0B2A5B" font-family="Consolas" font-size="13" font-weight="700">PK status_sk (SCD1)</text>
+              <text x="12" y="75" fill="#195E52" font-family="Consolas" font-size="12.5">NK source_status_id</text>
+              <text x="12" y="95" fill="#195E52" font-family="Consolas" font-size="12.5">   status_label (141 mã)</text>
+              <text x="12" y="115" fill="#B80500" font-family="Consolas" font-size="12.5" font-weight="700">   outcome_group (5 nhóm)</text>
+              <text x="12" y="138" fill="#195E52" font-size="12" font-weight="700">141 mã + SK = -1</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- RIGHT RATIONALE -->
+        <div class="col" style="flex:0.65;gap:14px" data-s="2">
+          <div class="card col" style="gap:6px;padding:18px 20px">
+            <span class="cap red" style="margin:0">1 · Loại bảng Fact &amp; Mức hạt</span>
+            <div class="t-lg" style="font-size:20px">Transaction Fact Table</div>
+            <p class="t-sm sub">Mỗi dòng ghi nhận đúng <b>1 lượt thi đấu</b> (<span class="m">1 resultId</span>) tại một chặng Grand Prix, dùng <b>Clustered Columnstore Index</b> tối ưu truy vấn tổng hợp OLAP.</p>
+          </div>
+
+          <div class="card col" style="gap:6px;padding:18px 20px">
+            <span class="cap" style="margin:0">2 · Chiến lược SCD &amp; Khóa SK</span>
+            <div class="t-lg" style="font-size:20px">SCD Type 1 + Unknown (<span class="m">SK = -1</span>)</div>
+            <p class="t-sm sub">Các bảng danh mục lịch sử F1 chỉ sửa lỗi thuộc tính, không đổi phiên bản nên chọn <b>SCD1</b> với Deterministic SK và 1 dòng <span class="m">SK = -1</span> tránh bản ghi mồ côi.</p>
+          </div>
+
+          <div class="card tint-teal col" style="gap:6px;padding:18px 20px">
+            <span class="cap teal" style="margin:0">3 · Chuẩn hóa DimStatus &amp; 5 cờ BIT</span>
+            <div class="t-lg" style="font-size:20px">Tách chiều trạng thái + SSOT</div>
+            <p class="t-sm sub">Tách 141 trạng thái thành <b>DimStatus</b> (5 nhóm <span class="m">OutcomeGroup</span>) thay vì nhét chuỗi rời vào Fact. 5 cờ <span class="m">BIT</span> dẫn xuất đảm bảo Power BI và AI Chatbot luôn tính cùng một định nghĩa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="thoai">
+    <p data-b="0">Kiến trúc tổng thể gồm 4 tầng rõ ràng: từ 7 tệp CSV chỉ đọc, đi qua một pipeline Mage.ai tham số hóa có 5 block và 3 lịch kích hoạt, nạp vào SQL Server 2022 qua ba schema staging, stg_clean và dw cùng schema ctl giám sát, rồi phục vụ Power BI và Trợ lý AI ở chế độ chỉ đọc.</p>
+    <p data-b="1">Ở trung tâm là mô hình Star Schema gồm 1 bảng Transaction Fact duy nhất là FactRaceResult với đúng 27.568 dòng ở mức hạt 1 resultId, nối 1-nhiều với 6 bảng Dimension gồm DimDate, DimRace, DimCircuit, DimDriver, DimConstructor và DimStatus.</p>
+    <p data-b="2">Điểm đáng chú ý là toàn bộ 6 Dimension áp dụng SCD Type 1, có bản ghi Unknown Member mang khóa âm 1 để đảm bảo toàn vẹn tham chiếu. Đặc biệt, trạng thái kết thúc được tách thành DimStatus độc lập gom 141 mã về 5 nhóm OutcomeGroup, kết hợp 5 cờ BIT dẫn xuất giúp Power BI và AI luôn thống nhất một định nghĩa duy nhất.</p>
+  </aside>
+</section>
+
+</div>
+<div id="hint"></div>
+<script src="../shared/engine.js"></script>
+</body>
+</html>
