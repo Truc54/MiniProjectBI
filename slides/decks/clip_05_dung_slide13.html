@@ -36,7 +36,7 @@
         </div>
         <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
           <span>Nguồn độc lập: <span class="m">ctl.vw_etl_run_monitoring</span> (tách khỏi Star Schema nghiệp vụ <span class="m">dw.*</span>)</span>
-          <span class="m" style="color:var(--navy);font-weight:700">5 Measures trong bảng _ETL_Measures</span>
+          <span class="m" style="color:var(--navy);font-weight:700">5 KPI (_ETL_Measures) · Chỉ đọc f1_ai_reader</span>
         </div>
       </div>
 
@@ -69,8 +69,9 @@
         <div class="step-card" data-s="4" data-h="4">
           <span class="badge-n">4</span>
           <div>
-            <h4>Bảng Nhật ký Kiểm toán thời gian thực</h4>
-            <p>Liệt kê từng lượt chạy theo thời điểm UTC, chế độ nạp, <span class="m">batch_key</span>, trạng thái tô màu, thời lượng, số dòng ghi/từ chối và thông báo lỗi, chỉ cần bấm <b>Refresh</b> sau bài test Fault Injection ở phần Demo là cảnh báo đỏ hiện ngay lập tức!</p>
+            <h4>Nhật ký Kiểm toán &amp; Bảo mật Least-Privilege</h4>
+            <p>Liệt kê từng lượt chạy theo UTC, <span class="m">batch_key</span>, trạng thái tô màu, thời lượng, dòng ghi/từ chối &amp; thông báo lỗi — bấm <b>Refresh</b> sau bài test Fault Injection ở Demo là cảnh báo đỏ hiện ngay lập tức.</p>
+            <p class="callout-mini blue"><b>An toàn quyền tối thiểu:</b> Tài khoản <span class="m">f1_ai_reader</span> (<span class="m">db_ai_reader</span>) chỉ cấp <span class="m">SELECT</span> trên <span class="m">dw.*</span> &amp; <span class="m">ctl.vw_etl_run_monitoring</span>, cấm truy cập <span class="m">stg.*</span> và mọi lệnh ghi/xóa.</p>
           </div>
         </div>
       </div>
@@ -81,7 +82,7 @@
     <p data-b="1">Vùng 1 cung cấp 4 bộ lọc kiểm toán theo bảng đích, chế độ nạp full hay incremental, trạng thái chạy và khoảng ngày UTC, cùng nút quay về Trang 1 ở góc phải.</p>
     <p data-b="2">Vùng 2 là 5 thẻ KPI cốt lõi từ bảng _ETL_Measures phản ánh tức thời sức khỏe pipeline: 18 lượt chạy, tỷ lệ thành công 100%, thời gian trung bình 12,23 giây, 171 nghìn dòng nạp thành công và 0 dòng bị từ chối.</p>
     <p data-b="3">Vùng 3 gồm hai biểu đồ theo dõi xu hướng thời gian thực thi qua các ngày và quy mô dòng nạp phân bổ cho 7 bảng đích, trong đó bảng results chiếm tỷ trọng áp đảo.</p>
-    <p data-b="4">Cuối cùng, Vùng 4 là bảng nhật ký chi tiết từng lượt chạy hiển thị rõ batch_key, số dòng ghi, dòng từ chối và thông báo lỗi. Trong phần Demo lát nữa, ngay sau khi bơm lỗi Fault Injection, ta chỉ cần bấm Refresh là các dòng failed màu đỏ sẽ hiện ra trực tiếp tại bảng này. Cuối cùng, bạn Trực sẽ tổng kết kết quả nghiệm thu và kết nối sang phần Demo trực tiếp.</p>
+    <p data-b="4">Cuối cùng, Vùng 4 là bảng nhật ký chi tiết từng lượt chạy hiển thị rõ batch_key, số dòng ghi, dòng từ chối và thông báo lỗi. Trong phần Demo lát nữa, ngay sau khi bơm lỗi Fault Injection, ta chỉ cần bấm Refresh là các dòng failed màu đỏ sẽ hiện ra trực tiếp tại bảng này. Đồng thời toàn bộ tầng tiêu thụ tuân thủ nguyên tắc quyền tối thiểu qua tài khoản chỉ đọc f1_ai_reader, chỉ cho SELECT trên schema dw và view giám sát, cấm chạm vào staging hay ghi xóa dữ liệu. Cuối cùng, bạn Trực sẽ tổng kết kết quả nghiệm thu và kết nối sang phần Demo trực tiếp.</p>
   </aside>
 </section>
 

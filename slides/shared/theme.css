@@ -285,12 +285,19 @@ table.bang tr.hl-red td { background: var(--red-soft); font-weight: 600; }
   box-shadow: 0 3px 8px rgba(0, 0, 0, .24);
   border: 2px solid #fff;
 }
+.vung.tag-bot .tag-vung {
+  top: auto; bottom: -15px; left: 14px;
+}
+.vung.tag-bot-r .tag-vung {
+  top: auto; bottom: -15px; left: auto; right: 14px;
+}
 
 /* ================= NOTE STEP CARDS (RIGHT PANEL OF DASHBOARD SLIDES) ================= */
 .step-card {
   display: flex; gap: 14px; align-items: flex-start;
   padding: 14px 18px; border-radius: 14px;
   background: var(--card); border: 1.5px solid var(--line);
+  box-shadow: 0 2px 8px rgba(11, 42, 91, .035);
   transition: all .3s ease;
 }
 .step-card .badge-n {
@@ -298,15 +305,30 @@ table.bang tr.hl-red td { background: var(--red-soft); font-weight: 600; }
   background: var(--navy); color: #fff;
   font-size: 16px; font-weight: 800;
   display: grid; place-items: center; margin-top: 2px;
+  transition: background .25s ease, transform .25s ease;
 }
 .step-card.hl {
   border-color: var(--blue); background: #F7FBFF;
-  box-shadow: 0 0 0 3px rgba(31, 111, 235, .16);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, .15), 0 8px 20px rgba(11, 42, 91, .08);
 }
-.step-card.hl .badge-n { background: var(--red); }
+.step-card.hl .badge-n { background: var(--red); transform: scale(1.05); }
 .step-card h4 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
 .step-card p { font-size: 16px; line-height: 1.4; color: var(--ink2); }
 .step-card p b { color: var(--ink); }
+.step-card .callout-mini {
+  margin-top: 6px; padding: 6px 10px; border-radius: 0 8px 8px 0;
+  border-left: 3px solid var(--red); background: rgba(225, 6, 0, .055);
+  font-size: 14.5px; line-height: 1.36; color: var(--ink);
+}
+.step-card .callout-mini.blue {
+  border-left-color: var(--blue); background: rgba(31, 111, 235, .06);
+}
+.focus.compact { gap: 10px !important; }
+.focus.compact .step-card { padding: 11px 15px; gap: 12px; }
+.focus.compact .step-card .badge-n { flex: 0 0 28px; height: 28px; font-size: 14.5px; margin-top: 1px; }
+.focus.compact .step-card h4 { font-size: 17px; margin-bottom: 2px; }
+.focus.compact .step-card p { font-size: 15px; line-height: 1.36; }
+.focus.compact .step-card .callout-mini { margin-top: 5px; padding: 5px 9px; font-size: 14px; line-height: 1.32; }
 
 /* ================= LISTS ================= */
 ul.ds { list-style: none; display: flex; flex-direction: column; gap: 8px; }

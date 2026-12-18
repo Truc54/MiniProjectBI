@@ -14,7 +14,7 @@
   <div class="body">
     <div class="row full" style="gap:24px;align-items:center">
       <!-- LEFT: FULL-SIZE REAL SCREENSHOT WITH 4 FLOATING ZONES -->
-      <div class="col" style="flex:1.58;gap:12px">
+      <div class="col" style="flex:1.58;gap:18px">
         <div class="dash-wrap" data-s="0">
           <img src="../assets/pbi_04_drillthrough.png" alt="Power BI Trang ẩn Hồ sơ trường đua Silverstone">
           <!-- Zone 1: Back button + 7 identity KPI cards -->
@@ -30,8 +30,8 @@
             <span class="so-vung">3</span><span class="tag-vung">Cơ cấu 5 nhóm Outcome tại Silverstone</span>
           </div>
           <!-- Zone 4: Bottom row (Winner history, Driver KPL >=5, 1,478/37.8%, Trend) -->
-          <div class="vung" style="left:0.8%;top:60.0%;width:98.4%;height:39.0%" data-o="4">
-            <span class="so-vung">4</span><span class="tag-vung">Lịch sử nhà vô địch, KPL theo tay đua (≥5 lượt), 1.478 lượt &amp; Xu hướng</span>
+          <div class="vung tag-bot" style="left:0.8%;top:60.0%;width:98.4%;height:39.0%" data-o="4">
+            <span class="so-vung">4</span><span class="tag-vung">Lịch sử vô địch · KPL ≥5 lượt · 1.478 lượt &amp; Xu hướng</span>
           </div>
         </div>
         <div class="row" style="justify-content:space-between;font-size:15px;color:var(--ink2);padding:0 4px" data-s="0">
@@ -41,12 +41,12 @@
       </div>
 
       <!-- RIGHT: EXPLANATION STEPS -->
-      <div class="col focus" style="flex:0.92;gap:12px">
+      <div class="col focus compact" style="flex:0.92">
         <div class="step-card" data-s="1" data-h="1">
           <span class="badge-n">1</span>
           <div>
             <h4>Luồng Drill-through &amp; 7 Thẻ định danh</h4>
-            <p>Trang ẩn khi xem (19 visual: 9 thẻ, 3 bar, donut, line, bảng…). Chuột phải bất kỳ trường đua nào ở Trang 3 để truyền ngữ cảnh <span class="m">circuit_name</span>. Ví dụ <b>Silverstone Circuit</b> hiện đủ: <b>UK, Silverstone, 153m, 61 chặng, 1950-05-13 → 2026-07-05</b> (lấy ngày chặng đầu/cuối từ Fact) và nút <b>←</b> quay về nguyên trạng Trang 3.</p>
+            <p>Trang ẩn (19 visual: 9 thẻ, 3 bar, donut, line, bảng). Chuột phải trường đua ở Trang 3 để truyền <span class="m">circuit_name</span>. <b>Silverstone Circuit</b> hiện đủ: <b>UK, Silverstone, 153m, 61 chặng, 1950-05-13 → 2026-07-05</b> (từ Fact) + nút <b>←</b> quay về nguyên trạng Trang 3.</p>
           </div>
         </div>
 
@@ -54,7 +54,7 @@
           <span class="badge-n">2</span>
           <div>
             <h4>Ai thống trị tại trường đua này? (BQ2 × BQ3)</h4>
-            <p>Biểu đồ ngang xếp hạng tay đua và đội đua vô địch nhiều nhất ngay tại Silverstone: <b>Lewis Hamilton (9)</b>, <b>Alain Prost (5)</b>; cấp đội dẫn đầu là <b>Ferrari (16)</b>, <b>McLaren (13)</b>, <b>Mercedes (9)</b>.</p>
+            <p>Biểu đồ ngang xếp hạng tay đua và đội đua vô địch nhiều nhất tại Silverstone: <b>Lewis Hamilton (9)</b>, <b>Alain Prost (5)</b>; cấp đội dẫn đầu <b>Ferrari (16)</b>, <b>McLaren (13)</b>, <b>Mercedes (9)</b>.</p>
           </div>
         </div>
 
@@ -62,8 +62,8 @@
           <span class="badge-n">3</span>
           <div>
             <h4>Hồ sơ rủi ro tại trường đua (BQ5 cục bộ)</h4>
-            <p>Donut chia rõ cơ cấu kết quả riêng của Silverstone: <b>CLASSIFIED 59,47%</b>, <b>RETIREMENT_DNF 34,3%</b>, <b>OTHER 5,28%</b>, <b>DNS 0,74%</b>, tổng <b>1.478</b> lượt xuất phát.</p>
-            <p style="margin-top:6px;padding:6px 10px;border-left:3px solid var(--red);background:rgba(225,6,0,.05);font-size:15px">Thẻ KPL <b>37,8%</b> ≠ 100% − 59,47% vì thẻ đo theo <span class="m">finish_position</span> rỗng, còn donut theo <span class="m">OutcomeGroup</span>, cùng logic chênh 59,8% / 57,5% ở Trang 3.</p>
+            <p>Donut chia đủ <b>5 nhóm Outcome</b> của Silverstone (<b>1.478</b> lượt): <b>CLASSIFIED 59,47%</b>, <b>RETIREMENT_DNF 34,3%</b>, <b>OTHER 5,28%</b>, <b>DNS 0,74%</b>, <b>DSQ 0,2%</b> (3 lượt).</p>
+            <p class="callout-mini">Thẻ KPL <b>37,8%</b> (559/1.478) ≠ 100% − 59,47% vì thẻ đo <span class="m">finish_position</span> rỗng, còn donut theo <span class="m">OutcomeGroup</span> — cùng logic 59,8% vs 57,5% ở Trang 3.</p>
           </div>
         </div>
 
@@ -71,7 +71,7 @@
           <span class="badge-n">4</span>
           <div>
             <h4>Lịch sử vô địch &amp; Chống nhiễu cỡ mẫu nhỏ</h4>
-            <p>Bảng lịch sử liệt kê chi tiết người thắng và vị trí Grid từ <b>2026 (Leclerc)</b> ngược về 1950. Đặc biệt, bảng <i>Tỷ lệ KPL theo tay đua</i> đặt <b>ngưỡng lọc ≥ 5 lượt</b> để tránh nhiễu từ tay đua chỉ dự 1 chặng bỏ cuộc 100%, kèm đường xu hướng KPL giảm rõ rệt sau năm 2000.</p>
+            <p>Bảng lịch sử liệt kê người thắng &amp; Grid từ <b>2026 (Leclerc)</b> ngược về 1950. Bảng <i>Tỷ lệ KPL theo tay đua</i> đặt <b>ngưỡng ≥ 5 lượt</b> để loại nhiễu tay đua chỉ dự 1 chặng bỏ cuộc 100%, kèm xu hướng KPL giảm rõ sau năm 2000.</p>
           </div>
         </div>
       </div>
@@ -81,7 +81,7 @@
     <p data-b="0">Đi sâu từ Trang 3, nhóm thiết kế thêm trang ẩn Hồ sơ trường đua gồm 19 visual, chỉ mở được qua thao tác Drill-through. Trên màn hình là minh họa thực tế khi đi sâu vào trường đua Silverstone Circuit.</p>
     <p data-b="1">Khi người dùng chuột phải vào tên bất kỳ trường đua nào trên Trang 3 và chọn Drill through, ngữ cảnh circuit_name tự động truyền sang: 7 thẻ định danh trên cùng cập nhật đầy đủ quốc gia Anh, độ cao 153 mét, 61 chặng từ ngày 13 tháng 5 năm 1950 đến 5 tháng 7 năm 2026 lấy trực tiếp từ bảng Fact, cùng nút mũi tên góc trên trái quay về nguyên bộ lọc cũ ở Trang 3.</p>
     <p data-b="2">Ở hàng giữa bên trái, hồ sơ chỉ rõ ai là người thống trị trường đua này: Lewis Hamilton giữ kỷ lục 9 lần thắng chặng, còn ở cấp đội đua Ferrari dẫn đầu 16 chiến thắng theo sau là McLaren 13 chiến thắng.</p>
-    <p data-b="3">Ở góc phải là biểu đồ Donut phân tích rủi ro riêng tại Silverstone với 59,47% nhóm CLASSIFIED và 34,3% nhóm RETIREMENT_DNF trên tổng 1.478 lượt xuất phát. Thẻ tỷ lệ không phân loại bên dưới là 37,8%, không phải 40,5%, vì thẻ đếm các lượt không có hạng về đích, còn donut phân theo mã trạng thái, đúng logic chênh lệch đã giải thích ở Trang 3.</p>
+    <p data-b="3">Ở góc phải là biểu đồ Donut phân tích đủ 5 nhóm rủi ro riêng tại Silverstone trên tổng 1.478 lượt xuất phát: 59,47% CLASSIFIED, 34,3% RETIREMENT_DNF, 5,28% OTHER, 0,74% DNS và 0,2% DSQ tương ứng 3 lượt. Thẻ tỷ lệ không phân loại bên dưới là 37,8%, không phải 40,5%, vì thẻ đếm 559 lượt không có hạng về đích, còn donut phân theo mã trạng thái, đúng logic chênh lệch đã giải thích ở Trang 3.</p>
     <p data-b="4">Hàng dưới cùng cung cấp bảng lịch sử nhà vô địch mới nhất đến năm 2026, đường xu hướng tỷ lệ không phân loại giảm mạnh sau năm 2000, và đặc biệt bảng tỷ lệ không phân loại theo tay đua đã đặt ngưỡng lọc tối thiểu 5 lượt để loại nhiễu cỡ mẫu nhỏ. Tiếp theo, bạn Dũng sẽ trình bày Trang 4 Hệ thống Giám sát Vận hành ETL.</p>
   </aside>
 </section>

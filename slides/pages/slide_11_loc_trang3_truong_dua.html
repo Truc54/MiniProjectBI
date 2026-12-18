@@ -14,7 +14,7 @@
   <div class="body">
     <div class="row full" style="gap:24px;align-items:center">
       <!-- LEFT: REAL SCREENSHOT WITH ZONES -->
-      <div class="col" style="flex:1.58;gap:12px">
+      <div class="col" style="flex:1.58;gap:18px">
         <div class="dash-wrap" data-s="0">
           <img src="../assets/pbi_03_truong_dua.png" alt="Power BI Trang 3 Trường đua và Kết quả">
           <!-- Zone 1: KPIs + Row 2 (BQ3) -->
@@ -22,15 +22,15 @@
             <span class="so-vung">1</span><span class="tag-vung">BQ3: 6 KPI + Quốc gia + Bảng trường đua + Scatter độ cao</span>
           </div>
           <!-- Zone 2: Bottom-Left 3 Grid charts (BQ4) -->
-          <div class="vung" style="left:1.0%;top:60.4%;width:47.4%;height:38.6%" data-o="2">
+          <div class="vung tag-bot" style="left:1.0%;top:60.4%;width:47.4%;height:38.6%" data-o="2">
             <span class="so-vung">2</span><span class="tag-vung">BQ4: Grid → Hạng, Điểm &amp; Tiến/lùi</span>
           </div>
           <!-- Zone 3: Center +2.94 & 4-cell sample table (BQ4) -->
-          <div class="vung teal" style="left:48.8%;top:60.4%;width:13.8%;height:38.6%" data-o="3">
+          <div class="vung teal tag-bot" style="left:48.8%;top:60.4%;width:13.8%;height:38.6%" data-o="3">
             <span class="so-vung">3</span><span class="tag-vung">Cỡ mẫu 4 ô</span>
           </div>
           <!-- Zone 4: Bottom-Right 3 Outcome visuals (BQ5) -->
-          <div class="vung" style="left:63.1%;top:60.4%;width:35.9%;height:38.6%" data-o="4">
+          <div class="vung tag-bot-r" style="left:63.1%;top:60.4%;width:35.9%;height:38.6%" data-o="4">
             <span class="so-vung">4</span><span class="tag-vung">BQ5: Outcome &amp; Top nguyên nhân KPL</span>
           </div>
         </div>
@@ -41,13 +41,13 @@
       </div>
 
       <!-- RIGHT: EXPLANATION STEPS -->
-      <div class="col focus" style="flex:0.92;gap:12px">
+      <div class="col focus compact" style="flex:0.92">
         <div class="step-card" data-s="1" data-h="1">
           <span class="badge-n">1</span>
           <div>
             <h4>BQ3: Phân bố địa lý &amp; Độ cao trường đua</h4>
-            <p><b>78</b> trường đua. Top quốc gia: <b>Italy 110</b>, <b>UK 81</b> (tooltip: 2.016 lượt, 42,6% KPL), <b>USA 80</b>. Bảng so sánh dẫn đầu bởi <b>Monza (76)</b>, <b>Monaco (72)</b>, <b>Silverstone (61)</b>. Scatter (lọc ≥30 lượt): độ cao <b>không</b> tương quan tuyến tính với KPL.</p>
-            <p style="margin-top:6px;padding:6px 10px;border-left:3px solid var(--red);background:rgba(225,6,0,.05);font-size:15px">KPI <b>59,8%</b> được phân loại = có <span class="m">finish_position</span> (<b>16.494</b>) ≠ nhóm <span class="m">CLASSIFIED</span> <b>57,5%</b> (15.839). Lệch <b>655</b> = 683 lượt DNF/DNS/OTHER vẫn được xếp hạng − 28 lượt CLASSIFIED không có hạng.</p>
+            <p><b>78</b> trường đua; Top quốc gia: <b>Italy 110</b>, <b>UK 81</b> (tooltip: 2.016 lượt, 42,6% KPL), <b>USA 80</b>. Dẫn đầu: <b>Monza (76)</b>, <b>Monaco (72)</b>, <b>Silverstone (61)</b>. Scatter (≥30 lượt): độ cao <b>không</b> tương quan tuyến tính với KPL.</p>
+            <p class="callout-mini">KPI <b>59,8%</b> = có <span class="m">finish_position</span> (<b>16.494</b>) ≠ <span class="m">CLASSIFIED</span> <b>57,5%</b> (15.839). Lệch <b>655</b> = 683 DNF/DNS/OTHER vẫn xếp hạng − 28 CLASSIFIED không có hạng.</p>
           </div>
         </div>
 
@@ -55,7 +55,7 @@
           <span class="badge-n">2</span>
           <div>
             <h4>BQ4: Ảnh hưởng Grid &amp; Thiên lệch sống sót</h4>
-            <p>Điểm TB giảm mạnh từ <b>Grid 1 (11,62đ)</b> xuống <b>Grid 10 (2,31đ)</b>. Đường hạng về đích TB tăng đều rồi <b>gập xuống ở Grid ≥ 20</b> do <i>thiên lệch sống sót</i>: BQ4 chỉ tính xe có hạng về đích, nên xe xuất phát cuối còn trụ lại tự “lên hạng” khi xe phía trước bỏ cuộc. Histogram tiến/lùi đỉnh tại <b>0</b> (1.987 lượt), trải từ −27 đến +30.</p>
+            <p>Điểm TB giảm từ <b>Grid 1 (11,62đ)</b> xuống <b>Grid 10 (2,31đ)</b>. Đường hạng TB <b>gập xuống ở Grid ≥ 20</b> do <i>thiên lệch sống sót</i>: chỉ tính xe về đích, xe xuất phát cuối trụ lại tự “lên hạng” khi xe trước bỏ cuộc. Histogram đỉnh tại <b>0</b> (1.987 lượt), trải từ <b>−27</b> đến <b>+30</b>.</p>
           </div>
         </div>
 
@@ -63,7 +63,7 @@
           <span class="badge-n">3</span>
           <div>
             <h4>Minh bạch cỡ mẫu BQ4: n = 16.434 / 27.568</h4>
-            <p>Chỉ giữ <span class="m">is_valid_grid_start = 1</span> (Grid &gt; 0, loại xuất phát pit lane) <b>và</b> có hạng về đích. Bảng 4 ô công khai <b>11.134</b> lượt bị loại: <b>1.578</b> Grid = 0 &amp; không có hạng; <b>60</b> xuất phát pit lane nhưng có hạng; <b>9.496</b> có Grid nhưng không có hạng (DNF/DSQ/DNS). Trên mẫu hợp lệ: tiến bậc TB <b>+2,94</b> (tiến 11.036, giữ 1.987, lùi 3.411).</p>
+            <p>Chỉ giữ <span class="m">is_valid_grid_start = 1</span> (Grid &gt; 0) <b>và</b> có hạng về đích. Bảng 4 ô công khai <b>11.134</b> lượt loại: <b>1.578</b> Grid = 0 &amp; KPL; <b>60</b> pit lane có hạng; <b>9.496</b> Grid &gt; 0 &amp; KPL. Mẫu sạch: tiến bậc TB <b>+2,94</b> (tiến 11.036 · giữ 1.987 · lùi 3.411).</p>
           </div>
         </div>
 
@@ -71,7 +71,7 @@
           <span class="badge-n">4</span>
           <div>
             <h4>BQ5: Cơ cấu theo mùa &amp; Nguyên nhân KPL</h4>
-            <p>Cột chồng 100% cho thấy nhóm <b>OTHER biến mất từ 2014+</b>. Top nguyên nhân ngoài CLASSIFIED: <b>Engine (2.026)</b>, <b>Accident (1.062)</b>, <b>Did not qualify (1.025)</b>, <b>Collision (854)</b>, kèm so sánh cơ cấu theo đội đua. DNS và DSQ được tách riêng, không gộp vào lỗi cơ khí.</p>
+            <p>Cột chồng 100%: nhóm <b>OTHER biến mất từ 2014+</b>. Top nguyên nhân ngoài CLASSIFIED: <b>Engine (2.026)</b>, <b>Accident (1.062)</b>, <b>Did not qualify (1.025)</b>, <b>Collision (854)</b>, kèm phân tích theo đội đua; <b>DNS/DSQ</b> tách riêng khỏi lỗi cơ khí.</p>
           </div>
         </div>
       </div>
